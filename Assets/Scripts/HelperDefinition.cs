@@ -1,16 +1,44 @@
 using UnityEngine;
 
-public class HelperDefinition : MonoBehaviour
-{
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+/// <summary>
+/// The designer-facing data for one KIND of helper (Volunteer, Backyard Feeder, ...).
+/// A ScriptableObject is a data file that lives in the Project window, not in a scene,
+/// so designers edit the numbers in the Inspector and the code never needs to change.
+/// [CreateAssetMenu] adds "Create > Cat Rescue > Helper Definition" to the Project window's right-click menu.
+/// </summary>
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+[CreateAssetMenu(fileName = "Helper_New", menuName = "Cat Rescue/Helper Definition")]
+public class HelperDefinition : ScriptableObject
+{
+    #region Serialized Fields
+
+    // The name shown in the shop.
+    [SerializeField] private string _displayName = "Volunteer";
+
+    // Cost of the very first copy, in Love.
+    [SerializeField] private double _baseCost = 15;
+
+    // How much dearer each copy is than the one before. 1.15 means 15% more every time.
+    [SerializeField] private double _costGrowth = 1.15;
+
+    // Cats per second that ONE copy rescues.
+    [SerializeField] private double _baseRate = 0.1;
+
+    #endregion
+
+    #region Public Properties
+
+    // Read-only access for the code; only the Inspector can change the values.
+    public string DisplayName => _displayName;
+
+    // Cost of the first copy.
+    public double BaseCost => _baseCost;
+
+    // Cost multiplier per copy.
+    public double CostGrowth => _costGrowth;
+
+    // Cats per second per copy.    
+    public double BaseRate => _baseRate;
+
+    #endregion
 }
