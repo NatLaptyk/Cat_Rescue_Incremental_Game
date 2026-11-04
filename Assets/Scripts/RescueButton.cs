@@ -8,7 +8,7 @@ public class RescueButton : MonoBehaviour
 {
     #region Serialized Fields
     [SerializeField] private GameState _gameState;
-    [SerializeField] private double _catsPerClick = 1.0f;
+    [SerializeField] private double _catsPerClick = 1.0;
 
     #endregion
 

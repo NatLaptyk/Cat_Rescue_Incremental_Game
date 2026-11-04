@@ -1,13 +1,13 @@
 using UnityEngine;
 using TMPro;
 
-public class CatsDisplay : MonoBehaviour
-{
     /// <summary>
     /// The HUD: shows cats rescued, Love and cats per second.
     /// Refreshes every frame because these numbers change every frame, so an event would fire just as often.
     /// </summary>
-    
+public class CatsDisplay : MonoBehaviour
+{
+   
     #region Serialized Fields
 
     // _catsText - shows the total cats rescued
@@ -50,8 +50,8 @@ public class CatsDisplay : MonoBehaviour
     /// </summary>
     private void Refresh()
     {
-        _catsText.text = $"Cats: {Mathf.FloorToInt((float)_gameState.Cats):N0}";
-        _loveText.text = $"Love: {Mathf.FloorToInt((float)_gameState.Love):N0}";
+        _catsText.text = $"Cats: {System.Math.Floor(_gameState.Cats):N0}";
+        _loveText.text = $"Love: {System.Math.Floor(_gameState.Love):N0}";
 
         // Guard: the HelperManager only exists from Lesson 2 on; without it, skip the rate line.
         if (_helpers == null)

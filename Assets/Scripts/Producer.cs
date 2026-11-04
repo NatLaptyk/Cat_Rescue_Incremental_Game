@@ -7,27 +7,27 @@ using UnityEngine;
 public class Producer : MonoBehaviour
 {
 
-#region Serialized Fields
-// The script that owns the numbers.
-[SerializeField] private GameState _gameState;
+    #region Serialized Fields
+    // The script that owns the numbers.
+    [SerializeField] private GameState _gameState;
 
-// The script that knows the total cats per second of all helpers.
-[SerializeField] private HelperManager _helpers;
+    // The script that knows the total cats per second of all helpers.
+    [SerializeField] private HelperManager _helpers;
 
-#endregion
+    #endregion
 
-#region Unity Lifecycle
+    #region Unity Lifecycle
 
-    /// <summary>
-    /// Unity calls Update once per frame. It only delegates; the logic lives in Tick.
-    /// </summary>
-    private void Update()
-    {
-        Tick();
-    }
-#endregion
+        /// <summary>
+        /// Unity calls Update once per frame. It only delegates; the logic lives in Tick.
+        /// </summary>
+        private void Update()
+        {
+            Tick();
+        }
+    #endregion
 
-#region Private Methods
+    #region Private Methods
 
     /// <summary>
     /// Adds one frame's worth of production. Time.deltaTime is the length of the last frame in seconds
@@ -35,13 +35,15 @@ public class Producer : MonoBehaviour
     /// </summary>
     private void Tick()
     {
+        double catsPerSecond = _helpers.TotalCatsPerSecond;
+
         // Guard clause: nothing to produce yet, so leave early.
-        if (_catsPerSecond <= 0)
+        if (catsPerSecond <= 0)
         {
             return;
         }
 
-        _gameState.AddCats(_catsPerSecond * Time.deltaTime);
+        _gameState.AddCats(catsPerSecond * Time.deltaTime);
     }
 
     #endregion

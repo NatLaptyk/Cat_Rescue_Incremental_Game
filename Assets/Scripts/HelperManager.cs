@@ -60,7 +60,6 @@ public class HelperManager : MonoBehaviour
     /// Unity calls Awake when the object is loaded, before any script's Start.
     /// Building the states here means HelperListUI can safely read Helpers in its Start.
     /// </summary>
-    
     private void Awake()
     {
         BuildStates();
@@ -78,7 +77,7 @@ public class HelperManager : MonoBehaviour
     /// <returns>True if Love is at least the helper's next cost.</returns>
     public bool CanAfford(HelperState helper)
     {
-        return _gameState.Love >= helper.Definition.Cost;
+        return _gameState.Love >= helper.NextCost;
     }
 
     /// <summary>
@@ -87,7 +86,6 @@ public class HelperManager : MonoBehaviour
     /// </summary>
     /// <param name="helper">The helper to buy.</param>
     /// <returns>True if a copy was bought; false if the player could not afford it.</returns> 
-
     public bool TryBuy(HelperState helper)
     {
         // Guard clause: TrySpendLove only takes the Love when there is enough.
@@ -108,6 +106,9 @@ public class HelperManager : MonoBehaviour
 
     #region Private Methods
 
+    /// <summary>
+    /// Creates one fresh HelperState (zero owned) for every definition in the list.
+    /// </summary>
     private void BuildStates()
     {
         // Clear the list in case this is called more than once.

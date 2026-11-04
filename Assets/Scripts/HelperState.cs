@@ -40,8 +40,10 @@ public class HelperState
     // The number of copies the player owns.
     public int Owned => _owned;
 
+    // Cost of the NEXT copy, recalculated every time it is read: base × growth^owned, rounded up to whole Love.
     public double NextCost => Math.Ceiling(_definition.BaseCost * Math.Pow(_definition.CostGrowth, _owned));
 
+    // What this helper produces in total: copies owned × rate per copy.
     public double CatsPerSecond => _owned * _definition.BaseRate;
 
     #endregion

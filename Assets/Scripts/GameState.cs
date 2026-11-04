@@ -1,4 +1,5 @@
-  using UnityEngine;
+using UnityEngine;
+
 /// <summary>
 /// Holds every number in the game:
 /// Love - the currency, cats rescued this run, cats rescued across all runs, the global production multiplier.
@@ -62,10 +63,10 @@ public class GameState : MonoBehaviour
     /// </summary>
     /// <param name="cost">How much Love the purchase costs.</param>
     /// <returns>True if the Love was spent; false if the player could not afford it, in which case nothing changes.</returns>
-   public bool TrySendLove(double cost)
+   public bool TrySpendLove(double cost)
     {
         // Guard clause: test what can go wrong first and leave early, so the normal path below stays flat.
-        if (_love >= cost)
+        if (_love < cost)
         {
             return false; // Not enough love to send
         }
