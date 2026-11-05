@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c2dedec001302b48b9e8318ba803962, type: 3}
+  m_Name: Upgrade_VolunteerTraining
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeDefinition
+  _displayName: Volunteer Training
+  _description: Volunteers rescue twice as many cats.
+  _cost: 100
+  _effect: 1
+  _multiplier: 2
+  _targetHelper: {fileID: 11400000, guid: acc5b540b8fb13c41b396ff0b1b4f08c, type: 2}
+  _requiredHelper: {fileID: 11400000, guid: acc5b540b8fb13c41b396ff0b1b4f08c, type: 2}
+  _requiredOwned: 1

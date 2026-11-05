@@ -19,8 +19,9 @@ public class RescueButton : MonoBehaviour
     /// </summary>
     public void OnRescueButtonClicked()
     {
-        _gameState.AddCats(_catsPerClick);
-    }
+        // The click multiplier applies here; the global one is applied inside AddCats.
+        _gameState.AddCats(_catsPerClick * _gameState.ClickMultiplier);
 
     #endregion
+    }
 }

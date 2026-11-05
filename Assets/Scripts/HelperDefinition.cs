@@ -24,6 +24,12 @@ public class HelperDefinition : ScriptableObject
     // Cats per second that ONE copy rescues.
     [SerializeField] private double _baseRate = 0.1;
 
+    // Every this many copies owned, the helper's production multiplies (25 means at 25, 50, 75...).
+    [SerializeField] private int _milestoneEvery = 25;
+
+    // The multiplier applied at each milestone. 2 means x2 at 25, x4 at 50, x8 at 75.
+    [SerializeField] private double _milestoneMultiplier = 2;
+
     #endregion
 
     #region Public Properties
@@ -39,6 +45,12 @@ public class HelperDefinition : ScriptableObject
 
     // Cats per second per copy.    
     public double BaseRate => _baseRate;
+
+    // Copies between milestones.
+    public int MilestoneEvery => _milestoneEvery;
+
+    // Multiplier per milestone.
+    public double MilestoneMultiplier => _milestoneMultiplier;
 
     #endregion
 }

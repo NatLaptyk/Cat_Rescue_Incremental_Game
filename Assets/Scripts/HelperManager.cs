@@ -102,6 +102,33 @@ public class HelperManager : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Finds the runtime state for a definition, so upgrades can target a helper by its asset.
+    /// </summary>
+    /// <param name="definition">The helper asset to look for.</param>
+    /// <returns>Its state, or null if the definition is not in this manager's list.</returns>
+    public HelperState GetState(HelperDefinition definition)
+    {
+        foreach (HelperState helper in _helpers)
+        {
+            if (helper.Definition == definition)
+            {
+                return helper;
+            }
+        }
+
+        return null;
+    }
+    
+    /// <summary>
+    /// Raises Changed for something that altered helpers from outside, such as UpgradeManager rebuilding
+    /// multipliers, so every HelperRow refreshes its numbers.
+    /// </summary>
+    public void NotifyChanged()
+    {
+        Changed?.Invoke();
+    }
+
     #endregion
 
     #region Private Methods

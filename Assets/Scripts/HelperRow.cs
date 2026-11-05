@@ -124,7 +124,8 @@ public class HelperRow : MonoBehaviour
     {
         _nameText.text = _helper.Definition.DisplayName;
         _rateText.text = $"{_helper.Definition.BaseRate:0.##} cats/s each";
-        _ownedText.text = _helper.Owned.ToString();
+        // The owned text shows the number of copies and the total multiplier from milestones and upgrades.
+        _ownedText.text = $"{_helper.Owned} (x{_helper.TotalMultiplier:0.#})";
         _costText.text = $"{_helper.NextCost:N0} Love";
     }
 

@@ -15,6 +15,12 @@ public class HelperState
 
     // How many copies the player owns right now.
     private int _owned;
+    
+    // Product of every purchased upgrade that targets this helper. Rebuilt from scratch by UpgradeManager.ApplyAll.
+    private double _upgradeMultiplier = 1;
+
+    // Bonus from upgrades.
+    public double UpgradeMultiplier => _upgradeMultiplier;
 
     #endregion
 
@@ -43,8 +49,29 @@ public class HelperState
     // Cost of the NEXT copy, recalculated every time it is read: base × growth^owned, rounded up to whole Love.
     public double NextCost => Math.Ceiling(_definition.BaseCost * Math.Pow(_definition.CostGrowth, _owned));
 
-    // What this helper produces in total: copies owned × rate per copy.
-    public double CatsPerSecond => _owned * _definition.BaseRate;
+    // Milestone bonus, derived from Owned alone: multiplier^(owned / every). Nothing is stored, so it can never be stale.
+    public double MilestoneMultiplier
+    {
+        get
+        {
+            // Guard: a definition with MilestoneEvery 0 would divide by zero; treat it as "no milestones".
+            if (_definition.MilestoneEvery <= 0)
+            {
+                return 1;
+            }
+
+            // Integer division drops the remainder: 0-24 gives 0, 25-49 gives 1, 50-74 gives 2.
+            int milestonesReached = _owned / _definition.MilestoneEvery;
+
+            return Math.Pow(_definition.MilestoneMultiplier, milestonesReached);
+        }
+    }
+
+    // Everything that multiplies this helper, in one number, for the UI.
+    public double TotalMultiplier => MilestoneMultiplier * _upgradeMultiplier;
+
+    // What this helper produces in total: copies owned x rate per copy x every bonus.
+    public double CatsPerSecond => _owned * _definition.BaseRate * TotalMultiplier;
 
     #endregion
 
@@ -56,6 +83,23 @@ public class HelperState
     public void AddOne()
     {
         _owned++;
+    }
+
+        /// <summary>
+    /// Puts the upgrade bonus back to x1. UpgradeManager.ApplyAll calls this on every helper before re-applying the purchased upgrades.
+    /// </summary>
+    public void ResetUpgradeMultiplier()
+    {
+        _upgradeMultiplier = 1;
+    }
+
+    /// <summary>
+    /// Multiplies the upgrade bonus by one purchased upgrade's factor. Only called from UpgradeManager.ApplyAll, right after a reset.
+    /// </summary>
+    /// <param name="factor">The upgrade's multiplier, e.g. 2.</param>
+    public void ApplyUpgradeMultiplier(double factor)
+    {
+        _upgradeMultiplier *= factor;
     }
 
     #endregion

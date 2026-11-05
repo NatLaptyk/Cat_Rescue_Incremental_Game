@@ -20,8 +20,11 @@ public class GameState : MonoBehaviour
     // Cats rescued over every run. Never resets; Forever Homes are calculated from it.
     [SerializeField] private double _lifetimeCats;
 
-    // Multiplies every gain. 1.0 means no bonus; upgrades raise it later.
-    [SerializeField] private double _multiplier = 1.0;
+    // Multiplies every gain, clicks and helpers alike. Set by UpgradeManager; 1.0 means no bonus.
+    [SerializeField] private double _globalMultiplier = 1.0;
+
+    // Multiplies clicks only. Set by UpgradeManager; 1.0 means no bonus.
+    [SerializeField] private double _clickMultiplier = 1.0;
 
     #endregion
 
@@ -36,12 +39,27 @@ public class GameState : MonoBehaviour
     // Cats rescued in every run so far.
     public double LifetimeCats => _lifetimeCats;
 
-    // The current global multiplier.
-    public double Multiplier => _multiplier; 
+    // The multiplier applied to everything.
+    public double GlobalMultiplier => _globalMultiplier;
+
+    // The extra multiplier applied to clicks only.
+    public double ClickMultiplier => _clickMultiplier;
 
     #endregion
 
     #region Public Methods
+
+    /// <summary>
+    /// Replaces both multipliers with freshly computed values. Only UpgradeManager.ApplyAll calls this,
+    /// and it always passes totals rebuilt from scratch, never "the old value times something".
+    /// </summary>
+    /// <param name="globalMultiplier">Product of every purchased global upgrade (1 if none).</param>
+    /// <param name="clickMultiplier">Product of every purchased click upgrade (1 if none).</param>
+    public void SetMultipliers(double globalMultiplier, double clickMultiplier)
+    {
+        _globalMultiplier = globalMultiplier;
+        _clickMultiplier = clickMultiplier;
+    }
 
     /// <summary>
     /// Records rescued cats in this run's count and the lifetime count, and pays out the same amount of Love.
@@ -50,7 +68,7 @@ public class GameState : MonoBehaviour
     /// <param name="amount">Cats rescued before the multiplier. Can be a fraction, e.g. 0.016 for one frame of production.</param>
     public void AddCats(double amount)
     {
-        double gained = amount * _multiplier;
+        double gained = amount * _globalMultiplier;
         _cats += gained;
         _lifetimeCats += gained;
 
