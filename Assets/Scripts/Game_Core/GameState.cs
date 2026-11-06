@@ -26,6 +26,9 @@ public class GameState : MonoBehaviour
     // Multiplies clicks only. Set by UpgradeManager; 1.0 means no bonus.
     [SerializeField] private double _clickMultiplier = 1.0;
 
+    // Cats one laser click rescues before any multiplier.
+    [SerializeField] private double _catsPerClick = 1.0;
+
     #endregion
 
     #region Properties
@@ -62,8 +65,18 @@ public class GameState : MonoBehaviour
     }
 
     /// <summary>
+    /// One laser click. The only place click maths lives: click power x click upgrades x the pounce multiplier.
+    /// The global multiplier is applied inside AddCats, like every other gain.
+    /// </summary>
+    /// <param name="pounceMultiplier">From LaserPointer's table: 1 when no cat pounced, 3 for one cat, and so on.</param>
+    public void Click(double pounceMultiplier)
+    {
+        AddCats(_catsPerClick * _clickMultiplier * pounceMultiplier);
+    }
+
+    /// <summary>
     /// Records rescued cats in this run's count and the lifetime count, and pays out the same amount of Love.
-    /// Called by the click (RescueButton) and by the helpers' production (Producer) every frame.
+    /// Called by the click (LaserPointer) and by the helpers' production (Producer) every frame.
     /// </summary>
     /// <param name="amount">Cats rescued before the multiplier. Can be a fraction, e.g. 0.016 for one frame of production.</param>
     public void AddCats(double amount)
@@ -81,7 +94,7 @@ public class GameState : MonoBehaviour
     /// </summary>
     /// <param name="cost">How much Love the purchase costs.</param>
     /// <returns>True if the Love was spent; false if the player could not afford it, in which case nothing changes.</returns>
-   public bool TrySpendLove(double cost)
+    public bool TrySpendLove(double cost)
     {
         // Guard clause: test what can go wrong first and leave early, so the normal path below stays flat.
         if (_love < cost)
