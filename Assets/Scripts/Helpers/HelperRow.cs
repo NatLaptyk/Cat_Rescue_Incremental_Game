@@ -123,10 +123,10 @@ public class HelperRow : MonoBehaviour
     private void Refresh()
     {
         _nameText.text = _helper.Definition.DisplayName;
-        _rateText.text = $"{_helper.Definition.BaseRate:0.##} cats/s each";
+        _rateText.text = $"{NumberFormatter.Format(_helper.CatsPerSecond, 1)} cats/s each";
         // The owned text shows the number of copies and the total multiplier from milestones and upgrades.
         _ownedText.text = $"{_helper.Owned} (x{_helper.TotalMultiplier:0.#})";
-        _costText.text = $"{_helper.NextCost:N0} Love";
+        _costText.text = $"{NumberFormatter.Format(_helper.NextCost)} Love";
     }
 
     #endregion

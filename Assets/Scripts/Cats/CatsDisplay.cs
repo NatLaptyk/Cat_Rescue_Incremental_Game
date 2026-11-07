@@ -50,8 +50,8 @@ public class CatsDisplay : MonoBehaviour
     /// </summary>
     private void Refresh()
     {
-        _catsText.text = $"Cats: {System.Math.Floor(_gameState.Cats):N0}";
-        _loveText.text = $"Love: {System.Math.Floor(_gameState.Love):N0}";
+        _catsText.text = $"Cats: {NumberFormatter.Format(_gameState.Cats)}";
+        _loveText.text = $"Love: {NumberFormatter.Format(_gameState.Love)}";
 
         // Guard: the HelperManager only exists from Lesson 2 on; without it, skip the rate line.
         if (_helpers == null)
@@ -59,7 +59,7 @@ public class CatsDisplay : MonoBehaviour
             return;
         }
 
-        _rateText.text = $"{_helpers.TotalCatsPerSecond:0.#} cats/s";
+        _rateText.text = $"{NumberFormatter.Format(_helpers.TotalCatsPerSecond, 1)} cats/s";
     }
 
     #endregion

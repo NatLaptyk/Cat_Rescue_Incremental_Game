@@ -120,7 +120,7 @@ public class UpgradeRow : MonoBehaviour
     {
         _nameText.text = _upgrade.DisplayName;
         _descriptionText.text = _upgrade.Description;
-        _costText.text = $"{_upgrade.Cost:N0} Love";
+        _costText.text = $"{NumberFormatter.Format(_upgrade.Cost)} Love";
 
         // SetActive(false) hides the GameObject and everything under it; the layout group skips hidden rows.
         gameObject.SetActive(_upgrades.IsAvailable(_upgrade));
