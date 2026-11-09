@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee836a155b010494e85e1e34736f6225, type: 3}
+  m_Name: Coat_Black
+  m_EditorClassIdentifier: Assembly-CSharp::CatCoat
+  _idle: {fileID: -951800469, guid: 36e14d9fb838647d9b1897f0f9f582bf, type: 3}
+  _walk: {fileID: 1481170962, guid: 36e14d9fb838647d9b1897f0f9f582bf, type: 3}
+  _stalk: {fileID: -1043644625, guid: 36e14d9fb838647d9b1897f0f9f582bf, type: 3}
+  _pounce: {fileID: 1727446698, guid: 36e14d9fb838647d9b1897f0f9f582bf, type: 3}

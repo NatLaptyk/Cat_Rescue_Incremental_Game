@@ -209,13 +209,13 @@ public class MapCamera : MonoBehaviour
     }
 
     /// <summary>
-    /// Ends the drag and puts the normal cursor back.
+    /// Ends the drag and puts the default cursor back.
     /// </summary>
     private void StopPan()
     {
         _isPanning = false;
 
-        //null means "the operating system's normal arrow".
+        // null means "the default cursor from Project Settings" (the paw).
         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
     }
 
