@@ -28,6 +28,9 @@ public class HelperRow : MonoBehaviour
     // The Hire button.
     [SerializeField] private Button _buyButton;
 
+    // The helper's picture, the same one the icon bar shows.
+    [SerializeField] private Image _iconImage;
+
     #endregion
 
     #region Private Fields
@@ -80,6 +83,7 @@ public class HelperRow : MonoBehaviour
     {
         _manager = manager;
         _helper = helper;
+        ShowIcon(helper.Definition.Icon);
 
         // onClick is the same list you see as On Click () in the Inspector; AddListener adds a method to it from code.
         _buyButton.onClick.AddListener(OnBuyClicked);
@@ -127,6 +131,24 @@ public class HelperRow : MonoBehaviour
         // The owned text shows the number of copies and the total multiplier from milestones and upgrades.
         _ownedText.text = $"{_helper.Owned} (x{_helper.TotalMultiplier:0.#})";
         _costText.text = $"{NumberFormatter.Format(_helper.NextCost)} Love";
+    }
+
+    /// <summary>
+    /// Puts the picture into the row. The picture never changes, so this runs once, from Bind.
+    /// </summary>
+    /// <param name="icon">The picture from the data asset. It is null when the asset has none.</param>
+    private void ShowIcon(Sprite icon)
+    {
+        // Guard: the Icon Image slot on the row prefab is empty. Skip the picture instead of crashing.
+        if (_iconImage == null)
+        {
+            return;
+        }
+
+        _iconImage.sprite = icon;
+
+        // An Image without a picture draws a plain white square. Hide it when the asset has no icon.
+        _iconImage.enabled = icon != null;
     }
 
     #endregion

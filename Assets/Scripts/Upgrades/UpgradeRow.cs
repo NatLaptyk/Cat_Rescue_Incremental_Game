@@ -22,6 +22,9 @@ public class UpgradeRow : MonoBehaviour
     // The Buy button.
     [SerializeField] private Button _buyButton;
 
+    // The upgrade's picture, the same one the icon bar shows.
+    [SerializeField] private Image _iconImage;
+
     #endregion
 
     #region Private Fields
@@ -78,6 +81,7 @@ public class UpgradeRow : MonoBehaviour
         _upgrades = upgrades;
         _helpers = helpers;
         _upgrade = upgrade;
+        ShowIcon(upgrade.Icon);
 
         _buyButton.onClick.AddListener(OnBuyClicked);
         _upgrades.Changed += Refresh;
@@ -124,6 +128,24 @@ public class UpgradeRow : MonoBehaviour
 
         // SetActive(false) hides the GameObject and everything under it; the layout group skips hidden rows.
         gameObject.SetActive(_upgrades.IsAvailable(_upgrade));
+    }
+
+    /// <summary>
+    /// Puts the picture into the row. The picture never changes, so this runs once, from Bind.
+    /// </summary>
+    /// <param name="icon">The picture from the data asset. It is null when the asset has none.</param>
+    private void ShowIcon(Sprite icon)
+    {
+        // Guard: the Icon Image slot on the row prefab is empty. Skip the picture instead of crashing.
+        if (_iconImage == null)
+        {
+            return;
+        }
+
+        _iconImage.sprite = icon;
+
+        // An Image without a picture draws a plain white square. Hide it when the asset has no icon.
+        _iconImage.enabled = icon != null;
     }
 
     #endregion
