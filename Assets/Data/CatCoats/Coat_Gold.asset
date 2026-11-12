@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee836a155b010494e85e1e34736f6225, type: 3}
+  m_Name: Coat_Gold
+  m_EditorClassIdentifier: Assembly-CSharp::CatCoat
+  _walk:
+  - {fileID: -9056812458171092890, guid: 2e0cba8a3484042e699e7ef6ad30ea60, type: 3}
+  - {fileID: 1198887456, guid: 2e0cba8a3484042e699e7ef6ad30ea60, type: 3}
+  _creep:
+  - {fileID: -1824311999, guid: da8af1fb3a7f84abc99e2afa35985dd0, type: 3}
+  _leap:
+  - {fileID: -851434720, guid: da8af1fb3a7f84abc99e2afa35985dd0, type: 3}
+  _stand:
+  - {fileID: -377378756, guid: 72c4e20f602b448b3a8ae6b0702e1370, type: 3}
+  - {fileID: -1160029132, guid: 72c4e20f602b448b3a8ae6b0702e1370, type: 3}
+  _sit:
+  - {fileID: 1382512318179384502, guid: da8af1fb3a7f84abc99e2afa35985dd0, type: 3}
+  _lie:
+  - {fileID: 1437760659, guid: da8af1fb3a7f84abc99e2afa35985dd0, type: 3}
+  _tailSwish:
+  - {fileID: 1756458585, guid: 72c4e20f602b448b3a8ae6b0702e1370, type: 3}
+  - {fileID: -1911091438, guid: 72c4e20f602b448b3a8ae6b0702e1370, type: 3}
+  - {fileID: -450908801, guid: 72c4e20f602b448b3a8ae6b0702e1370, type: 3}
+  - {fileID: -1185874477, guid: 72c4e20f602b448b3a8ae6b0702e1370, type: 3}

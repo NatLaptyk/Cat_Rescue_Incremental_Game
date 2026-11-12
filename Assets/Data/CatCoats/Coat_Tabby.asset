@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee836a155b010494e85e1e34736f6225, type: 3}
+  m_Name: Coat_Tabby
+  m_EditorClassIdentifier: Assembly-CSharp::CatCoat
+  _walk:
+  - {fileID: 1558641393402135243, guid: eb80ab7c2907d4574bbb0b272c643cd6, type: 3}
+  - {fileID: 1306147827, guid: eb80ab7c2907d4574bbb0b272c643cd6, type: 3}
+  _creep:
+  - {fileID: -97270987, guid: 2192a771c988743da87b9df5f19d635b, type: 3}
+  _leap:
+  - {fileID: -550465868, guid: 2192a771c988743da87b9df5f19d635b, type: 3}
+  _stand:
+  - {fileID: 1301507797, guid: fb23ed394d6a14f6599e2e6357f2cae0, type: 3}
+  _sit:
+  - {fileID: -87461846, guid: 2192a771c988743da87b9df5f19d635b, type: 3}
+  _lie:
+  - {fileID: -577328666, guid: 2192a771c988743da87b9df5f19d635b, type: 3}
+  _tailSwish:
+  - {fileID: 1425424917, guid: fb23ed394d6a14f6599e2e6357f2cae0, type: 3}
+  - {fileID: 7101320, guid: fb23ed394d6a14f6599e2e6357f2cae0, type: 3}
+  - {fileID: 136447700, guid: fb23ed394d6a14f6599e2e6357f2cae0, type: 3}
+  - {fileID: 25974479, guid: fb23ed394d6a14f6599e2e6357f2cae0, type: 3}

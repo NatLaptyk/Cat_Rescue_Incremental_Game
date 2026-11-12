@@ -40,6 +40,9 @@ public class MapMarker : MonoBehaviour
     // The fog over the neighbourhood's area, shown while locked.
     [SerializeField] private GameObject _fog;
 
+    // The coloured area of the neighbourhood, shown once it is unlocked.
+    [SerializeField] private GameObject _unlockedArea;
+
     // The "You are here" pin.
     [SerializeField] private GameObject _youAreHere;
 
@@ -123,6 +126,8 @@ public class MapMarker : MonoBehaviour
         // "!" means "not": the lock and the fog show only while the neighbourhood is NOT open.
         SetVisible(_lockIcon, !_isUnlocked);
         SetVisible(_fog, !_isUnlocked);
+        // No "!" here: the coloured area shows only while the neighbourhood IS open.
+        SetVisible(_unlockedArea, _isUnlocked);
         SetVisible(_youAreHere, _isCurrent);
     }
 

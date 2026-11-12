@@ -1,58 +1,99 @@
 using UnityEngine;
 
 /// <summary>
-/// One stray cat on screen. Wanders, stalks the laser dot when it comes close, leaps on it when the
-/// player clicks nearby, then trots off the edge and is destroyed. The spawner creates cats from a prefab
-/// and calls Initialize, so this script never looks anything up by itself.
+/// One stray cat on screen. It walks between spots, rests in different ways, stalks the laser dot when it
+/// comes close, leaps on it when the player clicks nearby, then bursts into hearts.
+/// The cat's position is the spot on the ground under it; the CatBody child draws the picture.
+/// The spawner creates cats from a prefab and calls Initialize, so this script never looks anything up by itself.
 /// </summary>
 public class Cat : MonoBehaviour
 {
     #region Serialized Fields
 
-    // Draws the current pose. Dragged in on the prefab.
-    [SerializeField] private SpriteRenderer _spriteRenderer;
+    [Header("Parts")]
+    // The child object that draws and animates the cat. Dragged in on the prefab.
+    [SerializeField] private CatBody _body;
 
-    // World units per second while wandering.
+    // The heart burst this cat turns into after a pounce. Drag the HeartBurst prefab here on the cat prefab.
+    [SerializeField] private HeartBurst _heartBurstPrefab;
+
+    // Layers a cat may not walk across (the buildings). Set on the cat prefab.
+    [SerializeField] private LayerMask _blockedLayers;
+
+    [Header("Speeds, in world units per second")]
+    // On a short stroll.
     [SerializeField] private float _wanderSpeed = 1.2f;
 
-    // World units per second while creeping toward the dot.
+    // On a long trip across the map.
+    [SerializeField] private float _runSpeed = 2.6f;
+
+    // While creeping toward the dot.
     [SerializeField] private float _stalkSpeed = 2.5f;
 
-    // World units per second during the leap.
+    // During the leap.
     [SerializeField] private float _pounceSpeed = 6f;
 
-    // World units per second while leaving.
+    // While leaving.
     [SerializeField] private float _leaveSpeed = 4f;
 
+    [Header("Walking")]
+    // A stroll ends within this distance of where the cat is, in world units.
+    [SerializeField] private float _strollRadius = 3f;
+
+    // How often a walk is a long trip to anywhere on the map instead of a stroll. 0 is never, 1 is always.
+    [SerializeField] private float _longTripChance = 0.15f;
+
+    [Header("Resting: X is the shortest time, Y the longest, in seconds")]
+    // Standing and looking around.
+    [SerializeField] private Vector2 _standSeconds = new Vector2(0.5f, 1.5f);
+
+    // Sitting.
+    [SerializeField] private Vector2 _sitSeconds = new Vector2(1.5f, 4f);
+
+    // Crouched with the tail swishing.
+    [SerializeField] private Vector2 _tailSwishSeconds = new Vector2(2f, 5f);
+
+    // Lying down for a nap.
+    [SerializeField] private Vector2 _napSeconds = new Vector2(4f, 9f);
+
+    [Header("The laser")]
     // How close the dot must be for the cat to notice it (about 250 px).
     [SerializeField] private float _noticeRadius = 2.5f;
 
     // The cat stops this far from the dot so several cats can crowd around it.
     [SerializeField] private float _stopDistance = 0.45f;
 
-    // Shortest sit between wander targets, in seconds.
-    [SerializeField] private float _pauseMin = 0.5f;
-
-    // Longest sit between wander targets, in seconds.
-    [SerializeField] private float _pauseMax = 2f;
-
-    // How long the pounce pose is held on the dot before the cat leaves, in seconds.
+    // How long the landing pose is held on the dot before the hearts, in seconds.
     [SerializeField] private float _pounceHold = 0.3f;
 
-    // The heart burst this cat turns into after a pounce. Drag the HeartBurst prefab here on the cat prefab.
-    [SerializeField] private HeartBurst _heartBurstPrefab;
+    [Header("Animation")]
+    // Pictures per second for the walk. A run plays twice as fast.
+    [SerializeField] private float _walkFramesPerSecond = 6f;
 
-    // Layers a cat may not pick as a place to walk to (the buildings). Set on the cat prefab.
-    [SerializeField] private LayerMask _blockedLayers;
+    // Pictures per second for resting animations such as the tail swish.
+    [SerializeField] private float _restFramesPerSecond = 4f;
+
+    [Header("Personality: each cat rolls its own number between X and Y")]
+    // Multiplies this cat's walking and running speed.
+    [SerializeField] private Vector2 _speedRange = new Vector2(0.8f, 1.25f);
+
+    // Multiplies how long this cat rests.
+    [SerializeField] private Vector2 _restRange = new Vector2(0.6f, 1.6f);
+
+    // Multiplies how far away this cat notices the dot.
+    [SerializeField] private Vector2 _curiosityRange = new Vector2(0.7f, 1.3f);
 
     #endregion
 
     #region Private Fields
 
+    // How far above the ground the middle of a cat is, in world units. The hearts start there.
+    private const float BodyHeight = 0.15f;
+
     // Given by Initialize: the dot to watch.
     private LaserPointer _laser;
 
-    // Given by Initialize: which colour and poses to draw.
+    // Given by Initialize: which colour and pictures to draw.
     private CatCoat _coat;
 
     // Given by Initialize: the rectangle to live in.
@@ -64,8 +105,29 @@ public class Cat : MonoBehaviour
     // Where the cat is heading in its current state.
     private Vector3 _target;
 
-    // Seconds left to sit still (Wander) or to hold the pounce pose (Pounce).
+    // Seconds left to rest (Wander) or to hold the landing pose (Pounce).
     private float _timer;
+
+    // How fast the cat is walking to its current wander target.
+    private float _moveSpeed;
+
+    // True from the moment the cat appears until it has chosen its first walk.
+    private bool _isNewArrival;
+
+    // True while lying down. A napping cat only notices a dot that comes close.
+    private bool _isNapping;
+
+    // True while the cat sits next to the dot, waiting for the click.
+    private bool _isWaitingAtDot;
+
+    // This cat's own speed multiplier, rolled once in Initialize.
+    private float _speedFactor = 1f;
+
+    // This cat's own rest-time multiplier, rolled once in Initialize.
+    private float _restFactor = 1f;
+
+    // This cat's own notice-radius multiplier, rolled once in Initialize.
+    private float _curiosity = 1f;
 
     #endregion
 
@@ -91,10 +153,10 @@ public class Cat : MonoBehaviour
     #region Public Methods
 
     /// <summary>
-    /// Gives the cat what it needs to live. Called once by CatSpawner right after Instantiate.
+    /// Gives the cat what it needs to live and rolls its personality. Called once by CatSpawner right after Instantiate.
     /// </summary>
     /// <param name="laser">The laser pointer to watch.</param>
-    /// <param name="coat">Which colour and poses to draw.</param>
+    /// <param name="coat">Which colour and pictures to draw.</param>
     /// <param name="playArea">The rectangle to wander in.</param>
     public void Initialize(LaserPointer laser, CatCoat coat, PlayArea playArea)
     {
@@ -102,7 +164,14 @@ public class Cat : MonoBehaviour
         _coat = coat;
         _playArea = playArea;
 
-        StartWandering();
+        // Random.Range with floats gives any number between the two, so no two cats are quite alike.
+        _speedFactor = Random.Range(_speedRange.x, _speedRange.y);
+        _restFactor = Random.Range(_restRange.x, _restRange.y);
+        _curiosity = Random.Range(_curiosityRange.x, _curiosityRange.y);
+
+        _isNewArrival = true;
+        _state = CatState.Wander;
+        PickWanderTarget();
     }
 
     /// <summary>
@@ -114,22 +183,23 @@ public class Cat : MonoBehaviour
         _state = CatState.Pounce;
         _target = point;
         _timer = _pounceHold;
-        _spriteRenderer.sprite = _coat.Pounce;
+        _isNapping = false;
+
+        _body.Play(_coat.Leap, _restFramesPerSecond, false);
     }
 
     /// <summary>
-    /// Whether the cat can get to a point in a straight line without its feet crossing the ground a building stands on.
+    /// Whether the cat can get to a point in a straight line without crossing the ground a building stands on.
     /// The cat uses it to choose where to walk; LaserPointer uses it to choose which cats may leap.
     /// </summary>
-    /// <param name="point">Where the cat would go, measured like transform.position (the middle of the cat).</param>
+    /// <param name="point">Where the cat would go.</param>
     /// <returns>True if the way is clear.</returns>
     public bool CanReach(Vector3 point)
     {
-        // Footprints are about where feet may stand, so both ends of the line are moved down to the feet.
+        // The cat's position is its feet, so the footprints can be asked about it directly.
         // Vector2 is a point with only x and y, which is what 2D physics works with.
-        Vector3 feetOffset = FeetOffset();
-        Vector2 feetNow = transform.position + feetOffset;
-        Vector2 feetThere = point + feetOffset;
+        Vector2 feetNow = transform.position;
+        Vector2 feetThere = point;
 
         // Special case: the cat is already standing on a footprint, so every line from here would count as blocked.
         // Only ask that the destination is free. The cat then walks straight out instead of sitting there for ever.
@@ -181,17 +251,17 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
-    /// Wander: walk to a random point, sit for a moment, pick another. Switches to Stalk when the dot comes close.
+    /// Wander: walk somewhere, rest for a while, walk somewhere else. Switches to Stalk when the dot comes close.
     /// </summary>
     private void TickWander()
     {
-        if (DotIsNear(_noticeRadius))
+        if (DotIsNear(NoticeRadius()))
         {
-            _state = CatState.Stalk;
+            StartStalking();
             return;
         }
 
-        // Sitting: count the pause down, then choose a new target.
+        // Resting: count the rest down, then choose somewhere new to go.
         if (_timer > 0f)
         {
             _timer -= Time.deltaTime;
@@ -204,40 +274,54 @@ public class Cat : MonoBehaviour
             return;
         }
 
-        MoveTowards(_target, _wanderSpeed);
+        MoveTowards(_target, _moveSpeed);
 
         if (HasReached(_target))
         {
-            _timer = Random.Range(_pauseMin, _pauseMax);
-            _spriteRenderer.sprite = _coat.Idle;
+            StartResting();
         }
     }
 
     /// <summary>
-    /// Stalk: creep toward the dot and wait next to it. Goes back to Wander when the dot moves away or switches off.
+    /// Stalk: creep toward the dot, then wait next to it with the tail swishing.
+    /// Goes back to Wander when the dot moves away, hides behind a building or switches off.
     /// </summary>
     private void TickStalk()
     {
         // 1.2x the notice radius on the way out, so a cat at the edge does not flip between states every frame.
-        if (!DotIsNear(_noticeRadius * 1.2f))
+        if (!DotIsNear(NoticeRadius() * 1.2f))
         {
-            StartWandering();
+            LoseInterest();
             return;
         }
 
-        _spriteRenderer.sprite = _coat.Stalk;
+        float distance = Vector3.Distance(transform.position, _laser.Position);
 
-        // Close enough: crouch and wait for the click.
-        if (Vector3.Distance(transform.position, _laser.Position) <= _stopDistance)
+        // Close enough: start waiting. Only stop waiting once the dot has moved a quarter further away,
+        // so a dot that trembles at the edge does not make the cat twitch between two poses.
+        if (distance <= _stopDistance)
         {
+            _isWaitingAtDot = true;
+        }
+        else if (distance > _stopDistance * 1.25f)
+        {
+            _isWaitingAtDot = false;
+        }
+
+        if (_isWaitingAtDot)
+        {
+            // Watch the dot with the tail swishing twice as fast as usual: ready to pounce.
+            _body.FaceLeft(_laser.Position.x < transform.position.x);
+            _body.Play(_coat.TailSwish, _restFramesPerSecond * 2f, true);
             return;
         }
 
+        _body.Play(_coat.Creep, _restFramesPerSecond, false);
         MoveTowards(_laser.Position, _stalkSpeed);
     }
 
     /// <summary>
-    /// Pounce: fly to the clicked point, hold the pose briefly, then burst into hearts.
+    /// Pounce: fly to the clicked point, hold the landing pose briefly, then burst into hearts.
     /// </summary>
     private void TickPounce()
     {
@@ -246,6 +330,9 @@ public class Cat : MonoBehaviour
             MoveTowards(_target, _pounceSpeed);
             return;
         }
+
+        // Landed.
+        _body.Play(_coat.Creep, _restFramesPerSecond, false);
 
         _timer -= Time.deltaTime;
 
@@ -268,9 +355,12 @@ public class Cat : MonoBehaviour
             StartLeaving();
             return;
         }
-        // Create the burst at the cat's position. Quaternion.identity means "no rotation".
-        // No parent is given, so the burst is not a child of the cat and survives the cat being destroyed.
-        Instantiate(_heartBurstPrefab, transform.position, Quaternion.identity);
+
+        // The cat's position is on the ground, so the burst starts a little higher, at the middle of the cat.
+        Vector3 middle = transform.position + new Vector3(0f, BodyHeight, 0f);
+
+        // Quaternion.identity means "no rotation". No parent is given, so the burst survives the cat being destroyed.
+        Instantiate(_heartBurstPrefab, middle, Quaternion.identity);
 
         // Destroy removes the cat at the end of the frame; the spawner's child count drops by one.
         Destroy(gameObject);
@@ -293,22 +383,108 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
-    /// Switches to Wander with a fresh target.
-    /// </summary>
-    private void StartWandering()
-    {
-        _state = CatState.Wander;
-        _timer = 0f;
-        PickWanderTarget();
-    }
-
-    /// <summary>
-    /// Chooses a new random point to walk to and shows the walking pose.
+    /// Chooses where to walk next: usually a short stroll nearby, sometimes a run to anywhere on the map.
     /// </summary>
     private void PickWanderTarget()
     {
-        _target = RandomFreePoint();
-        _spriteRenderer.sprite = _coat.Walk;
+        _isNapping = false;
+
+        // A new cat always starts with a long trip, so cats spread over the map instead of bunching at the edges.
+        // "||" means "or". Random.value is a random number from 0 to 1.
+        bool longTrip = _isNewArrival || Random.value < _longTripChance;
+
+        _target = RandomFreePoint(longTrip);
+
+        // Guard: no clear path turned up, so the target is where the cat already is. Rest again and try later.
+        if (HasReached(_target))
+        {
+            StartResting();
+            return;
+        }
+
+        _isNewArrival = false;
+
+        if (longTrip)
+        {
+            // A long trip is a run: faster feet and faster pictures.
+            _moveSpeed = _runSpeed * _speedFactor;
+            _body.Play(_coat.Walk, _walkFramesPerSecond * 2f, false);
+        }
+        else
+        {
+            _moveSpeed = _wanderSpeed * _speedFactor;
+            _body.Play(_coat.Walk, _walkFramesPerSecond, false);
+        }
+    }
+
+    /// <summary>
+    /// Chooses one of four ways to rest, each with its own picture and its own length.
+    /// </summary>
+    private void StartResting()
+    {
+        _isNapping = false;
+
+        // Random.value is a random number from 0 to 1. Each "if" takes a slice of that range,
+        // and the size of the slice is the chance: 0 to 0.3 is 30%, 0.3 to 0.6 is 30%, and so on.
+        float roll = Random.value;
+
+        if (roll < 0.3f)
+        {
+            // Stand and look around.
+            Rest(_coat.Stand, false, _standSeconds);
+        }
+        else if (roll < 0.6f)
+        {
+            // Sit down.
+            Rest(_coat.Sit, false, _sitSeconds);
+        }
+        else if (roll < 0.85f)
+        {
+            // Crouch and swish the tail up and down.
+            Rest(_coat.TailSwish, true, _tailSwishSeconds);
+        }
+        else
+        {
+            // Lie down for a nap.
+            Rest(_coat.Lie, false, _napSeconds);
+            _isNapping = true;
+        }
+    }
+
+    /// <summary>
+    /// Shows a resting picture and starts the rest timer.
+    /// </summary>
+    /// <param name="frames">The pictures to show.</param>
+    /// <param name="backAndForth">True to play the pictures to the end and back again.</param>
+    /// <param name="seconds">X is the shortest rest, Y the longest.</param>
+    private void Rest(Sprite[] frames, bool backAndForth, Vector2 seconds)
+    {
+        _body.Play(frames, _restFramesPerSecond, backAndForth);
+
+        // A lazy cat rests longer, a restless one shorter.
+        float length = Random.Range(seconds.x, seconds.y) * _restFactor;
+
+        // Mathf.Max picks the bigger number: a rest is never shorter than a tenth of a second.
+        _timer = Mathf.Max(length, 0.1f);
+    }
+
+    /// <summary>
+    /// Switches to Stalk.
+    /// </summary>
+    private void StartStalking()
+    {
+        _state = CatState.Stalk;
+        _isNapping = false;
+        _isWaitingAtDot = false;
+    }
+
+    /// <summary>
+    /// Back to Wander after the dot went away. The cat sits for a moment first, the way a cat does when its toy disappears.
+    /// </summary>
+    private void LoseInterest()
+    {
+        _state = CatState.Wander;
+        Rest(_coat.Sit, false, _standSeconds);
     }
 
     /// <summary>
@@ -318,7 +494,24 @@ public class Cat : MonoBehaviour
     {
         _state = CatState.Leave;
         _target = _playArea.NearestExit(transform.position);
-        _spriteRenderer.sprite = _coat.Walk;
+        _body.Play(_coat.Walk, _walkFramesPerSecond * 2f, false);
+    }
+
+    /// <summary>
+    /// How far away this cat notices the dot right now.
+    /// </summary>
+    /// <returns>A distance in world units.</returns>
+    private float NoticeRadius()
+    {
+        float radius = _noticeRadius * _curiosity;
+
+        // A napping cat only wakes up for a dot that comes close.
+        if (_isNapping)
+        {
+            radius *= 0.5f;
+        }
+
+        return radius;
     }
 
     /// <summary>
@@ -350,8 +543,13 @@ public class Cat : MonoBehaviour
     /// <param name="speed">World units per second.</param>
     private void MoveTowards(Vector3 target, float speed)
     {
-        // The sprites face right; flipX mirrors them when the target is to the left.
-        _spriteRenderer.flipX = target.x < transform.position.x;
+        float sideways = target.x - transform.position.x;
+
+        // Only turn when the target is clearly to one side. Going straight up or down, the cat keeps facing the way it was.
+        if (Mathf.Abs(sideways) > 0.01f)
+        {
+            _body.FaceLeft(sideways < 0f);
+        }
 
         // MoveTowards steps at most speed x deltaTime toward the target and never overshoots it.
         transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
@@ -368,15 +566,33 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
-    /// Picks a random point in the play area that the cat can walk straight to without crossing a building.
+    /// Picks a random point the cat can walk straight to without crossing a building.
     /// </summary>
+    /// <param name="anywhere">True for anywhere on the map, false for a short step from where the cat is.</param>
     /// <returns>A point to walk to, or the cat's own position when no such point turned up.</returns>
-    private Vector3 RandomFreePoint()
+    private Vector3 RandomFreePoint(bool anywhere)
     {
         // Try up to 20 random points and take the first one with a clear path.
         for (int attempt = 0; attempt < 20; attempt++)
         {
-            Vector3 point = _playArea.RandomPointInside();
+            Vector3 point;
+
+            if (anywhere)
+            {
+                point = _playArea.RandomPointInside();
+            }
+            else
+            {
+                // Random.insideUnitCircle is a random point inside a circle of radius 1. Times the stroll radius, it is a random step.
+                Vector2 step = Random.insideUnitCircle * _strollRadius;
+                point = transform.position + new Vector3(step.x, step.y, 0f);
+            }
+
+            // Guard: a step can land outside the map. "continue" jumps to the next try.
+            if (!_playArea.Contains(point))
+            {
+                continue;
+            }
 
             if (CanReach(point))
             {
@@ -384,23 +600,9 @@ public class Cat : MonoBehaviour
             }
         }
 
-        // Twenty misses in a row: stay put. The cat's own position counts as "arrived" at once.
-        // TickWander then sits the cat down for a pause, and after the pause this method runs again.
+        // Twenty misses in a row: stay put. PickWanderTarget sees that and lets the cat rest again.
         return transform.position;
     }
-
-    /// <summary>
-    /// The step from the cat's position (the middle of its sprite) down to its feet (the sprite's bottom edge).
-    /// </summary>
-    /// <returns>A vector pointing straight down from the position to the feet.</returns>
-    private Vector3 FeetOffset()
-    {
-        // bounds.min.y is the lowest point of the sprite in the world: the same "feet" YSorter sorts by.
-        float feetY = _spriteRenderer.bounds.min.y;
-
-        return new Vector3(0f, feetY - transform.position.y, 0f);
-    }
-
 
     #endregion
 }

@@ -16,3 +16,6 @@ MonoBehaviour:
   _baseCost: 100
   _costGrowth: 1.15
   _baseRate: 1
+  _milestoneEvery: 25
+  _milestoneMultiplier: 2
+  _icon: {fileID: 5219215783889019881, guid: f2f167f93c2214749bdf31117544c1a5, type: 3}

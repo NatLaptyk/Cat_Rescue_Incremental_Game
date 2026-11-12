@@ -12,7 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee836a155b010494e85e1e34736f6225, type: 3}
   m_Name: Coat_Brown
   m_EditorClassIdentifier: Assembly-CSharp::CatCoat
-  _idle: {fileID: 1779313042, guid: 518f32fb50e864acbaec82adcf733959, type: 3}
-  _walk: {fileID: -702548647, guid: 518f32fb50e864acbaec82adcf733959, type: 3}
-  _stalk: {fileID: -899730390, guid: 518f32fb50e864acbaec82adcf733959, type: 3}
-  _pounce: {fileID: 1935116191, guid: 518f32fb50e864acbaec82adcf733959, type: 3}
+  _walk:
+  - {fileID: -4149004217922896742, guid: 6ac1798d076b342b89588af3b2f2010e, type: 3}
+  - {fileID: 2076692784, guid: e4bbaed1c056741e3aa902773762b856, type: 3}
+  _creep:
+  - {fileID: 266935415, guid: 2a3ca0572af9d491ba2f9098f7d3cff9, type: 3}
+  _leap:
+  - {fileID: 564766101, guid: 7cbc230969b1f4ce5b858c72ea0f7877, type: 3}
+  _stand:
+  - {fileID: 1826929963, guid: 2a3fa41f9f32e49c7b0fa5326f502e8a, type: 3}
+  _sit:
+  - {fileID: -734657855, guid: 7cbc230969b1f4ce5b858c72ea0f7877, type: 3}
+  _lie:
+  - {fileID: 2056658747, guid: 7cbc230969b1f4ce5b858c72ea0f7877, type: 3}
+  _tailSwish:
+  - {fileID: 1433404201, guid: 2a3fa41f9f32e49c7b0fa5326f502e8a, type: 3}
+  - {fileID: 1749036184, guid: 2a3fa41f9f32e49c7b0fa5326f502e8a, type: 3}
+  - {fileID: -659507599, guid: 2a3fa41f9f32e49c7b0fa5326f502e8a, type: 3}
+  - {fileID: -305769418, guid: 2a3fa41f9f32e49c7b0fa5326f502e8a, type: 3}

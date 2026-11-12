@@ -18,4 +18,4 @@ MonoBehaviour:
   _baseRate: 8
   _milestoneEvery: 25
   _milestoneMultiplier: 2
-  _icon: {fileID: -57415605, guid: 6dd99d56c314a43e2bf8a4c46ec746d7, type: 3}
+  _icon: {fileID: -1229174421, guid: 8af77d87c761a4e739047b7d9b3f6a49, type: 3}
