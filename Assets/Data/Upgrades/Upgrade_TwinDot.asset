@@ -20,3 +20,4 @@ MonoBehaviour:
   _targetHelper: {fileID: 0}
   _requiredHelper: {fileID: 0}
   _requiredOwned: 1
+  _icon: {fileID: 355021375, guid: 8af77d87c761a4e739047b7d9b3f6a49, type: 3}
