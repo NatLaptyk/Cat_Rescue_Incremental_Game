@@ -63,32 +63,7 @@ public class GameState : MonoBehaviour
         _globalMultiplier = globalMultiplier;
         _clickMultiplier = clickMultiplier;
     }
-
-    /// <summary>
-    /// One laser click. The only place click maths lives: click power x click upgrades x the pounce multiplier.
-    /// The global multiplier is applied inside AddCats, like every other gain.
-    /// </summary>
-    /// <param name="pounceMultiplier">From LaserPointer's table: 1 when no cat pounced, 3 for one cat, and so on.</param>
-    public void Click(double pounceMultiplier)
-    {
-        AddCats(_catsPerClick * _clickMultiplier * pounceMultiplier);
-    }
-
-    /// <summary>
-    /// Records rescued cats in this run's count and the lifetime count, and pays out the same amount of Love.
-    /// Called by the click (LaserPointer) and by the helpers' production (Producer) every frame.
-    /// </summary>
-    /// <param name="amount">Cats rescued before the multiplier. Can be a fraction, e.g. 0.016 for one frame of production.</param>
-    public void AddCats(double amount)
-    {
-        double gained = amount * _globalMultiplier;
-        _cats += gained;
-        _lifetimeCats += gained;
-
-        // Example: Each cat gives 1 love
-        _love += gained; 
-    }
-
+        
     /// <summary>
     /// Spends Love if there is enough. Every purchase in the game goes through here.
     /// </summary>
@@ -105,6 +80,36 @@ public class GameState : MonoBehaviour
         _love -= cost;
         // Enough love to send
         return true;
+    }
+
+    /// <summary>
+    /// One laser click. The only place click maths lives: click power x click upgrades x the pounce multiplier.
+    /// The global multiplier is applied inside AddCats, like every other gain.
+    /// </summary>
+    /// <param name="pounceMultiplier">From LaserPointer's table: 1 when no cat pounced, 3 for one cat, and so on.</param>
+    /// <returns>How much Love this click paid out, so the screen can show "+X Love".</returns>
+    public double Click(double pounceMultiplier)
+    {
+        return AddCats(_catsPerClick * _clickMultiplier * pounceMultiplier);
+    }
+
+    /// <summary>
+    /// Records rescued cats in this run's count and the lifetime count, and pays out the same amount of Love.
+    /// Called by the click (LaserPointer) and by the helpers' production (Producer) every frame.
+    /// </summary>
+    /// <param name="amount">Cats rescued before the multiplier. Can be a fraction, e.g. 0.016 for one frame of production.</param>
+    /// <returns>The Love paid out, after the global multiplier.</returns>
+    public double AddCats(double amount)
+    {
+        double gained = amount * _globalMultiplier;
+        _cats += gained;
+        _lifetimeCats += gained;
+
+        // Example: Each cat gives 1 love
+        _love += gained;
+
+        // Hand the amount back to whoever called. A caller that does not need it (Producer) just ignores it.
+        return gained;
     }
 
     #endregion

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6582917743488741281}
   - component: {fileID: 6398843667782525273}
   - component: {fileID: 5616170410342196483}
+  - component: {fileID: 4626700306567566164}
   m_Layer: 0
   m_Name: Cat_Stray
   m_TagString: Untagged
@@ -79,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1777600011
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1492702765, guid: 910c831ff101542698802dd72cade849, type: 3}
@@ -114,3 +115,21 @@ MonoBehaviour:
   _pauseMin: 0.5
   _pauseMax: 2
   _pounceHold: 0.3
+  _heartBurstPrefab: {fileID: 5226439868090501332, guid: aeda82487d8ad6b4bae09382d1f2dc14, type: 3}
+  _blockedLayers:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!114 &4626700306567566164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8106444039447690548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eca77ff565bd6ca47807a3d8c0dc568f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YSorter
+  _isStatic: 0
+  _offset: 0

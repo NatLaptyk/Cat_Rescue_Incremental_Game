@@ -39,6 +39,12 @@ public class Cat : MonoBehaviour
     // How long the pounce pose is held on the dot before the cat leaves, in seconds.
     [SerializeField] private float _pounceHold = 0.3f;
 
+    // The heart burst this cat turns into after a pounce. Drag the HeartBurst prefab here on the cat prefab.
+    [SerializeField] private HeartBurst _heartBurstPrefab;
+
+    // Layers a cat may not pick as a place to walk to (the buildings). Set on the cat prefab.
+    [SerializeField] private LayerMask _blockedLayers;
+
     #endregion
 
     #region Private Fields
@@ -109,6 +115,34 @@ public class Cat : MonoBehaviour
         _target = point;
         _timer = _pounceHold;
         _spriteRenderer.sprite = _coat.Pounce;
+    }
+
+    /// <summary>
+    /// Whether the cat can get to a point in a straight line without its feet crossing the ground a building stands on.
+    /// The cat uses it to choose where to walk; LaserPointer uses it to choose which cats may leap.
+    /// </summary>
+    /// <param name="point">Where the cat would go, measured like transform.position (the middle of the cat).</param>
+    /// <returns>True if the way is clear.</returns>
+    public bool CanReach(Vector3 point)
+    {
+        // Footprints are about where feet may stand, so both ends of the line are moved down to the feet.
+        // Vector2 is a point with only x and y, which is what 2D physics works with.
+        Vector3 feetOffset = FeetOffset();
+        Vector2 feetNow = transform.position + feetOffset;
+        Vector2 feetThere = point + feetOffset;
+
+        // Special case: the cat is already standing on a footprint, so every line from here would count as blocked.
+        // Only ask that the destination is free. The cat then walks straight out instead of sitting there for ever.
+        if (Physics2D.OverlapPoint(feetNow, _blockedLayers) != null)
+        {
+            return Physics2D.OverlapPoint(feetThere, _blockedLayers) == null;
+        }
+
+        // Linecast draws an invisible line between two points and reports the first collider it touches on those layers.
+        RaycastHit2D hit = Physics2D.Linecast(feetNow, feetThere, _blockedLayers);
+
+        // No collider means nothing is in the way. A destination that is itself on a footprint also fails here.
+        return hit.collider == null;
     }
 
     #endregion
@@ -203,7 +237,7 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
-    /// Pounce: fly to the clicked point, hold the pose briefly, then leave.
+    /// Pounce: fly to the clicked point, hold the pose briefly, then burst into hearts.
     /// </summary>
     private void TickPounce()
     {
@@ -220,7 +254,26 @@ public class Cat : MonoBehaviour
             return;
         }
 
-        StartLeaving();
+        BurstIntoHearts();
+    }
+
+    /// <summary>
+    /// The rescue moment: leaves a burst of hearts where the cat is and removes the cat.
+    /// </summary>
+    private void BurstIntoHearts()
+    {
+        // Guard: no burst prefab assigned. Do what the cat did before: trot off the edge.
+        if (_heartBurstPrefab == null)
+        {
+            StartLeaving();
+            return;
+        }
+        // Create the burst at the cat's position. Quaternion.identity means "no rotation".
+        // No parent is given, so the burst is not a child of the cat and survives the cat being destroyed.
+        Instantiate(_heartBurstPrefab, transform.position, Quaternion.identity);
+
+        // Destroy removes the cat at the end of the frame; the spawner's child count drops by one.
+        Destroy(gameObject);
     }
 
     /// <summary>
@@ -254,7 +307,7 @@ public class Cat : MonoBehaviour
     /// </summary>
     private void PickWanderTarget()
     {
-        _target = _playArea.RandomPointInside();
+        _target = RandomFreePoint();
         _spriteRenderer.sprite = _coat.Walk;
     }
 
@@ -269,7 +322,7 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
-    /// Whether the dot is on and within a radius of this cat.
+    /// Whether the dot is on, within a radius of this cat, and somewhere the cat can get to.
     /// </summary>
     /// <param name="radius">Distance in world units.</param>
     /// <returns>True if the cat should care about the dot.</returns>
@@ -280,7 +333,14 @@ public class Cat : MonoBehaviour
             return false;
         }
 
-        return Vector3.Distance(transform.position, _laser.Position) <= radius;
+        // Guard: too far away to notice.
+        if (Vector3.Distance(transform.position, _laser.Position) > radius)
+        {
+            return false;
+        }
+
+        // A dot on a building, or on the far side of one, is a dot the cat cannot get to, so it does not count.
+        return CanReach(_laser.Position);
     }
 
     /// <summary>
@@ -306,6 +366,41 @@ public class Cat : MonoBehaviour
     {
         return Vector3.Distance(transform.position, target) < 0.05f;
     }
+
+    /// <summary>
+    /// Picks a random point in the play area that the cat can walk straight to without crossing a building.
+    /// </summary>
+    /// <returns>A point to walk to, or the cat's own position when no such point turned up.</returns>
+    private Vector3 RandomFreePoint()
+    {
+        // Try up to 20 random points and take the first one with a clear path.
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            Vector3 point = _playArea.RandomPointInside();
+
+            if (CanReach(point))
+            {
+                return point;
+            }
+        }
+
+        // Twenty misses in a row: stay put. The cat's own position counts as "arrived" at once.
+        // TickWander then sits the cat down for a pause, and after the pause this method runs again.
+        return transform.position;
+    }
+
+    /// <summary>
+    /// The step from the cat's position (the middle of its sprite) down to its feet (the sprite's bottom edge).
+    /// </summary>
+    /// <returns>A vector pointing straight down from the position to the feet.</returns>
+    private Vector3 FeetOffset()
+    {
+        // bounds.min.y is the lowest point of the sprite in the world: the same "feet" YSorter sorts by.
+        float feetY = _spriteRenderer.bounds.min.y;
+
+        return new Vector3(0f, feetY - transform.position.y, 0f);
+    }
+
 
     #endregion
 }

@@ -30,6 +30,9 @@ public class HelperDefinition : ScriptableObject
     // The multiplier applied at each milestone. 2 means x2 at 25, x4 at 50, x8 at 75.
     [SerializeField] private double _milestoneMultiplier = 2;
 
+    // The small picture shown on the icon bar.
+    [SerializeField] private Sprite _icon;
+
     #endregion
 
     #region Public Properties
@@ -51,6 +54,9 @@ public class HelperDefinition : ScriptableObject
 
     // Multiplier per milestone.
     public double MilestoneMultiplier => _milestoneMultiplier;
+
+    // The small picture for the icon bar.
+    public Sprite Icon => _icon;
 
     #endregion
 }

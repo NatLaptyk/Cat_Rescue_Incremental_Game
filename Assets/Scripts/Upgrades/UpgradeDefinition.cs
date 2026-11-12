@@ -33,6 +33,9 @@ public class UpgradeDefinition : ScriptableObject
     // How many of RequiredHelper the player must own before the upgrade appears.
     [SerializeField] private int _requiredOwned = 1;
 
+    // The small picture shown on the icon bar.
+    [SerializeField] private Sprite _icon;
+
     #endregion
 
     #region Properties
@@ -60,6 +63,9 @@ public class UpgradeDefinition : ScriptableObject
 
     // How many of RequiredHelper unlock it.
     public int RequiredOwned => _requiredOwned;
+
+    // The small picture for the icon bar.
+    public Sprite Icon => _icon;
 
     #endregion
 }

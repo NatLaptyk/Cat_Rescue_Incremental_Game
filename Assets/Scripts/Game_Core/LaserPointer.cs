@@ -47,6 +47,10 @@ public class LaserPointer : MonoBehaviour
     // Raised after a click that made at least one cat pounce, with the number of cats. Zoomies (Lesson 8) listens here.
     public event Action<int> Pounced;
 
+    // Raised after every click, with where the dot was and how much Love the click paid out.
+    // ClickFeedback listens here to show the floating "+X Love".
+    public event Action<Vector3, double> Clicked;
+    
     #endregion
 
     #region Properties
@@ -151,11 +155,20 @@ public class LaserPointer : MonoBehaviour
                 continue;
             }
 
+            // Skip cats that would have to leap through a building to get to the dot.
+            if (!cat.CanReach(Position))
+            {
+                continue;
+            }
+
             cat.PounceAt(Position);
             pouncing++;
         }
 
-        _gameState.Click(PounceMultiplier(pouncing));
+        // Click now returns the Love it paid out. Keep it, so we can tell the listeners.
+        double loveGained = _gameState.Click(PounceMultiplier(pouncing));
+        // "?." means "only if someone is listening". Two values travel with the event: where and how much.
+        Clicked?.Invoke(Position, loveGained);
 
         // Guard: no cats, no event.
         if (pouncing == 0)
