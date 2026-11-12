@@ -207,6 +207,16 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
+    /// Makes a cat that has just appeared on the map start with a rest instead of a run across the map.
+    /// CatSpawner calls this right after Initialize, for cats that do not walk in from an edge.
+    /// </summary>
+    public void SettleIn()
+    {
+        _isNewArrival = false;
+        StartResting();
+    }
+
+    /// <summary>
     /// Whether the cat can get to a point in a straight line without crossing the ground a building stands on.
     /// The cat uses it to choose where to walk; LaserPointer uses it to choose which cats may leap.
     /// </summary>

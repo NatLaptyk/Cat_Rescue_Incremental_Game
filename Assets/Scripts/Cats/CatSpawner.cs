@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Keeps strays coming: every one to two seconds, if fewer than the maximum are on screen,
-/// spawns a cat with a random coat just outside the play area and hands it what it needs.
+/// Keeps strays coming: every so often, if fewer than the maximum are on screen, spawns a cat with a random coat.
+/// Most cats appear somewhere on the map itself; a few still walk in from an edge.
 /// Cats are parented under one container so counting them is just childCount.
 /// </summary>
 public class CatSpawner : MonoBehaviour
@@ -33,6 +33,12 @@ public class CatSpawner : MonoBehaviour
 
     // Longest wait between spawns, in seconds.
     [SerializeField] private float _spawnIntervalMax = 2f;
+
+    // How many of the cats walk in from an edge. 0 is none, 1 is all of them. The rest appear on the map.
+    [SerializeField] private float _edgeShare = 0.25f;
+
+    // Layers a cat may not appear on (the buildings).
+    [SerializeField] private LayerMask _blockedLayers;
 
     #endregion
 
@@ -81,7 +87,7 @@ public class CatSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Creates one cat at an edge point, parents it under the container, and initializes it.
+    /// Decides where the next cat comes from: an edge, or a free spot somewhere on the map.
     /// </summary>
     private void Spawn()
     {
@@ -91,8 +97,37 @@ public class CatSpawner : MonoBehaviour
             return;
         }
 
-        Vector3 position = _playArea.RandomEdgePoint();
+        // Random.value is a random number from 0 to 1, so this is true for an Edge Share of the cats.
+        if (Random.value < _edgeShare)
+        {
+            SpawnAt(_playArea.RandomEdgePoint(), false);
+            return;
+        }
 
+        // Try up to 20 random points on the map and take the first one that is not on a building.
+        for (int attempt = 0; attempt < 20; attempt++)
+        {
+            Vector3 point = _playArea.RandomPointInside();
+
+            // OverlapPoint returns the collider found at a point on those layers, or null when there is none.
+            if (Physics2D.OverlapPoint(point, _blockedLayers) == null)
+            {
+                SpawnAt(point, true);
+                return;
+            }
+        }
+
+        // Twenty misses in a row: let this one walk in from an edge instead.
+        SpawnAt(_playArea.RandomEdgePoint(), false);
+    }
+
+    /// <summary>
+    /// Creates one cat at a point, parents it under the container and initializes it.
+    /// </summary>
+    /// <param name="position">Where the cat appears.</param>
+    /// <param name="onTheMap">True for a cat that appears on the map, false for one that walks in from an edge.</param>
+    private void SpawnAt(Vector3 position, bool onTheMap)
+    {
         // Instantiate(prefab, position, rotation, parent): Quaternion.identity means "no rotation".
         Cat cat = Instantiate(_catPrefab, position, Quaternion.identity, _container);
 
@@ -100,6 +135,12 @@ public class CatSpawner : MonoBehaviour
         CatCoat coat = _coats[Random.Range(0, _coats.Count)];
 
         cat.Initialize(_laser, coat, _playArea);
+
+        // A cat that walks in starts with a run across the map. A cat that is already on the map starts with a rest.
+        if (onTheMap)
+        {
+            cat.SettleIn();
+        }
     }
 
     #endregion
