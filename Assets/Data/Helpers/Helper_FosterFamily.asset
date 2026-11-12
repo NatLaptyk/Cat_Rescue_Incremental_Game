@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Helper_FosterFamily
   m_EditorClassIdentifier: Assembly-CSharp::HelperDefinition
   _displayName: Foster Family
+  _description: A home that looks after kitties until they are adopted.
   _baseCost: 1100
   _costGrowth: 1.15
   _baseRate: 8

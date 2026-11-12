@@ -30,9 +30,6 @@ public class Cat : MonoBehaviour
     // While creeping toward the dot.
     [SerializeField] private float _stalkSpeed = 2.5f;
 
-    // During the leap.
-    [SerializeField] private float _pounceSpeed = 6f;
-
     // While leaving.
     [SerializeField] private float _leaveSpeed = 4f;
 
@@ -62,6 +59,9 @@ public class Cat : MonoBehaviour
 
     // The cat stops this far from the dot so several cats can crowd around it.
     [SerializeField] private float _stopDistance = 0.45f;
+
+    // How long a leap lasts from take-off to landing, in seconds, however near or far the dot is.
+    [SerializeField] private float _leapSeconds = 0.3f;
 
     // How long the landing pose is held on the dot before the hearts, in seconds.
     [SerializeField] private float _pounceHold = 0.3f;
@@ -107,6 +107,12 @@ public class Cat : MonoBehaviour
 
     // Seconds left to rest (Wander) or to hold the landing pose (Pounce).
     private float _timer;
+
+    // Where the cat was when its leap started.
+    private Vector3 _leapStart;
+
+    // Seconds since the leap started.
+    private float _leapTime;
 
     // How fast the cat is walking to its current wander target.
     private float _moveSpeed;
@@ -184,6 +190,18 @@ public class Cat : MonoBehaviour
         _target = point;
         _timer = _pounceHold;
         _isNapping = false;
+
+        // Remember where the leap starts, and start counting its time from zero.
+        _leapStart = transform.position;
+        _leapTime = 0f;
+
+        // Turn toward the dot before taking off. With the dot straight above or below, the cat keeps facing the way it was.
+        float sideways = point.x - transform.position.x;
+
+        if (Mathf.Abs(sideways) > 0.01f)
+        {
+            _body.FaceLeft(sideways < 0f);
+        }
 
         _body.Play(_coat.Leap, _restFramesPerSecond, false);
     }
@@ -321,17 +339,27 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
-    /// Pounce: fly to the clicked point, hold the landing pose briefly, then burst into hearts.
+    /// Pounce: fly to the clicked point in a fixed time, hold the landing pose briefly, then burst into hearts.
     /// </summary>
     private void TickPounce()
     {
-        if (!HasReached(_target))
+        // Mathf.Max picks the bigger number, so a leap time of 0 in the Inspector cannot cause a division by zero.
+        float leapSeconds = Mathf.Max(_leapSeconds, 0.01f);
+
+        // The cat is still in the air.
+        if (_leapTime < leapSeconds)
         {
-            MoveTowards(_target, _pounceSpeed);
+            _leapTime += Time.deltaTime;
+
+            // How much of the leap is done: 0 at take-off, 1 at landing. Clamp01 keeps the number between 0 and 1.
+            float progress = Mathf.Clamp01(_leapTime / leapSeconds);
+
+            // Lerp gives a point on the line between two positions: 0 is the first, 0.5 is halfway, 1 is the second.
+            transform.position = Vector3.Lerp(_leapStart, _target, progress);
             return;
         }
 
-        // Landed.
+        // The cat has landed.
         _body.Play(_coat.Creep, _restFramesPerSecond, false);
 
         _timer -= Time.deltaTime;

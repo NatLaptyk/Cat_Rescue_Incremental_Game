@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CatCoat
   _walk:
   - {fileID: -4149004217922896742, guid: 6ac1798d076b342b89588af3b2f2010e, type: 3}
-  - {fileID: 2076692784, guid: e4bbaed1c056741e3aa902773762b856, type: 3}
+  - {fileID: 596327875, guid: 6ac1798d076b342b89588af3b2f2010e, type: 3}
   _creep:
-  - {fileID: 266935415, guid: 2a3ca0572af9d491ba2f9098f7d3cff9, type: 3}
+  - {fileID: -2143286165, guid: 7cbc230969b1f4ce5b858c72ea0f7877, type: 3}
   _leap:
   - {fileID: 564766101, guid: 7cbc230969b1f4ce5b858c72ea0f7877, type: 3}
   _stand:

@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Builds the icon bar: one HelperIcon per helper, then one UpgradeIcon per upgrade,
 /// under a Vertical Layout Group. The icon version of HelperListUI and UpgradeListUI.
+/// It also hands every icon the shared tooltip box.
 /// </summary>
 public class ShopIconBar : MonoBehaviour
 {
@@ -22,6 +23,9 @@ public class ShopIconBar : MonoBehaviour
 
     // The object with the layout group; spawned icons become its children.
     [SerializeField] private Transform _container;
+
+    // The tooltip box in the scene. Every icon gets it, so they all share the one box.
+    [SerializeField] private ShopTooltip _tooltip;
 
     #endregion
 
@@ -47,13 +51,13 @@ public class ShopIconBar : MonoBehaviour
         foreach (HelperState helper in _helpers.Helpers)
         {
             HelperIcon icon = Instantiate(_helperIconPrefab, _container);
-            icon.Bind(_helpers, helper);
+            icon.Bind(_helpers, helper, _tooltip);
         }
 
         foreach (UpgradeDefinition upgrade in _upgrades.Definitions)
         {
             UpgradeIcon icon = Instantiate(_upgradeIconPrefab, _container);
-            icon.Bind(_upgrades, _helpers, upgrade);
+            icon.Bind(_upgrades, _helpers, upgrade, _tooltip);
         }
     }
 

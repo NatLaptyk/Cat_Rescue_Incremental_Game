@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Helper_Volunteer
   m_EditorClassIdentifier: Assembly-CSharp::HelperDefinition
   _displayName: Volunteer
+  _description: A neighbour who keeps an eye out for strays.
   _baseCost: 15
   _costGrowth: 1.15
   _baseRate: 0.1

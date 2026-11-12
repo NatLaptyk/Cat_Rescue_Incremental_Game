@@ -15,6 +15,9 @@ public class HelperDefinition : ScriptableObject
     // The name shown in the shop.
     [SerializeField] private string _displayName = "Volunteer";
 
+    // One line shown in the tooltip on the icon bar. [TextArea] gives the Inspector a bigger box to type in.
+    [SerializeField, TextArea] private string _description = "Rescues cats while you are busy.";
+
     // Cost of the very first copy, in Love.
     [SerializeField] private double _baseCost = 15;
 
@@ -39,6 +42,9 @@ public class HelperDefinition : ScriptableObject
 
     // Read-only access for the code; only the Inspector can change the values.
     public string DisplayName => _displayName;
+
+    // The one-line description.
+    public string Description => _description;
 
     // Cost of the first copy.
     public double BaseCost => _baseCost;

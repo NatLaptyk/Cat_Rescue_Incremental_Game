@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Helper_BackyardFeeder
   m_EditorClassIdentifier: Assembly-CSharp::HelperDefinition
   _displayName: Backyard Feeder
+  _description: A bowl of kibble that brings cats to the yard.
   _baseCost: 100
   _costGrowth: 1.15
   _baseRate: 1
