@@ -5,6 +5,7 @@ using UnityEngine;
 /// Keeps strays coming: every so often, if fewer than the maximum are on screen, spawns a cat with a random coat.
 /// Most cats appear somewhere on the map itself; a few still walk in from an edge.
 /// Cats are parented under one container so counting them is just childCount.
+/// It also passes on each cat's rescue moment as one event, CatRescued.
 /// </summary>
 public class CatSpawner : MonoBehaviour
 {
@@ -46,6 +47,16 @@ public class CatSpawner : MonoBehaviour
 
     // Seconds until the next spawn attempt.
     private float _countdown;
+
+    #endregion
+
+    #region Events
+
+    // Raised when one of this spawner's cats bursts into hearts. GameSounds listens here.
+    // The cats are created while the game runs, so nothing in the scene can be wired to them in the Inspector.
+    // The spawner creates them, so it listens to each one and passes the news on.
+    // "System.Action" is written out in full because this file has no "using System;" (that would clash with Random).
+    public event System.Action CatRescued;
 
     #endregion
 
@@ -136,11 +147,23 @@ public class CatSpawner : MonoBehaviour
 
         cat.Initialize(_laser, coat, _playArea);
 
+        // Listen to this cat's rescue moment. No "-=" is needed later: a cat's list of listeners is destroyed together with the cat.
+        cat.Rescued += OnCatRescued;
+
         // A cat that walks in starts with a run across the map. A cat that is already on the map starts with a rest.
         if (onTheMap)
         {
             cat.SettleIn();
         }
+    }
+
+    /// <summary>
+    /// Called by a cat's Rescued event. Passes the news on to whoever listens to the spawner.
+    /// </summary>
+    private void OnCatRescued()
+    {
+        // "?." means "only if someone is listening".
+        CatRescued?.Invoke();
     }
 
     #endregion

@@ -34,6 +34,9 @@ public class UpgradeManager : MonoBehaviour
     // Raised after every purchase. Upgrade rows refresh (and hide themselves) when this fires.
     public event Action Changed;
 
+    // Raised when the player buys an upgrade. The purr listens here.
+    public event Action Bought;
+
     #endregion
 
     #region Properties
@@ -121,6 +124,9 @@ public class UpgradeManager : MonoBehaviour
         _purchased.Add(upgrade);
         ApplyAll();
         Changed?.Invoke();
+
+        // Tell the listeners that care about purchases only.
+        Bought?.Invoke();
         return true;
     }
 

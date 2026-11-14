@@ -34,6 +34,10 @@ public class HelperManager : MonoBehaviour
     // "Action" is a method signature with no parameters and no return value.
     public event Action Changed;
 
+    // Raised only when the player buys a helper. Changed also fires when an upgrade changes the numbers,
+    // so anything that reacts to a purchase alone, like the purr, listens here instead.
+    public event Action Bought;
+
     // The states, readable but not editable by other scripts (IReadOnlyList has no Add or Remove).
     public IReadOnlyList<HelperState> Helpers => _helpers;
 
@@ -99,6 +103,9 @@ public class HelperManager : MonoBehaviour
         // Raise the event, if anyone is listening.
         // "?." means: only call Invoke if someone has subscribed; with no subscribers the event is null.
         Changed?.Invoke(); 
+
+        // Tell the listeners that care about purchases only.
+        Bought?.Invoke();
         return true;
     }
 

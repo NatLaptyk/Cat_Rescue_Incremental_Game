@@ -142,6 +142,10 @@ public class Cat : MonoBehaviour
     // A cat can only leap while wandering or stalking, never twice.
     public bool CanPounce => _state == CatState.Wander || _state == CatState.Stalk;
 
+    // Raised at the rescue moment, when the cat bursts into hearts. The spawner listens and passes it on.
+    // "System.Action" is written out in full because this file has no "using System;" (that would clash with Random).
+    public event System.Action Rescued;
+
     #endregion
 
     #region Unity Lifecycle
@@ -399,6 +403,9 @@ public class Cat : MonoBehaviour
 
         // Quaternion.identity means "no rotation". No parent is given, so the burst survives the cat being destroyed.
         Instantiate(_heartBurstPrefab, middle, Quaternion.identity);
+
+        // Tell the spawner this cat was rescued. "?." means "only if someone is listening".
+        Rescued?.Invoke();
 
         // Destroy removes the cat at the end of the frame; the spawner's child count drops by one.
         Destroy(gameObject);
