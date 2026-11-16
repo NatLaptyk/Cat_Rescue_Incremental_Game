@@ -1,0 +1,23 @@
+@startuml
+class LaserPointer {
+    - _pounceRadius : float = 0.6f
+    - _isOn : bool
+    +  <<event>> Pounced : Action<int> 
+    +  <<event>> Clicked : Action<Vector3, double> 
+    + IsOn : bool <<get>>
+    - Awake() : void
+    - Update() : void
+    - MoveDot() : void
+    - HandleClick() : void
+    - Click() : void
+    - PounceMultiplier(pouncingCats:int) : double
+    - IsPointerOverUI() : bool
+}
+MonoBehaviour <|-- LaserPointer
+LaserPointer --> "_gameState" GameState
+LaserPointer --> "_playArea" PlayArea
+LaserPointer --> "_dot" SpriteRenderer
+LaserPointer --> "_catContainer" Transform
+LaserPointer --> "_camera" Camera
+LaserPointer --> "Position" Vector3
+@enduml

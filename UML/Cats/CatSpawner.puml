@@ -1,0 +1,24 @@
+@startuml
+class CatSpawner {
+    - _maxCats : int = 6
+    - _spawnIntervalMin : float = 1f
+    - _spawnIntervalMax : float = 2f
+    - _edgeShare : float = 0.25f
+    - _countdown : float
+    +  <<event>> CatRescued : System.Action 
+    - Update() : void
+    - TickSpawning() : void
+    - Spawn() : void
+    - SpawnAt(position:Vector3, onTheMap:bool) : void
+    - OnCatRescued() : void
+}
+class "List`1"<T> {
+}
+MonoBehaviour <|-- CatSpawner
+CatSpawner --> "_catPrefab" Cat
+CatSpawner o-> "_coats<CatCoat>" "List`1"
+CatSpawner --> "_laser" LaserPointer
+CatSpawner --> "_playArea" PlayArea
+CatSpawner --> "_container" Transform
+CatSpawner --> "_blockedLayers" LayerMask
+@enduml

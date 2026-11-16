@@ -1,0 +1,19 @@
+@startuml
+class CatBody {
+    - _noseOffset : float = 0.15f
+    - _index : int
+    - _step : int = 1
+    - _backAndForth : bool
+    - _secondsPerFrame : float
+    - _timer : float
+    - Awake() : void
+    - Update() : void
+    + Play(frames:Sprite[], framesPerSecond:float, backAndForth:bool) : void
+    + FaceLeft(left:bool) : void
+    - TickAnimation() : void
+    - NextFrame() : void
+    - ShowFrame() : void
+}
+MonoBehaviour <|-- CatBody
+CatBody --> "_spriteRenderer" SpriteRenderer
+@enduml

@@ -1,0 +1,5 @@
+@startuml
+class CatCoat {
+}
+ScriptableObject <|-- CatCoat
+@enduml

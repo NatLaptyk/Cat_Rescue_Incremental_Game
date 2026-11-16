@@ -1,0 +1,13 @@
+@startuml
+class ShopIconBar {
+    - Start() : void
+    - BuildIcons() : void
+}
+MonoBehaviour <|-- ShopIconBar
+ShopIconBar --> "_helpers" HelperManager
+ShopIconBar --> "_upgrades" UpgradeManager
+ShopIconBar --> "_helperIconPrefab" HelperIcon
+ShopIconBar --> "_upgradeIconPrefab" UpgradeIcon
+ShopIconBar --> "_container" Transform
+ShopIconBar --> "_tooltip" ShopTooltip
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+class ClickFeedback {
+    - _heightAboveDot : float = 0.6f
+    - _sideSpread : float = 0.3f
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnClicked(position:Vector3, loveGained:double) : void
+    - FormatLove(love:double) : string
+}
+MonoBehaviour <|-- ClickFeedback
+ClickFeedback --> "_laser" LaserPointer
+ClickFeedback --> "_floatingTextPrefab" FloatingText
+@enduml

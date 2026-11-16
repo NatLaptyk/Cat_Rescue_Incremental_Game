@@ -1,0 +1,28 @@
+@startuml
+class ScreenSwitcher {
+    + IsScreenOpen : bool <<get>>
+    - OnEnable() : void
+    - OnDisable() : void
+    - Start() : void
+    - Update() : void
+    + Show(screen:GameScreen) : void
+    + Toggle(screen:GameScreen) : void
+    + Close() : void
+    - OnMapClicked() : void
+    - OnCatTreeClicked() : void
+    - OnCatCardsClicked() : void
+    - SetPanel(panel:GameObject, visible:bool) : void
+    - SetButtonColour(button:Button, active:bool) : void
+}
+MonoBehaviour <|-- ScreenSwitcher
+ScreenSwitcher --> "_cityMapPanel" GameObject
+ScreenSwitcher --> "_catTreePanel" GameObject
+ScreenSwitcher --> "_catCardsPanel" GameObject
+ScreenSwitcher --> "_mapButton" Button
+ScreenSwitcher --> "_catTreeButton" Button
+ScreenSwitcher --> "_catCardsButton" Button
+ScreenSwitcher o-> "_normalColor" Color
+ScreenSwitcher o-> "_activeColor" Color
+ScreenSwitcher o-> "_current" GameScreen
+ScreenSwitcher --> "Current" GameScreen
+@enduml

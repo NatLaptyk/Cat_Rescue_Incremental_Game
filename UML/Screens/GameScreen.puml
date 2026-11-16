@@ -1,0 +1,8 @@
+@startuml
+enum GameScreen {
+    None,
+    CityMap,
+    CatTree,
+    CatCards,
+}
+@enduml

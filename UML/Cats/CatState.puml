@@ -1,0 +1,8 @@
+@startuml
+enum CatState {
+    Wander,
+    Stalk,
+    Pounce,
+    Leave,
+}
+@enduml

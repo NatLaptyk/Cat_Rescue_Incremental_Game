@@ -1,0 +1,14 @@
+@startuml
+class VolumeControl {
+    - _step : int = 10
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnMinusClicked() : void
+    - OnPlusClicked() : void
+    - Refresh() : void
+}
+MonoBehaviour <|-- VolumeControl
+VolumeControl --> "_minusButton" Button
+VolumeControl --> "_plusButton" Button
+VolumeControl --> "_valueText" TMP_Text
+@enduml

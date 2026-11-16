@@ -1,0 +1,9 @@
+@startuml
+class CatCard {
+    - _catName : string = "Ozzy"
+    + CatName : string <<get>>
+}
+ScriptableObject <|-- CatCard
+CatCard --> "_picture" Sprite
+CatCard --> "Picture" Sprite
+@enduml

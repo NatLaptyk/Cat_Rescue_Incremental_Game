@@ -1,0 +1,20 @@
+@startuml
+class HelperRow {
+    - Update() : void
+    - OnDestroy() : void
+    + Bind(manager:HelperManager, helper:HelperState) : void
+    - UpdateAffordability() : void
+    - OnBuyClicked() : void
+    - Refresh() : void
+    - ShowIcon(icon:Sprite) : void
+}
+MonoBehaviour <|-- HelperRow
+HelperRow --> "_nameText" TMP_Text
+HelperRow --> "_rateText" TMP_Text
+HelperRow --> "_costText" TMP_Text
+HelperRow --> "_ownedText" TMP_Text
+HelperRow --> "_buyButton" Button
+HelperRow --> "_iconImage" Image
+HelperRow --> "_manager" HelperManager
+HelperRow --> "_helper" HelperState
+@enduml

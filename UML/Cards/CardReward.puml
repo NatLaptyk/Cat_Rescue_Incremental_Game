@@ -1,0 +1,10 @@
+@startuml
+class CardReward {
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnGoldenCatCaught() : void
+}
+MonoBehaviour <|-- CardReward
+CardReward --> "_catcher" GoldenCatCatcher
+CardReward --> "_collection" CardCollection
+@enduml

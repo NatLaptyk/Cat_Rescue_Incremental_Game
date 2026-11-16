@@ -1,0 +1,28 @@
+@startuml
+class MapCamera {
+    - _minSize : float = 2f
+    - _maxSize : float = 8f
+    - _zoomStep : float = 1.15f
+    - _isPanning : bool
+    + IsPanning : bool <<get>>
+    - Awake() : void
+    - Start() : void
+    - Update() : void
+    - HandleZoom() : void
+    - HandlePan() : void
+    - StartPan() : void
+    - StopPan() : void
+    - PanButtonPressedThisFrame() : bool
+    - PanButtonHeld() : bool
+    - MouseWorldPosition() : Vector3
+    - MaxSizeForMap() : float
+    - ClampToMap() : void
+    - IsPointerOverUI() : bool
+}
+MonoBehaviour <|-- MapCamera
+MapCamera --> "_map" SpriteRenderer
+MapCamera --> "_grabCursor" Texture2D
+MapCamera o-> "_grabCursorHotspot" Vector2
+MapCamera --> "_camera" Camera
+MapCamera --> "_grabWorldPoint" Vector3
+@enduml

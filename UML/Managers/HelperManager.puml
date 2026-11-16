@@ -1,0 +1,22 @@
+@startuml
+class HelperManager {
+    +  <<event>> Changed : Action 
+    +  <<event>> Bought : Action 
+    + TotalCatsPerSecond : double <<get>>
+    - Awake() : void
+    + CanAfford(helper:HelperState) : bool
+    + TryBuy(helper:HelperState) : bool
+    + GetState(definition:HelperDefinition) : HelperState
+    + NotifyChanged() : void
+    - BuildStates() : void
+}
+class "List`1"<T> {
+}
+class "IReadOnlyList`1"<T> {
+}
+MonoBehaviour <|-- HelperManager
+HelperManager --> "_gameState" GameState
+HelperManager o-> "_definitions<HelperDefinition>" "List`1"
+HelperManager o-> "_helpers<HelperState>" "List`1"
+HelperManager --> "Helpers<HelperState>" "IReadOnlyList`1"
+@enduml

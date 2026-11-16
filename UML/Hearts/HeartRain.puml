@@ -1,0 +1,20 @@
+@startuml
+class HeartRain {
+    - _heartCount : int = 80
+    - _duration : float = 1.5f
+    - _sideSpeed : float = 1f
+    - _heartsLeft : int
+    - _interval : float
+    - _timer : float
+    - Awake() : void
+    - Update() : void
+    + Play() : void
+    - TickRain() : void
+    - SpawnOneHeart() : void
+}
+MonoBehaviour <|-- HeartRain
+HeartRain --> "_heartPrefab" Heart
+HeartRain o-> "_fallSpeed" Vector2
+HeartRain o-> "_lifetime" Vector2
+HeartRain --> "_camera" Camera
+@enduml

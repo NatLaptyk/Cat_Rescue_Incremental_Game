@@ -1,0 +1,11 @@
+@startuml
+class FloatingText {
+    - _riseSpeed : float = 1.2f
+    - _lifetime : float = 1f
+    - _age : float
+    - Update() : void
+    + Show(message:string) : void
+}
+MonoBehaviour <|-- FloatingText
+FloatingText --> "_text" TMP_Text
+@enduml

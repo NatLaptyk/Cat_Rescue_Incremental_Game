@@ -1,0 +1,26 @@
+@startuml
+class CardPopup {
+    - _growSeconds : float = 0.25f
+    - _holdSeconds : float = 2.5f
+    - _flySeconds : float = 0.6f
+    - _endScale : float = 0.15f
+    - _time : float
+    - _isShowing : bool
+    - Awake() : void
+    - OnEnable() : void
+    - OnDisable() : void
+    - Update() : void
+    - Show(card:CatCard) : void
+    - TickPopup() : void
+    - Grow() : void
+    - Fly() : void
+}
+MonoBehaviour <|-- CardPopup
+CardPopup --> "_collection" CardCollection
+CardPopup --> "_card" RectTransform
+CardPopup --> "_picture" Image
+CardPopup --> "_nameText" TMP_Text
+CardPopup --> "_flyTarget" RectTransform
+CardPopup --> "_restPosition" Vector3
+CardPopup --> "_flyStart" Vector3
+@enduml

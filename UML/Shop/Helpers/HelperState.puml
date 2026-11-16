@@ -1,0 +1,18 @@
+@startuml
+class HelperState {
+    - _owned : int
+    - _upgradeMultiplier : double = 1
+    + UpgradeMultiplier : double <<get>>
+    + HelperState(definition:HelperDefinition)
+    + Owned : int <<get>>
+    + NextCost : double <<get>>
+    + MilestoneMultiplier : double <<get>>
+    + TotalMultiplier : double <<get>>
+    + CatsPerSecond : double <<get>>
+    + AddOne() : void
+    + ResetUpgradeMultiplier() : void
+    + ApplyUpgradeMultiplier(factor:double) : void
+}
+HelperState --> "_definition" HelperDefinition
+HelperState --> "Definition" HelperDefinition
+@enduml

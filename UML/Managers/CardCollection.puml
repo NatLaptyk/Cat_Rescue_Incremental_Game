@@ -1,0 +1,16 @@
+@startuml
+class CardCollection {
+    +  <<event>> CardAdded : System.Action<CatCard> 
+    + OwnedCount : int <<get>>
+    + TotalCount : int <<get>>
+    + IsOwned(card:CatCard) : bool
+    + TryAwardNewCard() : bool
+}
+class "List`1"<T> {
+}
+class "HashSet`1"<T> {
+}
+MonoBehaviour <|-- CardCollection
+CardCollection o-> "_cards<CatCard>" "List`1"
+CardCollection o-> "_owned<CatCard>" "HashSet`1"
+@enduml

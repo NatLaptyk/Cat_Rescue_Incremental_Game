@@ -1,0 +1,15 @@
+@startuml
+class Heart {
+    - _gravity : float = 6f
+    - _lifetime : float
+    - _age : float
+    - Awake() : void
+    - Update() : void
+    + Launch(sprite:Sprite, velocity:Vector3, lifetime:float) : void
+    - Move() : void
+    - Fade() : void
+}
+MonoBehaviour <|-- Heart
+Heart --> "_spriteRenderer" SpriteRenderer
+Heart --> "_velocity" Vector3
+@enduml

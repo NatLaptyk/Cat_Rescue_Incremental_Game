@@ -1,0 +1,10 @@
+@startuml
+class GrowIn {
+    - _seconds : float = 0.25f
+    - _time : float
+    - OnEnable() : void
+    - Update() : void
+    - Grow() : void
+}
+MonoBehaviour <|-- GrowIn
+@enduml

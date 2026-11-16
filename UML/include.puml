@@ -1,0 +1,811 @@
+@startuml
+class MapCamera {
+    - _minSize : float = 2f
+    - _maxSize : float = 8f
+    - _zoomStep : float = 1.15f
+    - _isPanning : bool
+    + IsPanning : bool <<get>>
+    - Awake() : void
+    - Start() : void
+    - Update() : void
+    - HandleZoom() : void
+    - HandlePan() : void
+    - StartPan() : void
+    - StopPan() : void
+    - PanButtonPressedThisFrame() : bool
+    - PanButtonHeld() : bool
+    - MouseWorldPosition() : Vector3
+    - MaxSizeForMap() : float
+    - ClampToMap() : void
+    - IsPointerOverUI() : bool
+}
+MonoBehaviour <|-- MapCamera
+MapCamera --> "_map" SpriteRenderer
+MapCamera --> "_grabCursor" Texture2D
+MapCamera o-> "_grabCursorHotspot" Vector2
+MapCamera --> "_camera" Camera
+MapCamera --> "_grabWorldPoint" Vector3
+class CardPopup {
+    - _growSeconds : float = 0.25f
+    - _holdSeconds : float = 2.5f
+    - _flySeconds : float = 0.6f
+    - _endScale : float = 0.15f
+    - _time : float
+    - _isShowing : bool
+    - Awake() : void
+    - OnEnable() : void
+    - OnDisable() : void
+    - Update() : void
+    - Show(card:CatCard) : void
+    - TickPopup() : void
+    - Grow() : void
+    - Fly() : void
+}
+MonoBehaviour <|-- CardPopup
+CardPopup --> "_collection" CardCollection
+CardPopup --> "_card" RectTransform
+CardPopup --> "_picture" Image
+CardPopup --> "_nameText" TMP_Text
+CardPopup --> "_flyTarget" RectTransform
+CardPopup --> "_restPosition" Vector3
+CardPopup --> "_flyStart" Vector3
+class CardReward {
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnGoldenCatCaught() : void
+}
+MonoBehaviour <|-- CardReward
+CardReward --> "_catcher" GoldenCatCatcher
+CardReward --> "_collection" CardCollection
+class CardSlot {
+    - Awake() : void
+    - OnEnable() : void
+    - Refresh() : void
+}
+MonoBehaviour <|-- CardSlot
+CardSlot --> "_collection" CardCollection
+CardSlot --> "_card" CatCard
+CardSlot --> "_image" Image
+class CatCard {
+    - _catName : string = "Ozzy"
+    + CatName : string <<get>>
+}
+ScriptableObject <|-- CatCard
+CatCard --> "_picture" Sprite
+CatCard --> "Picture" Sprite
+class Cat {
+    - _wanderSpeed : float = 1.2f
+    - _runSpeed : float = 2.6f
+    - _stalkSpeed : float = 2.5f
+    - _leaveSpeed : float = 4f
+    - _strollRadius : float = 3f
+    - _longTripChance : float = 0.15f
+    - _noticeRadius : float = 2.5f
+    - _stopDistance : float = 0.45f
+    - _leapSeconds : float = 0.3f
+    - _pounceHold : float = 0.3f
+    - _walkFramesPerSecond : float = 6f
+    - _restFramesPerSecond : float = 4f
+    - <<const>> BodyHeight : float = 0.15f
+    - _timer : float
+    - _leapTime : float
+    - _moveSpeed : float
+    - _isNewArrival : bool
+    - _isNapping : bool
+    - _isWaitingAtDot : bool
+    - _speedFactor : float = 1f
+    - _restFactor : float = 1f
+    - _curiosity : float = 1f
+    + CanPounce : bool <<get>>
+    +  <<event>> Rescued : System.Action 
+    - Update() : void
+    + Initialize(laser:LaserPointer, coat:CatCoat, playArea:PlayArea) : void
+    + PounceAt(point:Vector3) : void
+    + SettleIn() : void
+    + CanReach(point:Vector3) : bool
+    - Tick() : void
+    - TickWander() : void
+    - TickStalk() : void
+    - TickPounce() : void
+    - BurstIntoHearts() : void
+    - TickLeave() : void
+    - PickWanderTarget() : void
+    - StartResting() : void
+    - Rest(frames:Sprite[], backAndForth:bool, seconds:Vector2) : void
+    - StartStalking() : void
+    - LoseInterest() : void
+    - StartLeaving() : void
+    - NoticeRadius() : float
+    - DotIsNear(radius:float) : bool
+    - MoveTowards(target:Vector3, speed:float) : void
+    - HasReached(target:Vector3) : bool
+    - RandomFreePoint(anywhere:bool) : Vector3
+}
+MonoBehaviour <|-- Cat
+Cat --> "_body" CatBody
+Cat --> "_heartBurstPrefab" HeartBurst
+Cat --> "_blockedLayers" LayerMask
+Cat o-> "_standSeconds" Vector2
+Cat o-> "_sitSeconds" Vector2
+Cat o-> "_tailSwishSeconds" Vector2
+Cat o-> "_napSeconds" Vector2
+Cat o-> "_speedRange" Vector2
+Cat o-> "_restRange" Vector2
+Cat o-> "_curiosityRange" Vector2
+Cat --> "_laser" LaserPointer
+Cat --> "_coat" CatCoat
+Cat --> "_playArea" PlayArea
+Cat o-> "_state" CatState
+Cat --> "_target" Vector3
+Cat --> "_leapStart" Vector3
+class CatBody {
+    - _noseOffset : float = 0.15f
+    - _index : int
+    - _step : int = 1
+    - _backAndForth : bool
+    - _secondsPerFrame : float
+    - _timer : float
+    - Awake() : void
+    - Update() : void
+    + Play(frames:Sprite[], framesPerSecond:float, backAndForth:bool) : void
+    + FaceLeft(left:bool) : void
+    - TickAnimation() : void
+    - NextFrame() : void
+    - ShowFrame() : void
+}
+MonoBehaviour <|-- CatBody
+CatBody --> "_spriteRenderer" SpriteRenderer
+class CatCoat {
+}
+ScriptableObject <|-- CatCoat
+class CatsDisplay {
+    - Update() : void
+    - Refresh() : void
+}
+MonoBehaviour <|-- CatsDisplay
+CatsDisplay --> "_catsText" TMP_Text
+CatsDisplay --> "_loveText" TMP_Text
+CatsDisplay --> "_rateText" TMP_Text
+CatsDisplay --> "_gameState" GameState
+CatsDisplay --> "_helpers" HelperManager
+class CatSpawner {
+    - _maxCats : int = 6
+    - _spawnIntervalMin : float = 1f
+    - _spawnIntervalMax : float = 2f
+    - _edgeShare : float = 0.25f
+    - _countdown : float
+    +  <<event>> CatRescued : System.Action 
+    - Update() : void
+    - TickSpawning() : void
+    - Spawn() : void
+    - SpawnAt(position:Vector3, onTheMap:bool) : void
+    - OnCatRescued() : void
+}
+class "List`1"<T> {
+}
+MonoBehaviour <|-- CatSpawner
+CatSpawner --> "_catPrefab" Cat
+CatSpawner o-> "_coats<CatCoat>" "List`1"
+CatSpawner --> "_laser" LaserPointer
+CatSpawner --> "_playArea" PlayArea
+CatSpawner --> "_container" Transform
+CatSpawner --> "_blockedLayers" LayerMask
+enum CatState {
+    Wander,
+    Stalk,
+    Pounce,
+    Leave,
+}
+class ClickFeedback {
+    - _heightAboveDot : float = 0.6f
+    - _sideSpread : float = 0.3f
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnClicked(position:Vector3, loveGained:double) : void
+    - FormatLove(love:double) : string
+}
+MonoBehaviour <|-- ClickFeedback
+ClickFeedback --> "_laser" LaserPointer
+ClickFeedback --> "_floatingTextPrefab" FloatingText
+class GoldenCat {
+    - _runSpeed : float = 4.5f
+    - _staySeconds : float = 20f
+    - _runFramesPerSecond : float = 12f
+    - _standFramesPerSecond : float = 4f
+    - <<const>> BodyHeight : float = 0.15f
+    - _pauseTimer : float
+    - _stayTimer : float
+    - _isExiting : bool
+    - Update() : void
+    + Initialize(coat:CatCoat, playArea:PlayArea) : void
+    + Catch() : void
+    - Tick() : void
+    - PickNextRun() : void
+    - StartPause() : void
+    - CanReach(point:Vector3) : bool
+    - RandomFreePoint() : Vector3
+    - MoveTowards(target:Vector3, speed:float) : void
+    - HasReached(target:Vector3) : bool
+}
+MonoBehaviour <|-- GoldenCat
+GoldenCat --> "_body" CatBody
+GoldenCat --> "_heartBurstPrefab" HeartBurst
+GoldenCat --> "_blockedLayers" LayerMask
+GoldenCat o-> "_pauseSeconds" Vector2
+GoldenCat --> "_coat" CatCoat
+GoldenCat --> "_playArea" PlayArea
+GoldenCat --> "_target" Vector3
+GoldenCat --> "Centre" Vector3
+class GoldenCatCatcher {
+    - _catchRadius : float = 0.5f
+    +  <<event>> Caught : Action 
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnClicked(position:Vector3, loveGained:double) : void
+}
+MonoBehaviour <|-- GoldenCatCatcher
+GoldenCatCatcher --> "_laser" LaserPointer
+GoldenCatCatcher --> "_spawner" GoldenCatSpawner
+GoldenCatCatcher --> "_heartRain" HeartRain
+class GoldenCatSpawner {
+    - _countdown : float
+    - Start() : void
+    - Update() : void
+    - TickSpawning() : void
+    - ResetCountdown() : void
+    - Spawn() : void
+}
+MonoBehaviour <|-- GoldenCatSpawner
+GoldenCatSpawner --> "_goldenCatPrefab" GoldenCat
+GoldenCatSpawner --> "_coat" CatCoat
+GoldenCatSpawner --> "_playArea" PlayArea
+GoldenCatSpawner o-> "_waitSeconds" Vector2
+GoldenCatSpawner --> "_current" GoldenCat
+GoldenCatSpawner --> "Current" GoldenCat
+class BuildingFootprint {
+    - _depthRatio : float = 0.58f
+    - _margin : float = 0.2f
+    - Reset() : void
+    - Awake() : void
+    - FitToSprite() : void
+}
+MonoBehaviour <|-- BuildingFootprint
+class FloatingText {
+    - _riseSpeed : float = 1.2f
+    - _lifetime : float = 1f
+    - _age : float
+    - Update() : void
+    + Show(message:string) : void
+}
+MonoBehaviour <|-- FloatingText
+FloatingText --> "_text" TMP_Text
+class GameSounds {
+    - _clickVolume : float = 1f
+    - _meowVolume : float = 0.6f
+    - _meowGap : float = 0.15f
+    - _bubbleVolume : float = 0.3f
+    - _bubbleGap : float = 0.05f
+    - _purrVolume : float = 1f
+    - _purrSeconds : float = 1.5f
+    - _purrFadeSeconds : float = 0.3f
+    - _nextMeowTime : float
+    - _nextBubbleTime : float
+    - _isPurring : bool
+    - _purrTimeLeft : float
+    - OnEnable() : void
+    - OnDisable() : void
+    - Update() : void
+    - OnClicked(position:Vector3, loveGained:double) : void
+    - OnPounced(cats:int) : void
+    - OnHeartBurst() : void
+    - OnBought() : void
+    - PlayMeow() : void
+    - PlayBubbles() : void
+    - PlayOnce(source:AudioSource, clip:AudioClip, volume:float, pitch:Vector2) : void
+    - StartPurr() : void
+    - TickPurr() : void
+}
+MonoBehaviour <|-- GameSounds
+GameSounds --> "_laser" LaserPointer
+GameSounds --> "_catSpawner" CatSpawner
+GameSounds --> "_goldenCatCatcher" GoldenCatCatcher
+GameSounds --> "_helperManager" HelperManager
+GameSounds --> "_upgradeManager" UpgradeManager
+GameSounds --> "_clickSource" AudioSource
+GameSounds --> "_clickClip" AudioClip
+GameSounds o-> "_clickPitch" Vector2
+GameSounds --> "_meowSource" AudioSource
+GameSounds o-> "_meowPitch" Vector2
+GameSounds --> "_bubbleSource" AudioSource
+GameSounds --> "_bubbleClip" AudioClip
+GameSounds o-> "_bubblePitch" Vector2
+GameSounds --> "_purrSource" AudioSource
+GameSounds --> "_purrClip" AudioClip
+class GameState {
+    - _love : double
+    - _cats : double
+    - _lifetimeCats : double
+    - _globalMultiplier : double = 1.0
+    - _clickMultiplier : double = 1.0
+    - _catsPerClick : double = 1.0
+    + Love : double <<get>>
+    + Cats : double <<get>>
+    + LifetimeCats : double <<get>>
+    + GlobalMultiplier : double <<get>>
+    + ClickMultiplier : double <<get>>
+    + SetMultipliers(globalMultiplier:double, clickMultiplier:double) : void
+    + TrySpendLove(cost:double) : bool
+    + Click(pounceMultiplier:double) : double
+    + AddCats(amount:double) : double
+}
+MonoBehaviour <|-- GameState
+class GrowIn {
+    - _seconds : float = 0.25f
+    - _time : float
+    - OnEnable() : void
+    - Update() : void
+    - Grow() : void
+}
+MonoBehaviour <|-- GrowIn
+class LaserPointer {
+    - _pounceRadius : float = 0.6f
+    - _isOn : bool
+    +  <<event>> Pounced : Action<int> 
+    +  <<event>> Clicked : Action<Vector3, double> 
+    + IsOn : bool <<get>>
+    - Awake() : void
+    - Update() : void
+    - MoveDot() : void
+    - HandleClick() : void
+    - Click() : void
+    - PounceMultiplier(pouncingCats:int) : double
+    - IsPointerOverUI() : bool
+}
+MonoBehaviour <|-- LaserPointer
+LaserPointer --> "_gameState" GameState
+LaserPointer --> "_playArea" PlayArea
+LaserPointer --> "_dot" SpriteRenderer
+LaserPointer --> "_catContainer" Transform
+LaserPointer --> "_camera" Camera
+LaserPointer --> "Position" Vector3
+class NumberFormatter <<static>> {
+    - <<const>> FloatingPointNudge : double = 1e-9
+    + {static} Format(value:double, decimalsUnderThousand:int) : string
+    - {static} FormatUnderThousand(value:double, decimals:int) : string
+    - {static} FormatWithSuffix(value:double) : string
+    - {static} Truncate(value:double, decimals:int) : double
+}
+class PlayArea {
+    - _edgeMargin : float = 1.5f
+    - OnDrawGizmos() : void
+    + Contains(position:Vector3) : bool
+    + RandomPointInside() : Vector3
+    + RandomEdgePoint() : Vector3
+    + NearestExit(position:Vector3) : Vector3
+    - DrawArea() : void
+}
+MonoBehaviour <|-- PlayArea
+PlayArea o-> "_area" Rect
+PlayArea --> "Area" Rect
+class Producer {
+    - Update() : void
+    - Tick() : void
+}
+MonoBehaviour <|-- Producer
+Producer --> "_gameState" GameState
+Producer --> "_helpers" HelperManager
+class SlidingPanel {
+    - _slideSpeed : float = 2400f
+    - _startOpen : bool
+    - _openX : float
+    - _targetX : float
+    - _isOpen : bool
+    + IsOpen : bool <<get>>
+    - ClosedX : float <<get>>
+    - Awake() : void
+    - OnEnable() : void
+    - OnDisable() : void
+    - Start() : void
+    - Update() : void
+    + Open() : void
+    + Close() : void
+    + Toggle() : void
+    - SetOpen(open:bool) : void
+    - Slide() : void
+}
+MonoBehaviour <|-- SlidingPanel
+SlidingPanel --> "_panel" RectTransform
+SlidingPanel --> "_openButton" Button
+SlidingPanel --> "_closeButton" Button
+SlidingPanel --> "_shownWhileClosed" GameObject
+class YSorter {
+    - _isStatic : bool
+    - _offset : float
+    - <<const>> StepsPerUnit : int = 100
+    - Awake() : void
+    - Start() : void
+    - LateUpdate() : void
+    - ApplyOrder() : void
+}
+MonoBehaviour <|-- YSorter
+YSorter --> "_spriteRenderer" SpriteRenderer
+class Heart {
+    - _gravity : float = 6f
+    - _lifetime : float
+    - _age : float
+    - Awake() : void
+    - Update() : void
+    + Launch(sprite:Sprite, velocity:Vector3, lifetime:float) : void
+    - Move() : void
+    - Fade() : void
+}
+MonoBehaviour <|-- Heart
+Heart --> "_spriteRenderer" SpriteRenderer
+Heart --> "_velocity" Vector3
+class HeartBurst {
+    - _heartCount : int = 8
+    - _minSpeed : float = 1.5f
+    - _maxSpeed : float = 3.5f
+    - _upwardBoost : float = 1.5f
+    - _minLifetime : float = 0.5f
+    - _maxLifetime : float = 0.9f
+    - Start() : void
+    - SpawnHearts() : void
+    - SpawnOneHeart() : void
+}
+MonoBehaviour <|-- HeartBurst
+HeartBurst --> "_heartPrefab" Heart
+class HeartRain {
+    - _heartCount : int = 80
+    - _duration : float = 1.5f
+    - _sideSpeed : float = 1f
+    - _heartsLeft : int
+    - _interval : float
+    - _timer : float
+    - Awake() : void
+    - Update() : void
+    + Play() : void
+    - TickRain() : void
+    - SpawnOneHeart() : void
+}
+MonoBehaviour <|-- HeartRain
+HeartRain --> "_heartPrefab" Heart
+HeartRain o-> "_fallSpeed" Vector2
+HeartRain o-> "_lifetime" Vector2
+HeartRain --> "_camera" Camera
+class MainMenu {
+    - _gameSceneName : string = "MainScene"
+    - OnEnable() : void
+    - OnDisable() : void
+    - Start() : void
+    - OnPlayClicked() : void
+    - OnSettingsClicked() : void
+    - OnSettingsCloseClicked() : void
+    - OnQuitClicked() : void
+}
+MonoBehaviour <|-- MainMenu
+MainMenu --> "_playButton" Button
+MainMenu --> "_settingsButton" Button
+MainMenu --> "_quitButton" Button
+MainMenu --> "_settingsCloseButton" Button
+MainMenu --> "_settingsPanel" GameObject
+class VolumeControl {
+    - _step : int = 10
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnMinusClicked() : void
+    - OnPlusClicked() : void
+    - Refresh() : void
+}
+MonoBehaviour <|-- VolumeControl
+VolumeControl --> "_minusButton" Button
+VolumeControl --> "_plusButton" Button
+VolumeControl --> "_valueText" TMP_Text
+class VolumeSettings <<static>> {
+    - <<const>> VolumeKey : string = "MasterVolumePercent"
+    - <<const>> DefaultPercent : int = 80
+    + {static} Percent : int <<get>>
+    + {static} SetPercent(percent:int) : void
+    + {static} Apply() : void
+}
+class CardCollection {
+    +  <<event>> CardAdded : System.Action<CatCard> 
+    + OwnedCount : int <<get>>
+    + TotalCount : int <<get>>
+    + IsOwned(card:CatCard) : bool
+    + TryAwardNewCard() : bool
+}
+class "List`1"<T> {
+}
+class "HashSet`1"<T> {
+}
+MonoBehaviour <|-- CardCollection
+CardCollection o-> "_cards<CatCard>" "List`1"
+CardCollection o-> "_owned<CatCard>" "HashSet`1"
+class HelperManager {
+    +  <<event>> Changed : Action 
+    +  <<event>> Bought : Action 
+    + TotalCatsPerSecond : double <<get>>
+    - Awake() : void
+    + CanAfford(helper:HelperState) : bool
+    + TryBuy(helper:HelperState) : bool
+    + GetState(definition:HelperDefinition) : HelperState
+    + NotifyChanged() : void
+    - BuildStates() : void
+}
+class "List`1"<T> {
+}
+class "IReadOnlyList`1"<T> {
+}
+MonoBehaviour <|-- HelperManager
+HelperManager --> "_gameState" GameState
+HelperManager o-> "_definitions<HelperDefinition>" "List`1"
+HelperManager o-> "_helpers<HelperState>" "List`1"
+HelperManager --> "Helpers<HelperState>" "IReadOnlyList`1"
+class UpgradeManager {
+    +  <<event>> Changed : Action 
+    +  <<event>> Bought : Action 
+    + IsPurchased(upgrade:UpgradeDefinition) : bool
+    + IsUnlocked(upgrade:UpgradeDefinition) : bool
+    + IsAvailable(upgrade:UpgradeDefinition) : bool
+    + CanAfford(upgrade:UpgradeDefinition) : bool
+    + TryBuy(upgrade:UpgradeDefinition) : bool
+    - ApplyAll() : void
+    - ApplyToHelper(upgrade:UpgradeDefinition) : void
+}
+class "List`1"<T> {
+}
+class "HashSet`1"<T> {
+}
+class "IReadOnlyList`1"<T> {
+}
+MonoBehaviour <|-- UpgradeManager
+UpgradeManager --> "_gameState" GameState
+UpgradeManager --> "_helperManager" HelperManager
+UpgradeManager o-> "_definitions<UpgradeDefinition>" "List`1"
+UpgradeManager o-> "_purchased<UpgradeDefinition>" "HashSet`1"
+UpgradeManager --> "Definitions<UpgradeDefinition>" "IReadOnlyList`1"
+enum GameScreen {
+    None,
+    CityMap,
+    CatTree,
+    CatCards,
+}
+class MapMarker {
+    - _displayName : string = "Suburbs"
+    - _isUnlocked : bool
+    - _isCurrent : bool
+    - _lockedHint : string = "Rescue 10M cats in one run, then take Adoption Day."
+    + IsUnlocked : bool <<get>>
+    - OnEnable() : void
+    - OnDisable() : void
+    + SetUnlocked(unlocked:bool) : void
+    + SetCurrent(current:bool) : void
+    - Refresh() : void
+    - OnClicked() : void
+    - ShowInfo(message:string) : void
+    - SetVisible(part:GameObject, visible:bool) : void
+}
+MonoBehaviour <|-- MapMarker
+MapMarker --> "_button" Button
+MapMarker --> "_nameText" TMP_Text
+MapMarker --> "_lockIcon" GameObject
+MapMarker --> "_fog" GameObject
+MapMarker --> "_unlockedArea" GameObject
+MapMarker --> "_youAreHere" GameObject
+MapMarker --> "_screens" ScreenSwitcher
+MapMarker --> "_infoText" TMP_Text
+class ScreenSwitcher {
+    + IsScreenOpen : bool <<get>>
+    - OnEnable() : void
+    - OnDisable() : void
+    - Start() : void
+    - Update() : void
+    + Show(screen:GameScreen) : void
+    + Toggle(screen:GameScreen) : void
+    + Close() : void
+    - OnMapClicked() : void
+    - OnCatTreeClicked() : void
+    - OnCatCardsClicked() : void
+    - SetPanel(panel:GameObject, visible:bool) : void
+    - SetButtonColour(button:Button, active:bool) : void
+}
+MonoBehaviour <|-- ScreenSwitcher
+ScreenSwitcher --> "_cityMapPanel" GameObject
+ScreenSwitcher --> "_catTreePanel" GameObject
+ScreenSwitcher --> "_catCardsPanel" GameObject
+ScreenSwitcher --> "_mapButton" Button
+ScreenSwitcher --> "_catTreeButton" Button
+ScreenSwitcher --> "_catCardsButton" Button
+ScreenSwitcher o-> "_normalColor" Color
+ScreenSwitcher o-> "_activeColor" Color
+ScreenSwitcher o-> "_current" GameScreen
+ScreenSwitcher --> "Current" GameScreen
+class ShapeClick {
+    - _minimumAlpha : float = 0.1f
+    - Awake() : void
+}
+MonoBehaviour <|-- ShapeClick
+class ShopIconBar {
+    - Start() : void
+    - BuildIcons() : void
+}
+MonoBehaviour <|-- ShopIconBar
+ShopIconBar --> "_helpers" HelperManager
+ShopIconBar --> "_upgrades" UpgradeManager
+ShopIconBar --> "_helperIconPrefab" HelperIcon
+ShopIconBar --> "_upgradeIconPrefab" UpgradeIcon
+ShopIconBar --> "_container" Transform
+ShopIconBar --> "_tooltip" ShopTooltip
+class ShopTooltip {
+    - _gap : float = 12f
+    - Awake() : void
+    + Show(icon:RectTransform, title:string, description:string, price:string) : void
+    + Hide(icon:RectTransform) : void
+    - PlaceNextTo(icon:RectTransform) : void
+    - KeepOnScreen() : void
+}
+MonoBehaviour <|-- ShopTooltip
+ShopTooltip --> "_box" RectTransform
+ShopTooltip --> "_nameText" TMP_Text
+ShopTooltip --> "_descriptionText" TMP_Text
+ShopTooltip --> "_priceText" TMP_Text
+ShopTooltip --> "_currentIcon" RectTransform
+class HelperDefinition {
+    - _displayName : string = "Volunteer"
+    - _description : string = "Rescues cats while you are busy."
+    - _baseCost : double = 15
+    - _costGrowth : double = 1.15
+    - _baseRate : double = 0.1
+    - _milestoneEvery : int = 25
+    - _milestoneMultiplier : double = 2
+    + DisplayName : string <<get>>
+    + Description : string <<get>>
+    + BaseCost : double <<get>>
+    + CostGrowth : double <<get>>
+    + BaseRate : double <<get>>
+    + MilestoneEvery : int <<get>>
+    + MilestoneMultiplier : double <<get>>
+}
+ScriptableObject <|-- HelperDefinition
+HelperDefinition --> "_icon" Sprite
+HelperDefinition --> "Icon" Sprite
+class HelperIcon {
+    - _isHovered : bool
+    - Update() : void
+    - OnDisable() : void
+    - OnDestroy() : void
+    + Bind(manager:HelperManager, helper:HelperState, tooltip:ShopTooltip) : void
+    + OnPointerEnter(eventData:PointerEventData) : void
+    + OnPointerExit(eventData:PointerEventData) : void
+    - UpdateAffordability() : void
+    - OnClicked() : void
+    - ShowTooltip() : void
+    - HideTooltip() : void
+}
+MonoBehaviour <|-- HelperIcon
+IPointerEnterHandler <|-- HelperIcon
+IPointerExitHandler <|-- HelperIcon
+HelperIcon --> "_iconImage" Image
+HelperIcon --> "_button" Button
+HelperIcon --> "_manager" HelperManager
+HelperIcon --> "_helper" HelperState
+HelperIcon --> "_tooltip" ShopTooltip
+class HelperListUI {
+    - Start() : void
+    - BuildRows() : void
+}
+MonoBehaviour <|-- HelperListUI
+HelperListUI --> "_manager" HelperManager
+HelperListUI --> "_rowPrefab" HelperRow
+HelperListUI --> "_container" Transform
+class HelperRow {
+    - Update() : void
+    - OnDestroy() : void
+    + Bind(manager:HelperManager, helper:HelperState) : void
+    - UpdateAffordability() : void
+    - OnBuyClicked() : void
+    - Refresh() : void
+    - ShowIcon(icon:Sprite) : void
+}
+MonoBehaviour <|-- HelperRow
+HelperRow --> "_nameText" TMP_Text
+HelperRow --> "_rateText" TMP_Text
+HelperRow --> "_costText" TMP_Text
+HelperRow --> "_ownedText" TMP_Text
+HelperRow --> "_buyButton" Button
+HelperRow --> "_iconImage" Image
+HelperRow --> "_manager" HelperManager
+HelperRow --> "_helper" HelperState
+class HelperState {
+    - _owned : int
+    - _upgradeMultiplier : double = 1
+    + UpgradeMultiplier : double <<get>>
+    + HelperState(definition:HelperDefinition)
+    + Owned : int <<get>>
+    + NextCost : double <<get>>
+    + MilestoneMultiplier : double <<get>>
+    + TotalMultiplier : double <<get>>
+    + CatsPerSecond : double <<get>>
+    + AddOne() : void
+    + ResetUpgradeMultiplier() : void
+    + ApplyUpgradeMultiplier(factor:double) : void
+}
+HelperState --> "_definition" HelperDefinition
+HelperState --> "Definition" HelperDefinition
+class UpgradeDefinition {
+    - _displayName : string = "Glow Dot"
+    - _description : string = "Clicks rescue twice as many cats."
+    - _cost : double = 100
+    - _multiplier : double = 2
+    - _requiredOwned : int = 1
+    + DisplayName : string <<get>>
+    + Description : string <<get>>
+    + Cost : double <<get>>
+    + Multiplier : double <<get>>
+    + RequiredOwned : int <<get>>
+}
+ScriptableObject <|-- UpgradeDefinition
+UpgradeDefinition o-> "_effect" UpgradeEffect
+UpgradeDefinition --> "_targetHelper" HelperDefinition
+UpgradeDefinition --> "_requiredHelper" HelperDefinition
+UpgradeDefinition --> "_icon" Sprite
+UpgradeDefinition --> "Effect" UpgradeEffect
+UpgradeDefinition --> "TargetHelper" HelperDefinition
+UpgradeDefinition --> "RequiredHelper" HelperDefinition
+UpgradeDefinition --> "Icon" Sprite
+enum UpgradeEffect {
+    ClickMultiplier,
+    HelperMultiplier,
+    GlobalMultiplier,
+}
+class UpgradeIcon {
+    - Update() : void
+    - OnDisable() : void
+    - OnDestroy() : void
+    + Bind(upgrades:UpgradeManager, helpers:HelperManager, upgrade:UpgradeDefinition, tooltip:ShopTooltip) : void
+    + OnPointerEnter(eventData:PointerEventData) : void
+    + OnPointerExit(eventData:PointerEventData) : void
+    - UpdateAffordability() : void
+    - OnClicked() : void
+    - Refresh() : void
+    - ShowTooltip() : void
+    - HideTooltip() : void
+}
+MonoBehaviour <|-- UpgradeIcon
+IPointerEnterHandler <|-- UpgradeIcon
+IPointerExitHandler <|-- UpgradeIcon
+UpgradeIcon --> "_iconImage" Image
+UpgradeIcon --> "_button" Button
+UpgradeIcon --> "_upgrades" UpgradeManager
+UpgradeIcon --> "_helpers" HelperManager
+UpgradeIcon --> "_upgrade" UpgradeDefinition
+UpgradeIcon --> "_tooltip" ShopTooltip
+class UpgradeListUI {
+    - Start() : void
+    - BuildRows() : void
+}
+MonoBehaviour <|-- UpgradeListUI
+UpgradeListUI --> "_upgrades" UpgradeManager
+UpgradeListUI --> "_helpers" HelperManager
+UpgradeListUI --> "_rowPrefab" UpgradeRow
+UpgradeListUI --> "_container" Transform
+class UpgradeRow {
+    - Update() : void
+    - OnDestroy() : void
+    + Bind(upgrades:UpgradeManager, helpers:HelperManager, upgrade:UpgradeDefinition) : void
+    - UpdateAffordability() : void
+    - OnBuyClicked() : void
+    - Refresh() : void
+    - ShowIcon(icon:Sprite) : void
+}
+MonoBehaviour <|-- UpgradeRow
+UpgradeRow --> "_nameText" TMP_Text
+UpgradeRow --> "_descriptionText" TMP_Text
+UpgradeRow --> "_costText" TMP_Text
+UpgradeRow --> "_buyButton" Button
+UpgradeRow --> "_iconImage" Image
+UpgradeRow --> "_upgrades" UpgradeManager
+UpgradeRow --> "_helpers" HelperManager
+UpgradeRow --> "_upgrade" UpgradeDefinition
+@enduml

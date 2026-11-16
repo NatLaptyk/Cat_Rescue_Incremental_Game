@@ -1,0 +1,11 @@
+@startuml
+class UpgradeListUI {
+    - Start() : void
+    - BuildRows() : void
+}
+MonoBehaviour <|-- UpgradeListUI
+UpgradeListUI --> "_upgrades" UpgradeManager
+UpgradeListUI --> "_helpers" HelperManager
+UpgradeListUI --> "_rowPrefab" UpgradeRow
+UpgradeListUI --> "_container" Transform
+@enduml

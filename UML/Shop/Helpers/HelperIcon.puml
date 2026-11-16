@@ -1,0 +1,23 @@
+@startuml
+class HelperIcon {
+    - _isHovered : bool
+    - Update() : void
+    - OnDisable() : void
+    - OnDestroy() : void
+    + Bind(manager:HelperManager, helper:HelperState, tooltip:ShopTooltip) : void
+    + OnPointerEnter(eventData:PointerEventData) : void
+    + OnPointerExit(eventData:PointerEventData) : void
+    - UpdateAffordability() : void
+    - OnClicked() : void
+    - ShowTooltip() : void
+    - HideTooltip() : void
+}
+MonoBehaviour <|-- HelperIcon
+IPointerEnterHandler <|-- HelperIcon
+IPointerExitHandler <|-- HelperIcon
+HelperIcon --> "_iconImage" Image
+HelperIcon --> "_button" Button
+HelperIcon --> "_manager" HelperManager
+HelperIcon --> "_helper" HelperState
+HelperIcon --> "_tooltip" ShopTooltip
+@enduml

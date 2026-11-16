@@ -1,0 +1,16 @@
+@startuml
+class ShopTooltip {
+    - _gap : float = 12f
+    - Awake() : void
+    + Show(icon:RectTransform, title:string, description:string, price:string) : void
+    + Hide(icon:RectTransform) : void
+    - PlaceNextTo(icon:RectTransform) : void
+    - KeepOnScreen() : void
+}
+MonoBehaviour <|-- ShopTooltip
+ShopTooltip --> "_box" RectTransform
+ShopTooltip --> "_nameText" TMP_Text
+ShopTooltip --> "_descriptionText" TMP_Text
+ShopTooltip --> "_priceText" TMP_Text
+ShopTooltip --> "_currentIcon" RectTransform
+@enduml

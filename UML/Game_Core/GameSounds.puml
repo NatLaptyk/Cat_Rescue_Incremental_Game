@@ -1,0 +1,44 @@
+@startuml
+class GameSounds {
+    - _clickVolume : float = 1f
+    - _meowVolume : float = 0.6f
+    - _meowGap : float = 0.15f
+    - _bubbleVolume : float = 0.3f
+    - _bubbleGap : float = 0.05f
+    - _purrVolume : float = 1f
+    - _purrSeconds : float = 1.5f
+    - _purrFadeSeconds : float = 0.3f
+    - _nextMeowTime : float
+    - _nextBubbleTime : float
+    - _isPurring : bool
+    - _purrTimeLeft : float
+    - OnEnable() : void
+    - OnDisable() : void
+    - Update() : void
+    - OnClicked(position:Vector3, loveGained:double) : void
+    - OnPounced(cats:int) : void
+    - OnHeartBurst() : void
+    - OnBought() : void
+    - PlayMeow() : void
+    - PlayBubbles() : void
+    - PlayOnce(source:AudioSource, clip:AudioClip, volume:float, pitch:Vector2) : void
+    - StartPurr() : void
+    - TickPurr() : void
+}
+MonoBehaviour <|-- GameSounds
+GameSounds --> "_laser" LaserPointer
+GameSounds --> "_catSpawner" CatSpawner
+GameSounds --> "_goldenCatCatcher" GoldenCatCatcher
+GameSounds --> "_helperManager" HelperManager
+GameSounds --> "_upgradeManager" UpgradeManager
+GameSounds --> "_clickSource" AudioSource
+GameSounds --> "_clickClip" AudioClip
+GameSounds o-> "_clickPitch" Vector2
+GameSounds --> "_meowSource" AudioSource
+GameSounds o-> "_meowPitch" Vector2
+GameSounds --> "_bubbleSource" AudioSource
+GameSounds --> "_bubbleClip" AudioClip
+GameSounds o-> "_bubblePitch" Vector2
+GameSounds --> "_purrSource" AudioSource
+GameSounds --> "_purrClip" AudioClip
+@enduml

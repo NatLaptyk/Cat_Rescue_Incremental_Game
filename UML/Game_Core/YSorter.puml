@@ -1,0 +1,13 @@
+@startuml
+class YSorter {
+    - _isStatic : bool
+    - _offset : float
+    - <<const>> StepsPerUnit : int = 100
+    - Awake() : void
+    - Start() : void
+    - LateUpdate() : void
+    - ApplyOrder() : void
+}
+MonoBehaviour <|-- YSorter
+YSorter --> "_spriteRenderer" SpriteRenderer
+@enduml

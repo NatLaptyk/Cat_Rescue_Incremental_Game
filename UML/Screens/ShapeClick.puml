@@ -1,0 +1,7 @@
+@startuml
+class ShapeClick {
+    - _minimumAlpha : float = 0.1f
+    - Awake() : void
+}
+MonoBehaviour <|-- ShapeClick
+@enduml

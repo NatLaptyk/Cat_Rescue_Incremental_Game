@@ -1,0 +1,9 @@
+@startuml
+class NumberFormatter <<static>> {
+    - <<const>> FloatingPointNudge : double = 1e-9
+    + {static} Format(value:double, decimalsUnderThousand:int) : string
+    - {static} FormatUnderThousand(value:double, decimals:int) : string
+    - {static} FormatWithSuffix(value:double) : string
+    - {static} Truncate(value:double, decimals:int) : double
+}
+@enduml

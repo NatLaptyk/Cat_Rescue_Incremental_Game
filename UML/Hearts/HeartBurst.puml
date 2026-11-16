@@ -1,0 +1,15 @@
+@startuml
+class HeartBurst {
+    - _heartCount : int = 8
+    - _minSpeed : float = 1.5f
+    - _maxSpeed : float = 3.5f
+    - _upwardBoost : float = 1.5f
+    - _minLifetime : float = 0.5f
+    - _maxLifetime : float = 0.9f
+    - Start() : void
+    - SpawnHearts() : void
+    - SpawnOneHeart() : void
+}
+MonoBehaviour <|-- HeartBurst
+HeartBurst --> "_heartPrefab" Heart
+@enduml

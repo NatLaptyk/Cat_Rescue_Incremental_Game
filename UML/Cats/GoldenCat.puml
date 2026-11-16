@@ -1,0 +1,31 @@
+@startuml
+class GoldenCat {
+    - _runSpeed : float = 4.5f
+    - _staySeconds : float = 20f
+    - _runFramesPerSecond : float = 12f
+    - _standFramesPerSecond : float = 4f
+    - <<const>> BodyHeight : float = 0.15f
+    - _pauseTimer : float
+    - _stayTimer : float
+    - _isExiting : bool
+    - Update() : void
+    + Initialize(coat:CatCoat, playArea:PlayArea) : void
+    + Catch() : void
+    - Tick() : void
+    - PickNextRun() : void
+    - StartPause() : void
+    - CanReach(point:Vector3) : bool
+    - RandomFreePoint() : Vector3
+    - MoveTowards(target:Vector3, speed:float) : void
+    - HasReached(target:Vector3) : bool
+}
+MonoBehaviour <|-- GoldenCat
+GoldenCat --> "_body" CatBody
+GoldenCat --> "_heartBurstPrefab" HeartBurst
+GoldenCat --> "_blockedLayers" LayerMask
+GoldenCat o-> "_pauseSeconds" Vector2
+GoldenCat --> "_coat" CatCoat
+GoldenCat --> "_playArea" PlayArea
+GoldenCat --> "_target" Vector3
+GoldenCat --> "Centre" Vector3
+@enduml

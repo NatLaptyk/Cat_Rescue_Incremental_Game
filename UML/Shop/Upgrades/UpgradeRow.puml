@@ -1,0 +1,20 @@
+@startuml
+class UpgradeRow {
+    - Update() : void
+    - OnDestroy() : void
+    + Bind(upgrades:UpgradeManager, helpers:HelperManager, upgrade:UpgradeDefinition) : void
+    - UpdateAffordability() : void
+    - OnBuyClicked() : void
+    - Refresh() : void
+    - ShowIcon(icon:Sprite) : void
+}
+MonoBehaviour <|-- UpgradeRow
+UpgradeRow --> "_nameText" TMP_Text
+UpgradeRow --> "_descriptionText" TMP_Text
+UpgradeRow --> "_costText" TMP_Text
+UpgradeRow --> "_buyButton" Button
+UpgradeRow --> "_iconImage" Image
+UpgradeRow --> "_upgrades" UpgradeManager
+UpgradeRow --> "_helpers" HelperManager
+UpgradeRow --> "_upgrade" UpgradeDefinition
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+class GoldenCatSpawner {
+    - _countdown : float
+    - Start() : void
+    - Update() : void
+    - TickSpawning() : void
+    - ResetCountdown() : void
+    - Spawn() : void
+}
+MonoBehaviour <|-- GoldenCatSpawner
+GoldenCatSpawner --> "_goldenCatPrefab" GoldenCat
+GoldenCatSpawner --> "_coat" CatCoat
+GoldenCatSpawner --> "_playArea" PlayArea
+GoldenCatSpawner o-> "_waitSeconds" Vector2
+GoldenCatSpawner --> "_current" GoldenCat
+GoldenCatSpawner --> "Current" GoldenCat
+@enduml

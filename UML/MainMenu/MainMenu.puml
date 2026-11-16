@@ -1,0 +1,18 @@
+@startuml
+class MainMenu {
+    - _gameSceneName : string = "MainScene"
+    - OnEnable() : void
+    - OnDisable() : void
+    - Start() : void
+    - OnPlayClicked() : void
+    - OnSettingsClicked() : void
+    - OnSettingsCloseClicked() : void
+    - OnQuitClicked() : void
+}
+MonoBehaviour <|-- MainMenu
+MainMenu --> "_playButton" Button
+MainMenu --> "_settingsButton" Button
+MainMenu --> "_quitButton" Button
+MainMenu --> "_settingsCloseButton" Button
+MainMenu --> "_settingsPanel" GameObject
+@enduml

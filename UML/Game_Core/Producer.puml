@@ -1,0 +1,9 @@
+@startuml
+class Producer {
+    - Update() : void
+    - Tick() : void
+}
+MonoBehaviour <|-- Producer
+Producer --> "_gameState" GameState
+Producer --> "_helpers" HelperManager
+@enduml

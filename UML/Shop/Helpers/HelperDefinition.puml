@@ -1,0 +1,21 @@
+@startuml
+class HelperDefinition {
+    - _displayName : string = "Volunteer"
+    - _description : string = "Rescues cats while you are busy."
+    - _baseCost : double = 15
+    - _costGrowth : double = 1.15
+    - _baseRate : double = 0.1
+    - _milestoneEvery : int = 25
+    - _milestoneMultiplier : double = 2
+    + DisplayName : string <<get>>
+    + Description : string <<get>>
+    + BaseCost : double <<get>>
+    + CostGrowth : double <<get>>
+    + BaseRate : double <<get>>
+    + MilestoneEvery : int <<get>>
+    + MilestoneMultiplier : double <<get>>
+}
+ScriptableObject <|-- HelperDefinition
+HelperDefinition --> "_icon" Sprite
+HelperDefinition --> "Icon" Sprite
+@enduml

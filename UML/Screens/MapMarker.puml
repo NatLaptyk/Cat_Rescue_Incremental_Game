@@ -1,0 +1,26 @@
+@startuml
+class MapMarker {
+    - _displayName : string = "Suburbs"
+    - _isUnlocked : bool
+    - _isCurrent : bool
+    - _lockedHint : string = "Rescue 10M cats in one run, then take Adoption Day."
+    + IsUnlocked : bool <<get>>
+    - OnEnable() : void
+    - OnDisable() : void
+    + SetUnlocked(unlocked:bool) : void
+    + SetCurrent(current:bool) : void
+    - Refresh() : void
+    - OnClicked() : void
+    - ShowInfo(message:string) : void
+    - SetVisible(part:GameObject, visible:bool) : void
+}
+MonoBehaviour <|-- MapMarker
+MapMarker --> "_button" Button
+MapMarker --> "_nameText" TMP_Text
+MapMarker --> "_lockIcon" GameObject
+MapMarker --> "_fog" GameObject
+MapMarker --> "_unlockedArea" GameObject
+MapMarker --> "_youAreHere" GameObject
+MapMarker --> "_screens" ScreenSwitcher
+MapMarker --> "_infoText" TMP_Text
+@enduml

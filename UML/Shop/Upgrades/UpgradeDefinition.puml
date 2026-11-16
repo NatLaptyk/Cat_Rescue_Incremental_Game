@@ -1,0 +1,23 @@
+@startuml
+class UpgradeDefinition {
+    - _displayName : string = "Glow Dot"
+    - _description : string = "Clicks rescue twice as many cats."
+    - _cost : double = 100
+    - _multiplier : double = 2
+    - _requiredOwned : int = 1
+    + DisplayName : string <<get>>
+    + Description : string <<get>>
+    + Cost : double <<get>>
+    + Multiplier : double <<get>>
+    + RequiredOwned : int <<get>>
+}
+ScriptableObject <|-- UpgradeDefinition
+UpgradeDefinition o-> "_effect" UpgradeEffect
+UpgradeDefinition --> "_targetHelper" HelperDefinition
+UpgradeDefinition --> "_requiredHelper" HelperDefinition
+UpgradeDefinition --> "_icon" Sprite
+UpgradeDefinition --> "Effect" UpgradeEffect
+UpgradeDefinition --> "TargetHelper" HelperDefinition
+UpgradeDefinition --> "RequiredHelper" HelperDefinition
+UpgradeDefinition --> "Icon" Sprite
+@enduml

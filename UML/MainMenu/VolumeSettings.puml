@@ -1,0 +1,9 @@
+@startuml
+class VolumeSettings <<static>> {
+    - <<const>> VolumeKey : string = "MasterVolumePercent"
+    - <<const>> DefaultPercent : int = 80
+    + {static} Percent : int <<get>>
+    + {static} SetPercent(percent:int) : void
+    + {static} Apply() : void
+}
+@enduml

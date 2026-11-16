@@ -1,0 +1,24 @@
+@startuml
+class UpgradeIcon {
+    - Update() : void
+    - OnDisable() : void
+    - OnDestroy() : void
+    + Bind(upgrades:UpgradeManager, helpers:HelperManager, upgrade:UpgradeDefinition, tooltip:ShopTooltip) : void
+    + OnPointerEnter(eventData:PointerEventData) : void
+    + OnPointerExit(eventData:PointerEventData) : void
+    - UpdateAffordability() : void
+    - OnClicked() : void
+    - Refresh() : void
+    - ShowTooltip() : void
+    - HideTooltip() : void
+}
+MonoBehaviour <|-- UpgradeIcon
+IPointerEnterHandler <|-- UpgradeIcon
+IPointerExitHandler <|-- UpgradeIcon
+UpgradeIcon --> "_iconImage" Image
+UpgradeIcon --> "_button" Button
+UpgradeIcon --> "_upgrades" UpgradeManager
+UpgradeIcon --> "_helpers" HelperManager
+UpgradeIcon --> "_upgrade" UpgradeDefinition
+UpgradeIcon --> "_tooltip" ShopTooltip
+@enduml

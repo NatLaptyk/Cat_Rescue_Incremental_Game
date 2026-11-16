@@ -1,0 +1,10 @@
+@startuml
+class BuildingFootprint {
+    - _depthRatio : float = 0.58f
+    - _margin : float = 0.2f
+    - Reset() : void
+    - Awake() : void
+    - FitToSprite() : void
+}
+MonoBehaviour <|-- BuildingFootprint
+@enduml

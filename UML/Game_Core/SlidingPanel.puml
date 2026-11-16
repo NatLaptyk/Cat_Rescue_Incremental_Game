@@ -1,0 +1,26 @@
+@startuml
+class SlidingPanel {
+    - _slideSpeed : float = 2400f
+    - _startOpen : bool
+    - _openX : float
+    - _targetX : float
+    - _isOpen : bool
+    + IsOpen : bool <<get>>
+    - ClosedX : float <<get>>
+    - Awake() : void
+    - OnEnable() : void
+    - OnDisable() : void
+    - Start() : void
+    - Update() : void
+    + Open() : void
+    + Close() : void
+    + Toggle() : void
+    - SetOpen(open:bool) : void
+    - Slide() : void
+}
+MonoBehaviour <|-- SlidingPanel
+SlidingPanel --> "_panel" RectTransform
+SlidingPanel --> "_openButton" Button
+SlidingPanel --> "_closeButton" Button
+SlidingPanel --> "_shownWhileClosed" GameObject
+@enduml

@@ -1,5 +1,11 @@
 using System.Globalization;
-
+/// <summary>
+/// Turns big numbers into short text for the screen: 999, 1.23K, 45.6M, 7.8T.
+/// After K, M, B and T come Qa, Qi, Sx, Sp, Oc, No and Dc; anything bigger is shown in scientific notation.
+/// It keeps up to three significant digits and cuts the rest off instead of rounding,
+/// so the player never sees more Love than they really have.
+/// It is a static class: nothing is created, other scripts call NumberFormatter.Format directly.
+/// </summary>
 public static class NumberFormatter
 {
     #region Fields
@@ -22,6 +28,13 @@ public static class NumberFormatter
 
     #region Public Methods
 
+/// <summary>
+/// Turns any number into display text. Numbers under 1,000 are shown as they are;
+/// bigger ones are divided down and given a suffix.
+/// </summary>
+/// <param name="value">The number to show.</param>
+/// <param name="decimalsUnderThousand">How many decimals to keep below 1,000. Usually 0.</param>
+/// <returns>The text to put on screen, for example "45.6M".</returns>
     public static string Format(double value, int decimalsUnderThousand = 0)
     {
         if (double.IsNaN(value) || double.IsInfinity(value))

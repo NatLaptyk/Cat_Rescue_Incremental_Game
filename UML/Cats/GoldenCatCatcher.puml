@@ -1,0 +1,13 @@
+@startuml
+class GoldenCatCatcher {
+    - _catchRadius : float = 0.5f
+    +  <<event>> Caught : Action 
+    - OnEnable() : void
+    - OnDisable() : void
+    - OnClicked(position:Vector3, loveGained:double) : void
+}
+MonoBehaviour <|-- GoldenCatCatcher
+GoldenCatCatcher --> "_laser" LaserPointer
+GoldenCatCatcher --> "_spawner" GoldenCatSpawner
+GoldenCatCatcher --> "_heartRain" HeartRain
+@enduml

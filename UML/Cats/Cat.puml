@@ -1,0 +1,67 @@
+@startuml
+class Cat {
+    - _wanderSpeed : float = 1.2f
+    - _runSpeed : float = 2.6f
+    - _stalkSpeed : float = 2.5f
+    - _leaveSpeed : float = 4f
+    - _strollRadius : float = 3f
+    - _longTripChance : float = 0.15f
+    - _noticeRadius : float = 2.5f
+    - _stopDistance : float = 0.45f
+    - _leapSeconds : float = 0.3f
+    - _pounceHold : float = 0.3f
+    - _walkFramesPerSecond : float = 6f
+    - _restFramesPerSecond : float = 4f
+    - <<const>> BodyHeight : float = 0.15f
+    - _timer : float
+    - _leapTime : float
+    - _moveSpeed : float
+    - _isNewArrival : bool
+    - _isNapping : bool
+    - _isWaitingAtDot : bool
+    - _speedFactor : float = 1f
+    - _restFactor : float = 1f
+    - _curiosity : float = 1f
+    + CanPounce : bool <<get>>
+    +  <<event>> Rescued : System.Action 
+    - Update() : void
+    + Initialize(laser:LaserPointer, coat:CatCoat, playArea:PlayArea) : void
+    + PounceAt(point:Vector3) : void
+    + SettleIn() : void
+    + CanReach(point:Vector3) : bool
+    - Tick() : void
+    - TickWander() : void
+    - TickStalk() : void
+    - TickPounce() : void
+    - BurstIntoHearts() : void
+    - TickLeave() : void
+    - PickWanderTarget() : void
+    - StartResting() : void
+    - Rest(frames:Sprite[], backAndForth:bool, seconds:Vector2) : void
+    - StartStalking() : void
+    - LoseInterest() : void
+    - StartLeaving() : void
+    - NoticeRadius() : float
+    - DotIsNear(radius:float) : bool
+    - MoveTowards(target:Vector3, speed:float) : void
+    - HasReached(target:Vector3) : bool
+    - RandomFreePoint(anywhere:bool) : Vector3
+}
+MonoBehaviour <|-- Cat
+Cat --> "_body" CatBody
+Cat --> "_heartBurstPrefab" HeartBurst
+Cat --> "_blockedLayers" LayerMask
+Cat o-> "_standSeconds" Vector2
+Cat o-> "_sitSeconds" Vector2
+Cat o-> "_tailSwishSeconds" Vector2
+Cat o-> "_napSeconds" Vector2
+Cat o-> "_speedRange" Vector2
+Cat o-> "_restRange" Vector2
+Cat o-> "_curiosityRange" Vector2
+Cat --> "_laser" LaserPointer
+Cat --> "_coat" CatCoat
+Cat --> "_playArea" PlayArea
+Cat o-> "_state" CatState
+Cat --> "_target" Vector3
+Cat --> "_leapStart" Vector3
+@enduml

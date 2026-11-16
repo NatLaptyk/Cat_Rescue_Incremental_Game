@@ -7,7 +7,7 @@ using UnityEngine.UI;
 /// and a "You are here" pin on the neighbourhood the player is in.
 /// Clicking the neighbourhood you are in goes back to it; clicking a locked one explains how to open it.
 /// For now "unlocked" and "current" are tick boxes in the Inspector;
-/// the neighbourhoods lesson will set them from the save with SetUnlocked and SetCurrent.
+/// the neighbourhoods system will set them from the save with SetUnlocked and SetCurrent.
 /// </summary>
 public class MapMarker : MonoBehaviour
 {

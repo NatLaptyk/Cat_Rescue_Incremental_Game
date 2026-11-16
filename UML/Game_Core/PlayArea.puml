@@ -1,0 +1,14 @@
+@startuml
+class PlayArea {
+    - _edgeMargin : float = 1.5f
+    - OnDrawGizmos() : void
+    + Contains(position:Vector3) : bool
+    + RandomPointInside() : Vector3
+    + RandomEdgePoint() : Vector3
+    + NearestExit(position:Vector3) : Vector3
+    - DrawArea() : void
+}
+MonoBehaviour <|-- PlayArea
+PlayArea o-> "_area" Rect
+PlayArea --> "Area" Rect
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+class CardSlot {
+    - Awake() : void
+    - OnEnable() : void
+    - Refresh() : void
+}
+MonoBehaviour <|-- CardSlot
+CardSlot --> "_collection" CardCollection
+CardSlot --> "_card" CatCard
+CardSlot --> "_image" Image
+@enduml

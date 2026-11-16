@@ -1,0 +1,20 @@
+@startuml
+class GameState {
+    - _love : double
+    - _cats : double
+    - _lifetimeCats : double
+    - _globalMultiplier : double = 1.0
+    - _clickMultiplier : double = 1.0
+    - _catsPerClick : double = 1.0
+    + Love : double <<get>>
+    + Cats : double <<get>>
+    + LifetimeCats : double <<get>>
+    + GlobalMultiplier : double <<get>>
+    + ClickMultiplier : double <<get>>
+    + SetMultipliers(globalMultiplier:double, clickMultiplier:double) : void
+    + TrySpendLove(cost:double) : bool
+    + Click(pounceMultiplier:double) : double
+    + AddCats(amount:double) : double
+}
+MonoBehaviour <|-- GameState
+@enduml

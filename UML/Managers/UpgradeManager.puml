@@ -1,0 +1,25 @@
+@startuml
+class UpgradeManager {
+    +  <<event>> Changed : Action 
+    +  <<event>> Bought : Action 
+    + IsPurchased(upgrade:UpgradeDefinition) : bool
+    + IsUnlocked(upgrade:UpgradeDefinition) : bool
+    + IsAvailable(upgrade:UpgradeDefinition) : bool
+    + CanAfford(upgrade:UpgradeDefinition) : bool
+    + TryBuy(upgrade:UpgradeDefinition) : bool
+    - ApplyAll() : void
+    - ApplyToHelper(upgrade:UpgradeDefinition) : void
+}
+class "List`1"<T> {
+}
+class "HashSet`1"<T> {
+}
+class "IReadOnlyList`1"<T> {
+}
+MonoBehaviour <|-- UpgradeManager
+UpgradeManager --> "_gameState" GameState
+UpgradeManager --> "_helperManager" HelperManager
+UpgradeManager o-> "_definitions<UpgradeDefinition>" "List`1"
+UpgradeManager o-> "_purchased<UpgradeDefinition>" "HashSet`1"
+UpgradeManager --> "Definitions<UpgradeDefinition>" "IReadOnlyList`1"
+@enduml

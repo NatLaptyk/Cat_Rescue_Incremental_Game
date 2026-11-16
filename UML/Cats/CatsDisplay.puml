@@ -1,0 +1,12 @@
+@startuml
+class CatsDisplay {
+    - Update() : void
+    - Refresh() : void
+}
+MonoBehaviour <|-- CatsDisplay
+CatsDisplay --> "_catsText" TMP_Text
+CatsDisplay --> "_loveText" TMP_Text
+CatsDisplay --> "_rateText" TMP_Text
+CatsDisplay --> "_gameState" GameState
+CatsDisplay --> "_helpers" HelperManager
+@enduml

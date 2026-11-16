@@ -1,0 +1,10 @@
+@startuml
+class HelperListUI {
+    - Start() : void
+    - BuildRows() : void
+}
+MonoBehaviour <|-- HelperListUI
+HelperListUI --> "_manager" HelperManager
+HelperListUI --> "_rowPrefab" HelperRow
+HelperListUI --> "_container" Transform
+@enduml
