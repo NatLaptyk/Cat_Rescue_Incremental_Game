@@ -6221,7 +6221,7 @@ MonoBehaviour:
   _bubbleGap: 0.05
   _purrSource: {fileID: 1542604176}
   _purrClip: {fileID: 8300000, guid: 89d5d1e7370ecf840bca2ab12e9b2e45, type: 3}
-  _purrVolume: 0.467
+  _purrVolume: 0.642
   _purrSeconds: 1.5
   _purrFadeSeconds: 0.3
 --- !u!82 &934646473
@@ -6235,7 +6235,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -3816796441055663607, guid: 5109aeb465103724e992188a12e10ff5, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 6418180475301049370, guid: 6fcac612249b3aa43bfca6ca6f7f313f, type: 2}
+  m_Resource: {fileID: 8300000, guid: f39f0d45ab3298f4aaf905d8e1d28273, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.405
   m_Pitch: 1
