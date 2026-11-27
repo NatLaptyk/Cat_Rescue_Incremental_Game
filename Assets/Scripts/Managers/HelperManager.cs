@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System;
 
 /// <summary>
 /// The rules for helpers: which ones exist, how many are owned, what they produce in total, and buying.
@@ -28,15 +27,28 @@ public class HelperManager : MonoBehaviour
 
     #endregion
 
-    #region Public Properties
+    #region Events
 
-    // Raised after every purchase. 
-    // "Action" is a method signature with no parameters and no return value.
-    public event Action Changed;
+    // A delegate is a type that describes a method: which parameters it takes and what it returns.
+    // This one describes "a method with no parameters that returns nothing".
+    public delegate void ChangedEvent();
+
+    // Raised after every purchase.
+    // An event is a list of methods that fit the delegate type written in front of its name.
+    // Other scripts can only add themselves (+=) or remove themselves (-=). Only this class can raise it.
+    public event ChangedEvent Changed;
+
+    // The same shape again, under its own name. If Bought ever needs to say which helper was bought,
+    // only this line and the listeners of Bought change.
+    public delegate void BoughtEvent();
 
     // Raised only when the player buys a helper. Changed also fires when an upgrade changes the numbers,
     // so anything that reacts to a purchase alone, like the purr, listens here instead.
-    public event Action Bought;
+    public event BoughtEvent Bought;
+
+    #endregion
+
+    #region Public Properties
 
     // The states, readable but not editable by other scripts (IReadOnlyList has no Add or Remove).
     public IReadOnlyList<HelperState> Helpers => _helpers;

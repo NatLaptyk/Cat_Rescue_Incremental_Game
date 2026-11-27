@@ -1,24 +1,12 @@
-using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
-
 /// <summary>
 /// One upgrade on the icon bar. Hidden until its upgrade is unlocked, and again once it is bought.
 /// Dimmed while the player cannot afford it; clicking it buys it. While the mouse is over it, the tooltip
 /// shows the upgrade's name, description and price. The small version of UpgradeRow.
+/// ": ShopIcon" means this class inherits from ShopIcon. The picture, the button, the dimming, the click
+/// and the tooltip all live there. What is left here is only what is special about an upgrade.
 /// </summary>
-public class UpgradeIcon : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class UpgradeIcon : ShopIcon
 {
-    #region Serialized Fields
-
-    // The picture. It is also the Button's Target Graphic, so the Button can tint it.
-    [SerializeField] private Image _iconImage;
-
-    // The button on this same object.
-    [SerializeField] private Button _button;
-
-    #endregion
-
     #region Private Fields
 
     // Given to us by Bind(); they only exist at runtime.
@@ -30,34 +18,15 @@ public class UpgradeIcon : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     // The one upgrade this icon shows.
     private UpgradeDefinition _upgrade;
 
-    // The tooltip box shared by every icon on the bar.
-    private ShopTooltip _tooltip;
-
     #endregion
 
     #region Unity Lifecycle
 
     /// <summary>
-    /// Unity calls Update once per frame (not while the icon is hidden). It only delegates.
+    /// Unity calls OnDestroy when the icon is removed. Unsubscribes from both managers,
+    /// then lets ShopIcon do its own clean-up.
     /// </summary>
-    private void Update()
-    {
-        UpdateAffordability();
-    }
-
-    /// <summary>
-    /// Unity calls OnDisable when the icon is switched off. That happens the moment the upgrade is bought,
-    /// with the mouse still on the icon. A switched-off icon never gets OnPointerExit, so the tooltip is put away here.
-    /// </summary>
-    private void OnDisable()
-    {
-        HideTooltip();
-    }
-
-    /// <summary>
-    /// Unity calls OnDestroy when the icon is removed. Unsubscribes from both managers.
-    /// </summary>
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
         // Guard: an icon that was never bound has nothing to unsubscribe from.
         if (_upgrades != null)
@@ -66,7 +35,8 @@ public class UpgradeIcon : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             _helpers.Changed -= Refresh;
         }
 
-        _button.onClick.RemoveListener(OnClicked);
+        // "base." runs ShopIcon's OnDestroy. Without this line the click listener would never be removed.
+        base.OnDestroy();
     }
 
     #endregion
@@ -85,11 +55,10 @@ public class UpgradeIcon : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         _upgrades = upgrades;
         _helpers = helpers;
         _upgrade = upgrade;
-        _tooltip = tooltip;
 
-        _iconImage.sprite = upgrade.Icon;
+        // Setup is written in ShopIcon. It does the part that is the same for every icon.
+        Setup(upgrade.Icon, tooltip);
 
-        _button.onClick.AddListener(OnClicked);
         _upgrades.Changed += Refresh;
         _helpers.Changed += Refresh;
 
@@ -97,49 +66,42 @@ public class UpgradeIcon : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         Refresh();
     }
 
+    #endregion
+
+    #region ShopIcon Overrides
+
+    // "override" fills in a gap that ShopIcon left open. The name, the type and "protected" must match the gap exactly.
+    // "=>" is the short way to write a property that only hands back one value.
+
+    // The upgrade's name, from its data asset.
+    protected override string Title => _upgrade.DisplayName;
+
+    // What the upgrade does, from its data asset.
+    protected override string Description => _upgrade.Description;
+
+    // An upgrade is bought once, so its price never changes.
+    protected override double Price => _upgrade.Cost;
+
     /// <summary>
-    /// Unity's UI calls this when the mouse moves onto the icon.
+    /// Whether the player has enough Love for this upgrade.
     /// </summary>
-    /// <param name="eventData">Details about the mouse. Not needed here.</param>
-    public void OnPointerEnter(PointerEventData eventData)
+    /// <returns>True when the upgrade can be paid for.</returns>
+    protected override bool CanAfford()
     {
-        ShowTooltip();
+        return _upgrades.CanAfford(_upgrade);
     }
 
     /// <summary>
-    /// Unity's UI calls this when the mouse moves off the icon.
+    /// Buys this upgrade. The manager decides whether the purchase goes through.
     /// </summary>
-    /// <param name="eventData">Details about the mouse. Not needed here.</param>
-    public void OnPointerExit(PointerEventData eventData)
+    protected override void Buy()
     {
-        HideTooltip();
+        _upgrades.TryBuy(_upgrade);
     }
 
     #endregion
 
     #region Private Methods
-
-    /// <summary>
-    /// Dims the icon when the player cannot afford the upgrade.
-    /// </summary>
-    private void UpdateAffordability()
-    {
-        // Guard: the icon is not bound yet.
-        if (_upgrade == null)
-        {
-            return;
-        }
-
-        _button.interactable = _upgrades.CanAfford(_upgrade);
-    }
-
-    /// <summary>
-    /// Runs when the icon is clicked. The manager decides whether the purchase goes through.
-    /// </summary>
-    private void OnClicked()
-    {
-        _upgrades.TryBuy(_upgrade);
-    }
 
     /// <summary>
     /// Shows the icon only while the upgrade can be bought: unlocked and not yet owned.
@@ -148,38 +110,6 @@ public class UpgradeIcon : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     private void Refresh()
     {
         gameObject.SetActive(_upgrades.IsAvailable(_upgrade));
-    }
-
-    /// <summary>
-    /// Fills the tooltip with this upgrade's name, description and price.
-    /// </summary>
-    private void ShowTooltip()
-    {
-        // Guard: no tooltip was handed over, or the icon is not bound yet.
-        if (_tooltip == null || _upgrade == null)
-        {
-            return;
-        }
-
-        string price = $"{NumberFormatter.Format(_upgrade.Cost)} Love";
-
-        // Every UI picture knows its own rectangle on the screen: rectTransform. The picture is on this same object,
-        // so its rectangle is the icon's rectangle.
-        _tooltip.Show(_iconImage.rectTransform, _upgrade.DisplayName, _upgrade.Description, price);
-    }
-
-    /// <summary>
-    /// Puts the tooltip away if it is showing for this icon.
-    /// </summary>
-    private void HideTooltip()
-    {
-        // Guard: no tooltip was handed over. A destroyed object also counts as null in Unity.
-        if (_tooltip == null)
-        {
-            return;
-        }
-
-        _tooltip.Hide(_iconImage.rectTransform);
     }
 
     #endregion

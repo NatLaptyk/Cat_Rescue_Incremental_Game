@@ -24,11 +24,11 @@ public class CardCollection : MonoBehaviour
 
     #region Events
 
+    // The shape of a CardAdded listener: one parameter, the card the player just got.
+    public delegate void CardAddedEvent(CatCard card);
+
     // Raised when the player gets a new card, with the card. The pop-up listens here.
-    // "System.Action<CatCard>" is a method signature with one CatCard parameter and no return value.
-    // It is written with "System." in front instead of "using System;" at the top, because System also has
-    // a class called Random, and with both usings the compiler could not tell which Random is meant below.
-    public event System.Action<CatCard> CardAdded;
+    public event CardAddedEvent CardAdded;
 
     #endregion
 

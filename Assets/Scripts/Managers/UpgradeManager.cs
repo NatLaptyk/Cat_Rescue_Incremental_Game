@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -31,11 +30,17 @@ public class UpgradeManager : MonoBehaviour
 
     #region Events
 
+    // The shape of a Changed listener: no parameters, returns nothing.
+    public delegate void ChangedEvent();
+
     // Raised after every purchase. Upgrade rows refresh (and hide themselves) when this fires.
-    public event Action Changed;
+    public event ChangedEvent Changed;
+
+    // The shape of a Bought listener: no parameters, returns nothing.
+    public delegate void BoughtEvent();
 
     // Raised when the player buys an upgrade. The purr listens here.
-    public event Action Bought;
+    public event BoughtEvent Bought;
 
     #endregion
 

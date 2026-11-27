@@ -142,9 +142,15 @@ public class Cat : MonoBehaviour
     // A cat can only leap while wandering or stalking, never twice.
     public bool CanPounce => _state == CatState.Wander || _state == CatState.Stalk;
 
+    #endregion
+
+    #region Events
+
+    // The shape of a Rescued listener: no parameters, returns nothing.
+    public delegate void RescuedEvent();
+
     // Raised at the rescue moment, when the cat bursts into hearts. The spawner listens and passes it on.
-    // "System.Action" is written out in full because this file has no "using System;" (that would clash with Random).
-    public event System.Action Rescued;
+    public event RescuedEvent Rescued;
 
     #endregion
 

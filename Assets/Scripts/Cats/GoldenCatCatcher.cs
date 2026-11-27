@@ -26,8 +26,11 @@ public class GoldenCatCatcher : MonoBehaviour
 
     #region Events
 
+    // The shape of a Caught listener: no parameters, returns nothing.
+    public delegate void CaughtEvent();
+
     // Raised each time a golden cat is caught. The cat cards (Lesson 17) listen here.
-    public event Action Caught;
+    public event CaughtEvent Caught;
 
     #endregion
 

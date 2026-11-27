@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -44,13 +43,19 @@ public class LaserPointer : MonoBehaviour
 
     #region Events
 
-    // Raised after a click that made at least one cat pounce, with the number of cats. Zoomies (Lesson 8) listens here.
-    public event Action<int> Pounced;
+    // The shape of a Pounced listener: one parameter, the number of cats that leapt.
+    public delegate void PouncedEvent(int pouncingCats);
+
+    // Raised after a click that made at least one cat pounce, with the number of cats. Zoomies (Lesson 21) listens here.
+    public event PouncedEvent Pounced;
+
+    // The shape of a Clicked listener: two parameters, and here they have names.
+    public delegate void ClickedEvent(Vector3 position, double loveGained);
 
     // Raised after every click, with where the dot was and how much Love the click paid out.
     // ClickFeedback listens here to show the floating "+X Love".
-    public event Action<Vector3, double> Clicked;
-    
+    public event ClickedEvent Clicked;
+
     #endregion
 
     #region Properties

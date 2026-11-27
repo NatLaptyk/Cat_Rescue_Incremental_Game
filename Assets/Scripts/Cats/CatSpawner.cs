@@ -52,11 +52,13 @@ public class CatSpawner : MonoBehaviour
 
     #region Events
 
+    // The shape of a CatRescued listener: no parameters, returns nothing.
+    public delegate void CatRescuedEvent();
+
     // Raised when one of this spawner's cats bursts into hearts. GameSounds listens here.
     // The cats are created while the game runs, so nothing in the scene can be wired to them in the Inspector.
     // The spawner creates them, so it listens to each one and passes the news on.
-    // "System.Action" is written out in full because this file has no "using System;" (that would clash with Random).
-    public event System.Action CatRescued;
+    public event CatRescuedEvent CatRescued;
 
     #endregion
 
