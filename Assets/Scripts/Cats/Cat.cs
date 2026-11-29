@@ -4,7 +4,9 @@ using UnityEngine;
 /// One stray cat on screen. It walks between spots, rests in different ways, stalks the laser dot when it
 /// comes close, leaps on it when the player clicks nearby, then bursts into hearts.
 /// The cat's position is the spot on the ground under it; the CatBody child draws the picture.
-/// The spawner creates cats from a prefab and calls Initialize, so this script never looks anything up by itself.
+/// The spawner takes cats from a pool and calls Initialize, so this script never looks anything up by itself.
+/// A cat is never destroyed: when its time on screen is over it says so with the Finished event,
+/// and the spawner switches it off and keeps it for the next spawn.
 /// </summary>
 public class Cat : MonoBehaviour
 {
@@ -152,6 +154,13 @@ public class Cat : MonoBehaviour
     // Raised at the rescue moment, when the cat bursts into hearts. The spawner listens and passes it on.
     public event RescuedEvent Rescued;
 
+    // The shape of a Finished listener: one parameter, the cat that is done.
+    public delegate void FinishedEvent(Cat cat);
+
+    // Raised when the cat's time on screen is over, rescued or not. The spawner listens and puts the cat back in its pool.
+    public event FinishedEvent Finished;
+
+
     #endregion
 
     #region Unity Lifecycle
@@ -169,11 +178,11 @@ public class Cat : MonoBehaviour
     #region Public Methods
 
     /// <summary>
-    /// Gives the cat what it needs to live and rolls its personality. Called once by CatSpawner right after Instantiate.
+    /// Gives the cat what it needs to live and rolls its personality.
+    /// CatSpawner calls this every time the cat comes out of the pool, so one cat object is initialized many times.
     /// </summary>
     /// <param name="laser">The laser pointer to watch.</param>
     /// <param name="coat">Which colour and pictures to draw.</param>
-    /// <param name="playArea">The rectangle to wander in.</param>
     /// <param name="playArea">The rectangle to wander in.</param>
     /// <param name="heartBurst">Throws the hearts when this cat is rescued.</param>
     public void Initialize(LaserPointer laser, CatCoat coat, PlayArea playArea, HeartBurst heartBurst)
@@ -181,11 +190,20 @@ public class Cat : MonoBehaviour
         _laser = laser;
         _coat = coat;
         _playArea = playArea;
+        _heartBurst = heartBurst;
 
         // Random.Range with floats gives any number between the two, so no two cats are quite alike.
         _speedFactor = Random.Range(_speedRange.x, _speedRange.y);
         _restFactor = Random.Range(_restRange.x, _restRange.y);
         _curiosity = Random.Range(_curiosityRange.x, _curiosityRange.y);
+
+        // A cat from the pool has lived before, and it still holds what its last life left behind.
+        // Set it back to what a newly created cat starts with: no timer running, not napping,
+        // not waiting at the dot, and facing right.
+        _timer = 0f;
+        _isNapping = false;
+        _isWaitingAtDot = false;
+        _body.FaceLeft(false);
 
         _isNewArrival = true;
         _state = CatState.Wander;
@@ -395,7 +413,7 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
-    /// The rescue moment: leaves a burst of hearts where the cat is and removes the cat.
+    /// The rescue moment: leaves a burst of hearts where the cat is and sends the cat back to the pool.
     /// </summary>
     private void BurstIntoHearts()
     {
@@ -415,12 +433,13 @@ public class Cat : MonoBehaviour
         // Tell the spawner this cat was rescued. "?." means "only if someone is listening".
         Rescued?.Invoke();
 
-        // Destroy removes the cat at the end of the frame; the spawner's child count drops by one.
-        Destroy(gameObject);
+        // The cat is done. It is not destroyed: the spawner hears this and puts the cat back in the pool.
+        // "this" is the cat that is running this code.
+        Finished?.Invoke(this);
     }
 
     /// <summary>
-    /// Leave: trot to the nearest edge; once there, the cat is gone for good.
+    /// Leave: trot to the nearest edge; once there, the cat goes back to the pool.
     /// </summary>
     private void TickLeave()
     {
@@ -431,8 +450,8 @@ public class Cat : MonoBehaviour
             return;
         }
 
-        // Destroy removes the GameObject at the end of the frame; the spawner's child count drops by one.
-        Destroy(gameObject);
+        // Off the map and out of sight: done. The spawner puts the cat back in the pool.
+        Finished?.Invoke(this);
     }
 
     /// <summary>

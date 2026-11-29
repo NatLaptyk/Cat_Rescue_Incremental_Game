@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// < summary >
+/// <summary>
 /// One little heart. Flies off the way it was launched, falls a little and fades out.
 /// When its time is up it is not destroyed: it says so with the Finished event,
 /// and the HeartPool that made it switches it off and keeps it for the next use.
@@ -110,10 +110,7 @@ public class Heart : MonoBehaviour
     /// <summary>
     /// Makes the heart more see-through the older it gets.
     /// </summary>
-    /// <summary>
-    /// Makes the heart more see-through the older it gets.
-    /// </summary>
-    private void Fade()
+        private void Fade()
     {
         // 0 when the heart is new, 1 when its time is up.
         float progress = _age / _lifetime;

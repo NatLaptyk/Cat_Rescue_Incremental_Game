@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -29,7 +28,7 @@ public class GoldenCatCatcher : MonoBehaviour
     // The shape of a Caught listener: no parameters, returns nothing.
     public delegate void CaughtEvent();
 
-    // Raised each time a golden cat is caught. The cat cards (Lesson 17) listen here.
+    // Raised each time a golden cat is caught. The cat cards listen here.
     public event CaughtEvent Caught;
 
     #endregion

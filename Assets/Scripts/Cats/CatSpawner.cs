@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 
 /// <summary>
 /// Keeps strays coming: every so often, if fewer than the maximum are on screen, spawns a cat with a random coat.
 /// Most cats appear somewhere on the map itself; a few still walk in from an edge.
-/// Cats are parented under one container so counting them is just childCount.
+/// The cats come from a pool: a cat that is done is switched off and used again for a later spawn,
+/// so the game only ever creates as many cat objects as are on screen at the busiest moment.
 /// It also passes on each cat's rescue moment as one event, CatRescued.
 /// </summary>
 public class CatSpawner : MonoBehaviour
@@ -26,7 +28,8 @@ public class CatSpawner : MonoBehaviour
     // The HeartBurst object in the scene. Every cat is given it, to throw its hearts when it is rescued.
     [SerializeField] private HeartBurst _heartBurst;
 
-    // An empty object that spawned cats become children of.
+    // An empty object that the cats become children of.
+    // Cats waiting in the pool stay under it too, switched off.
     [SerializeField] private Transform _container;
 
     // Never more than this many cats at once.
@@ -48,8 +51,14 @@ public class CatSpawner : MonoBehaviour
 
     #region Private Fields
 
+    // The most free cats the pool keeps for later. Far more than will ever be on screen, so no cat is ever thrown away.
+    private const int MaxFreeCats = 1000;
+
     // Seconds until the next spawn attempt.
     private float _countdown;
+
+    // Unity's ready-made pool. ObjectPool<Cat> reads "a pool of Cats".
+    private ObjectPool<Cat> _pool;
 
     #endregion
 
@@ -66,6 +75,14 @@ public class CatSpawner : MonoBehaviour
     #endregion
 
     #region Unity Lifecycle
+
+    /// <summary>
+    /// Unity calls Awake when the object loads, before the first frame. It only delegates.
+    /// </summary>
+    private void Awake()
+    {
+        CreatePool();
+    }
 
     /// <summary>
     /// Unity calls Update once per frame. It only delegates.
@@ -94,7 +111,9 @@ public class CatSpawner : MonoBehaviour
         _countdown = Random.Range(_spawnIntervalMin, _spawnIntervalMax);
 
         // Guard: the screen is full; try again after the next countdown.
-        if (_container.childCount >= _maxCats)
+        // CountActive is the number of cats that are out of the pool right now.The container's childCount
+        // is no use any more: it also counts the switched-off cats that wait in the pool.
+        if (_pool.CountActive >= _maxCats)
         {
             return;
         }
@@ -138,22 +157,21 @@ public class CatSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Creates one cat at a point, parents it under the container and initializes it.
+    /// Takes one cat from the pool, puts it at a point and initializes it.
     /// </summary>
     /// <param name="position">Where the cat appears.</param>
     /// <param name="onTheMap">True for a cat that appears on the map, false for one that walks in from an edge.</param>
     private void SpawnAt(Vector3 position, bool onTheMap)
     {
-        // Instantiate(prefab, position, rotation, parent): Quaternion.identity means "no rotation".
-        Cat cat = Instantiate(_catPrefab, position, Quaternion.identity, _container);
+        // Get hands out a free cat from the pool, or makes a new one when none is free.
+        Cat cat = _pool.Get();
+        cat.transform.position = position;
 
         // Random.Range with ints excludes the max, so this always gives a valid index.
         CatCoat coat = _coats[Random.Range(0, _coats.Count)];
 
+        // Initialize gives the cat a fresh start, whether it is brand new or has been on screen ten times before.
         cat.Initialize(_laser, coat, _playArea, _heartBurst);
-
-        // Listen to this cat's rescue moment. No "-=" is needed later: a cat's list of listeners is destroyed together with the cat.
-        cat.Rescued += OnCatRescued;
 
         // A cat that walks in starts with a run across the map. A cat that is already on the map starts with a rest.
         if (onTheMap)
@@ -163,7 +181,83 @@ public class CatSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Called by a cat's Rescued event. Passes the news on to whoever listens to the spawner.
+    /// Creates the pool and tells it which of our methods does which job.
+    /// </summary>
+    private void CreatePool()
+    {
+        // The same four jobs as in HeartPool: make one, switch it on, switch it off, get rid of one.
+        // The method names have no brackets after them: we hand over the method itself, we do not call it here.
+        _pool = new ObjectPool<Cat>(
+            createFunc: CreateCat,
+            actionOnGet: OnTakenFromPool,
+            actionOnRelease: OnReturnedToPool,
+            actionOnDestroy: DestroyCat,
+            // In the Editor, report an error if the same cat is put back twice.
+            collectionCheck: true,
+            // How much room the pool's list starts with. It grows by itself; no cat is created here.
+            defaultCapacity: 10,
+            maxSize: MaxFreeCats);
+    }
+
+    /// <summary>
+    /// Called by the pool when a cat is asked for and none is free. Makes one more cat.
+    /// </summary>
+    /// <returns>The new cat.</returns>
+    private Cat CreateCat()
+    {
+        // Instantiate(prefab, parent): the cat becomes a child of the container.
+        Cat cat = Instantiate(_catPrefab, _container);
+
+        // Listen to this cat here, once, where it is made, and not in SpawnAt.
+        // SpawnAt runs for every spawn, and one cat object is spawned many times. A "+=" there would add
+        // one more listener each time, and one rescue would then be announced two, three, four times.
+        cat.Rescued += OnCatRescued;
+        cat.Finished += OnCatFinished;
+
+        return cat;
+    }
+
+    /// <summary>
+    /// Called by the pool every time a cat goes out, new or used. Switches the cat on.
+    /// </summary>
+    /// <param name="cat">The cat that is going out.</param>
+    private void OnTakenFromPool(Cat cat)
+    {
+        cat.gameObject.SetActive(true);
+    }
+
+    /// <summary>
+    /// Called by the pool every time a cat comes back. Switches the cat off:
+    /// it is no longer drawn and its Update no longer runs, but it still exists.
+    /// </summary>
+    /// <param name="cat">The cat that came back.</param>
+    private void OnReturnedToPool(Cat cat)
+    {
+        cat.gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// Called by the pool when a cat comes back and the pool already holds MaxFreeCats free cats.
+    /// With the numbers in this game that never happens, but a pool with a size limit needs the method all the same.
+    /// </summary>
+    /// <param name="cat">The cat the pool has no room for.</param>
+    private void DestroyCat(Cat cat)
+    {
+        Destroy(cat.gameObject);
+    }
+
+    /// <summary>
+    /// Called by a cat's Finished event. Puts the cat back in the pool.
+    /// </summary>
+    /// <param name="cat">The cat that is done.</param>
+    private void OnCatFinished(Cat cat)
+    {
+        _pool.Release(cat);
+    }
+
+    /// <summary>
+    /// Called by a cat's Rescued event. 
+    /// Passes the news on to whoever listens to the spawner.
     /// </summary>
     private void OnCatRescued()
     {
