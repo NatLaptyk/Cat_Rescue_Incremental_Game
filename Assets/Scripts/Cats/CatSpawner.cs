@@ -23,6 +23,9 @@ public class CatSpawner : MonoBehaviour
     // The rectangle the cats live in.
     [SerializeField] private PlayArea _playArea;
 
+    // The HeartBurst object in the scene. Every cat is given it, to throw its hearts when it is rescued.
+    [SerializeField] private HeartBurst _heartBurst;
+
     // An empty object that spawned cats become children of.
     [SerializeField] private Transform _container;
 
@@ -147,7 +150,7 @@ public class CatSpawner : MonoBehaviour
         // Random.Range with ints excludes the max, so this always gives a valid index.
         CatCoat coat = _coats[Random.Range(0, _coats.Count)];
 
-        cat.Initialize(_laser, coat, _playArea);
+        cat.Initialize(_laser, coat, _playArea, _heartBurst);
 
         // Listen to this cat's rescue moment. No "-=" is needed later: a cat's list of listeners is destroyed together with the cat.
         cat.Rescued += OnCatRescued;

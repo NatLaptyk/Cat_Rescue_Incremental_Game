@@ -2,14 +2,15 @@ using UnityEngine;
 
 /// <summary>
 /// A rain of hearts over the whole screen. Play starts it; hearts then drop in along the top edge of the
-/// camera's view for a short time. Each heart is the same Heart prefab the bursts use, launched downward.
+/// camera's view for a short time. 
+/// The hearts are borrowed from the same HeartPool the bursts use and launched downward.
 /// </summary>
 public class HeartRain : MonoBehaviour
 {
     #region Serialized Fields
 
-    // The Heart prefab to copy for every heart.
-    [SerializeField] private Heart _heartPrefab;
+    // The pool the hearts are borrowed from. Drag the HeartPool object from the Hierarchy here.
+    [SerializeField] private HeartPool _heartPool;
 
     // The heart pictures. One is picked at random for each heart.
     [SerializeField] private Sprite[] _heartSprites;
@@ -74,8 +75,8 @@ public class HeartRain : MonoBehaviour
     /// </summary>
     public void Play()
     {
-        // Guard: nothing to copy, or no pictures to show.
-        if (_heartPrefab == null || _heartSprites.Length == 0)
+        // Guard: no pool to borrow from or no pictures to show.
+        if (_heartPool == null || _heartSprites.Length == 0)
         {
             return;
         }
@@ -116,8 +117,8 @@ public class HeartRain : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Creates one heart just above the top of the screen and sends it falling.
+    /// <summary> 
+    /// Borrows one heart from the pool, puts it just above the top of the screen and sends it falling.
     /// </summary>
     private void SpawnOneHeart()
     {
@@ -136,7 +137,7 @@ public class HeartRain : MonoBehaviour
         // z = 0 is where the cats live. The camera itself sits at z = -10.
         Vector3 position = new Vector3(x, y, 0f);
 
-        Heart heart = Instantiate(_heartPrefab, position, Quaternion.identity);
+        Heart heart = _heartPool.Get(position);
 
         // Random.Range with whole numbers excludes the max, so this is always a valid index.
         Sprite sprite = _heartSprites[Random.Range(0, _heartSprites.Length)];

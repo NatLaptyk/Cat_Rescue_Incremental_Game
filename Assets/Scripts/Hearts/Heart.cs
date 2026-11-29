@@ -1,8 +1,9 @@
 using UnityEngine;
 
-/// <summary>
-/// One little heart from a burst. Flies off the way it was launched, falls a little,
-/// fades out and removes itself.
+/// < summary >
+/// One little heart. Flies off the way it was launched, falls a little and fades out.
+/// When its time is up it is not destroyed: it says so with the Finished event,
+/// and the HeartPool that made it switches it off and keeps it for the next use.
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class Heart : MonoBehaviour
@@ -30,6 +31,16 @@ public class Heart : MonoBehaviour
 
     #endregion
 
+    #region Events
+
+    // The shape of a Finished listener: one parameter, the heart whose time is up.
+    public delegate void FinishedEvent(Heart heart);
+
+    // Raised when the heart's time is up. The HeartPool listens and takes the heart back.
+    public event FinishedEvent Finished;
+
+    #endregion
+
     #region Unity Lifecycle
 
     /// <summary>
@@ -47,10 +58,11 @@ public class Heart : MonoBehaviour
     {
         _age += Time.deltaTime;
 
-        // Guard: the heart's time is up (or nobody launched it, so its lifetime is 0). Remove it.
+        // Guard: the heart's time is up (or nobody launched it, so its lifetime is 0).
         if (_age >= _lifetime)
         {
-            Destroy(gameObject);
+            // "this" is the heart that is running this code. "?." means "only if someone is listening".
+            Finished?.Invoke(this);
             return;
         }
 
@@ -63,7 +75,7 @@ public class Heart : MonoBehaviour
     #region Public Methods
 
     /// <summary>
-    /// Sets the heart going. Called by HeartBurst right after it creates the heart.
+    /// Sets the heart going. Called by HeartBurst and HeartRain right after they take the heart from the pool.
     /// </summary>
     /// <param name="sprite">Which of the heart pictures to show.</param>
     /// <param name="velocity">Direction and speed, in world units per second.</param>
@@ -73,6 +85,10 @@ public class Heart : MonoBehaviour
         _spriteRenderer.sprite = sprite;
         _velocity = velocity;
         _lifetime = lifetime;
+
+        // A heart from the pool has lived before: it is old and see-through. Make it new again.
+        _age = 0f;
+        SetAlpha(1f);
     }
 
     #endregion
@@ -94,15 +110,27 @@ public class Heart : MonoBehaviour
     /// <summary>
     /// Makes the heart more see-through the older it gets.
     /// </summary>
+    /// <summary>
+    /// Makes the heart more see-through the older it gets.
+    /// </summary>
     private void Fade()
     {
         // 0 when the heart is new, 1 when its time is up.
         float progress = _age / _lifetime;
 
+        SetAlpha(1f - progress);
+    }
+
+    /// <summary>
+    /// Sets how solid the heart looks.
+    /// </summary>
+    /// <param name="alpha">1 is solid, 0 is invisible.</param>
+    private void SetAlpha(float alpha)
+    {
         // Color is a struct (a value, like a number), so we cannot change ".a" on the renderer directly.
         // Copy the colour, change the copy, then put the copy back.
         Color colour = _spriteRenderer.color;
-        colour.a = 1f - progress;
+        colour.a = alpha;
         _spriteRenderer.color = colour;
     }
 

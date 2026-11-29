@@ -14,9 +14,6 @@ public class Cat : MonoBehaviour
     // The child object that draws and animates the cat. Dragged in on the prefab.
     [SerializeField] private CatBody _body;
 
-    // The heart burst this cat turns into after a pounce. Drag the HeartBurst prefab here on the cat prefab.
-    [SerializeField] private HeartBurst _heartBurstPrefab;
-
     // Layers a cat may not walk across (the buildings). Set on the cat prefab.
     [SerializeField] private LayerMask _blockedLayers;
 
@@ -99,6 +96,9 @@ public class Cat : MonoBehaviour
     // Given by Initialize: the rectangle to live in.
     private PlayArea _playArea;
 
+    // Given by Initialize: the object in the scene that throws the hearts when this cat is rescued.
+    private HeartBurst _heartBurst;
+
     // What the cat is doing right now.
     private CatState _state = CatState.Wander;
 
@@ -174,7 +174,9 @@ public class Cat : MonoBehaviour
     /// <param name="laser">The laser pointer to watch.</param>
     /// <param name="coat">Which colour and pictures to draw.</param>
     /// <param name="playArea">The rectangle to wander in.</param>
-    public void Initialize(LaserPointer laser, CatCoat coat, PlayArea playArea)
+    /// <param name="playArea">The rectangle to wander in.</param>
+    /// <param name="heartBurst">Throws the hearts when this cat is rescued.</param>
+    public void Initialize(LaserPointer laser, CatCoat coat, PlayArea playArea, HeartBurst heartBurst)
     {
         _laser = laser;
         _coat = coat;
@@ -397,8 +399,8 @@ public class Cat : MonoBehaviour
     /// </summary>
     private void BurstIntoHearts()
     {
-        // Guard: no burst prefab assigned. Do what the cat did before: trot off the edge.
-        if (_heartBurstPrefab == null)
+        // Guard: the spawner gave no heart burst. Do what the cat did before: trot off the edge.
+        if (_heartBurst == null)
         {
             StartLeaving();
             return;
@@ -407,8 +409,8 @@ public class Cat : MonoBehaviour
         // The cat's position is on the ground, so the burst starts a little higher, at the middle of the cat.
         Vector3 middle = transform.position + new Vector3(0f, BodyHeight, 0f);
 
-        // Quaternion.identity means "no rotation". No parent is given, so the burst survives the cat being destroyed.
-        Instantiate(_heartBurstPrefab, middle, Quaternion.identity);
+        // The burst is an object in the scene now. Nothing is created here: we only ask it to throw its hearts.
+        _heartBurst.Play(middle);
 
         // Tell the spawner this cat was rescued. "?." means "only if someone is listening".
         Rescued?.Invoke();
