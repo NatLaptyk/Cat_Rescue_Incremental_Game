@@ -1,434 +1,469 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="FullSignature">
-  <Class Name="MapCamera" Collapsed="true">
-    <Position X="34.25" Y="2.75" Width="1.5" />
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="MapCamera">
+    <Position X="17" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAUAgkAEACAAAAAAAAAAgAIQCAAAAKQQQECACCAABFA=</HashCode>
       <FileName>Assets\Scripts\Camera\MapCamera.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="CardPopup" Collapsed="true">
-    <Position X="30.75" Y="0.75" Width="1.5" />
+  <Class Name="CardPopup">
+    <Position X="24" Y="8.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAgEBAABgAEAgAAAAAABYAAAEAYAIQAABgAEACEA=</HashCode>
       <FileName>Assets\Scripts\Cards\CardPopup.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CardReward">
-    <Position X="6.5" Y="11.75" Width="2.25" />
+    <Position X="22.25" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAQAAAAAAEAAAAAAAAAAAAAAAAAIABAAAAAACAA=</HashCode>
       <FileName>Assets\Scripts\Cards\CardReward.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_catcher" />
-      <Field Name="_collection" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="CardSlot">
-    <Position X="23.5" Y="16" Width="1.5" />
+    <Position X="25.75" Y="6.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAABAAEAAAAAAAABAAAAAQAAAAAAAAAAACEA=</HashCode>
       <FileName>Assets\Scripts\Cards\CardSlot.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_collection" />
-    </ShowAsAssociation>
   </Class>
-  <Class Name="CatCard" Collapsed="true">
-    <Position X="34.25" Y="0.75" Width="1.5" />
+  <Class Name="CatCard">
+    <Position X="25.75" Y="4.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAgEAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAgAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Cards\CatCard.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Cat">
-    <Position X="23.5" Y="0.75" Width="4.5" />
+    <Position X="53" Y="1.25" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="Cat.RescuedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Cats\Cat.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="Cat.FinishedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Cats\Cat.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
-      <HashCode>gATgKFMIFAAwBSBCAwIAKAMsQDhQwEASSAAIAGogUAg=</HashCode>
+      <HashCode>gATgKFMIFAAwBSBCAwYAKAMsQDhRwEASSAAIAGogUAg=</HashCode>
       <FileName>Assets\Scripts\Cats\Cat.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="CatBody" Collapsed="true">
-    <Position X="32.5" Y="0.75" Width="1.5" />
+  <Class Name="CatBody">
+    <Position X="51.25" Y="1.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAIAAgAAAgAAAAABAkAAAYQAAAAAAAhAAAAAAAQEA=</HashCode>
       <FileName>Assets\Scripts\Cats\CatBody.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="CatCoat" Collapsed="true">
-    <Position X="36" Y="0.75" Width="1.5" />
+  <Class Name="CatCoat">
+    <Position X="54.75" Y="10.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAIAAAAAAAQABEAIAAEAQAAAAACIAAFgCAAAABAAAA=</HashCode>
       <FileName>Assets\Scripts\Cats\CatCoat.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CatsDisplay">
-    <Position X="11.25" Y="24.75" Width="1.75" />
+    <Position X="19.25" Y="0.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQQAAAAABBAAAAAACAAAAAAAAAABAAACAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Cats\CatsDisplay.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_helpers" />
-      <Field Name="_gameState" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="CatSpawner">
-    <Position X="19" Y="10" Width="3.5" />
+    <Position X="54.75" Y="3.25" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="CatSpawner.CatRescuedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Cats\CatSpawner.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
-      <HashCode>AAQBABAIABAABCADAAEACDAAAAAAAAAAAAAABABCAAE=</HashCode>
+      <HashCode>AAQBABAIBBAABCADgAGACDAACAABAIAAAAAEBAhCAEE=</HashCode>
       <FileName>Assets\Scripts\Cats\CatSpawner.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_playArea" />
-      <Field Name="_catPrefab" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="ClickFeedback">
-    <Position X="10.75" Y="10" Width="3.75" />
+    <Position X="58" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAQAAQAAAAAAAQAAACAAAAQAAAAAIIAAAAAAACAA=</HashCode>
+      <HashCode>AAAAAQAARAAAAAQAwACACAAAAQAAAICIIAAAAAAACEQ=</HashCode>
       <FileName>Assets\Scripts\Cats\ClickFeedback.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_floatingTextPrefab" />
-      <Field Name="_laser" />
-    </ShowAsAssociation>
   </Class>
-  <Class Name="GoldenCat" Collapsed="true">
-    <Position X="30.75" Y="1.75" Width="1.5" />
+  <Class Name="GoldenCat">
+    <Position X="22.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>ABRgoBAIAAAQBSABAAACAAIAQAhAAEAAAAABoAAAUAA=</HashCode>
+      <HashCode>ABRgoBAIAAAQBSABAAACAAIAQAhBAEAAAAABoAAAUAA=</HashCode>
       <FileName>Assets\Scripts\Cats\GoldenCat.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GoldenCatCatcher">
-    <Position X="5.75" Y="14.75" Width="3.75" />
+    <Position X="24" Y="4.75" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="GoldenCatCatcher.CaughtEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Cats\GoldenCatCatcher.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAACAAAQQAAAAAoCAAAAAgACAA=</HashCode>
       <FileName>Assets\Scripts\Cats\GoldenCatCatcher.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_heartRain" />
-      <Field Name="_laser" />
-      <Field Name="_spawner" />
-    </ShowAsAssociation>
   </Class>
-  <Class Name="GoldenCatSpawner" Collapsed="true">
-    <Position X="6.75" Y="19.25" Width="1.75" />
+  <Class Name="GoldenCatSpawner">
+    <Position X="24" Y="0.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQBAAAIICAABAAAAAWAAAAAAAAAAAAAAAAAJAAAAAE=</HashCode>
+      <HashCode>AAQBAAAIICAABAAAAAWAAAAAAAABAAAAAAAAJAAAAAE=</HashCode>
       <FileName>Assets\Scripts\Cats\GoldenCatSpawner.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="BuildingFootprint" Collapsed="true">
-    <Position X="29" Y="0.75" Width="1.5" />
+  <Class Name="BuildingFootprint">
+    <Position X="66.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAACAgAABAAAAAAAAQAAAAAAAAAAAAAAAAAAAEA=</HashCode>
       <FileName>Assets\Scripts\Game_Core\BuildingFootprint.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="FloatingText">
-    <Position X="11.5" Y="6.5" Width="2.25" />
+    <Position X="59.75" Y="0.5" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="FloatingText.FinishedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Game_Core\FloatingText.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAEAAkIAAAAAAAAAAQ=</HashCode>
+      <HashCode>AAQAAAAAAAAAAAAAAAQAAAAAAAAEAAkIAAAAAAAAAAQ=</HashCode>
       <FileName>Assets\Scripts\Game_Core\FloatingText.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="GameSounds" Collapsed="true">
-    <Position X="29" Y="1.75" Width="1.5" />
+  <Class Name="GameSounds">
+    <Position X="71.5" Y="1.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>ACSA1AAMAEAgIAKAAGKFOAAAAUACQBAIBAAAgTAgCAg=</HashCode>
       <FileName>Assets\Scripts\Game_Core\GameSounds.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GameState">
-    <Position X="11" Y="19.5" Width="4.5" />
+    <Position X="44.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>IJIAQAgCCAAAAwAAEAAQAQAABAAAAAAAAAAAAAAAAgA=</HashCode>
       <FileName>Assets\Scripts\Game_Core\GameState.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="GrowIn" Collapsed="true">
-    <Position X="32.5" Y="1.75" Width="1.5" />
+  <Class Name="GrowIn">
+    <Position X="51.25" Y="5.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAABAAAgAAAAAAAAAAAAAAAAAAAAAAAAAACACAA=</HashCode>
+      <HashCode>AAQAAAABAAQgAAAAAAAAAAAAAAAAAAAAAAAAAACACAA=</HashCode>
       <FileName>Assets\Scripts\Game_Core\GrowIn.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="LaserPointer">
-    <Position X="11" Y="13.5" Width="3.25" />
+    <Position X="45.5" Y="9.75" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="LaserPointer.PouncedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Game_Core\LaserPointer.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="LaserPointer.ClickedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Game_Core\LaserPointer.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
       <HashCode>AAQAggAEABAABAAgAAAIIAAAAQAAECAAAAAAgCAAEsE=</HashCode>
       <FileName>Assets\Scripts\Game_Core\LaserPointer.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_gameState" />
-      <Field Name="_playArea" />
-    </ShowAsAssociation>
   </Class>
-  <Class Name="NumberFormatter" Collapsed="true">
-    <Position X="36" Y="2.75" Width="1.5" />
+  <Class Name="NumberFormatter">
+    <Position X="46.25" Y="2.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAQAAEAAAAAAACAAAAEIAAgAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Game_Core\NumberFormatter.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PlayArea">
-    <Position X="15.25" Y="14.5" Width="2.75" />
+    <Position X="43.75" Y="9.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAEAAAABAAAAAAAAIAAACAAAAEAAAAAAAAABQAQAAE=</HashCode>
       <FileName>Assets\Scripts\Game_Core\PlayArea.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Producer">
-    <Position X="6" Y="21.75" Width="1.5" />
+    <Position X="46.25" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAQAA=</HashCode>
       <FileName>Assets\Scripts\Game_Core\Producer.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_helpers" />
-      <Field Name="_gameState" />
-    </ShowAsAssociation>
   </Class>
-  <Class Name="SlidingPanel" Collapsed="true">
-    <Position X="30.75" Y="3.75" Width="1.5" />
+  <Class Name="SlidingPanel">
+    <Position X="65.5" Y="6.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>IAQACAAAQGAIYAAAAAAAAAAAgAAQABAIAAAIAoCADEA=</HashCode>
       <FileName>Assets\Scripts\Game_Core\SlidingPanel.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="YSorter" Collapsed="true">
-    <Position X="29" Y="4.75" Width="1.5" />
+  <Class Name="YSorter">
+    <Position X="68" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAgQCAAAAEAIAAAIAAAAAAAAAAAAAAAAAAABEA=</HashCode>
       <FileName>Assets\Scripts\Game_Core\YSorter.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Heart" Collapsed="true">
-    <Position X="34.25" Y="1.75" Width="1.5" />
+  <Class Name="Heart">
+    <Position X="58" Y="5.25" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="Heart.FinishedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Hearts\Heart.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
-      <HashCode>AAQAAAAgQIIAAAAAAAABBAAAAAAAAAgAAAAAAAAAAEQ=</HashCode>
+      <HashCode>AAQAAAEgQIIAAAAAAAQBBAAAAAAAAAgAAAAAAAAAAEQ=</HashCode>
       <FileName>Assets\Scripts\Hearts\Heart.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="HeartBurst" Collapsed="true">
-    <Position X="36" Y="1.75" Width="1.5" />
+  <Class Name="HeartBurst">
+    <Position X="59.75" Y="4" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAACACBAAgAAAABAAgAAACIAAAAACACAAAAAAAI=</HashCode>
+      <HashCode>AAAAAAAAAABAAgAAAABAAgAAAAAAAgAAiACAAAAAgAI=</HashCode>
       <FileName>Assets\Scripts\Hearts\HeartBurst.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="HeartRain" Collapsed="true">
-    <Position X="3" Y="15.25" Width="1.5" />
+  <Class Name="HeartPool">
+    <Position X="59.75" Y="7.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAACAAAoAAAAABBAAgAQAAMAgAAAgQAAACAAAEQ=</HashCode>
+      <HashCode>AAAAAAACBAAAAgBAgACAAAAAAAAAAIgACAgAAAAAAEA=</HashCode>
+      <FileName>Assets\Scripts\Hearts\HeartPool.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="HeartRain">
+    <Position X="61.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAoAAAAABBAAgAQAAMAgAAAgQAAACAAgEQ=</HashCode>
       <FileName>Assets\Scripts\Hearts\HeartRain.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="MainMenu" Collapsed="true">
-    <Position X="32.5" Y="2.75" Width="1.5" />
+  <Class Name="MainMenu">
+    <Position X="12" Y="4" Width="1.5" />
     <TypeIdentifier>
       <HashCode>CAAAAAAAACAQgAAgAAAAAAAAAAAAACAIAAEQQAAAigA=</HashCode>
       <FileName>Assets\Scripts\MainMenu\MainMenu.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="VolumeControl" Collapsed="true">
-    <Position X="34.25" Y="3.75" Width="1.5" />
+  <Class Name="VolumeControl">
+    <Position X="13.75" Y="1" Width="1.5" />
     <TypeIdentifier>
       <HashCode>IAAAoCAAAABCAAAAAAAAAAIAAAAAAAAIAAAAAAAACAA=</HashCode>
       <FileName>Assets\Scripts\MainMenu\VolumeControl.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="VolumeSettings" Collapsed="true">
-    <Position X="36" Y="3.75" Width="1.5" />
+  <Class Name="VolumeSettings">
+    <Position X="12" Y="1" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AACAAAAAABAAgAAAAAAAAAAAAAAAAABAAAAACAAAAAA=</HashCode>
       <FileName>Assets\Scripts\MainMenu\VolumeSettings.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CardCollection">
-    <Position X="19.75" Y="16" Width="2.25" />
+    <Position X="25.75" Y="0.5" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="CardCollection.CardAddedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Managers\CardCollection.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
       <HashCode>AAIAgAAAAAAABCAgAAAAAABAAAAAAAAAAAAABAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Managers\CardCollection.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_owned" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="HelperManager">
-    <Position X="6.5" Y="24.25" Width="3.5" />
+    <Position X="34.5" Y="5.75" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="HelperManager.ChangedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Managers\HelperManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="HelperManager.BoughtEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Managers\HelperManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
       <HashCode>gAAAAUgAABAAAAAABAAABAAAAAAAFEAAAAAAAAAAgEE=</HashCode>
       <FileName>Assets\Scripts\Managers\HelperManager.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_gameState" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="UpgradeManager">
-    <Position X="17" Y="22.5" Width="3.75" />
+    <Position X="39.75" Y="0.5" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="UpgradeManager.ChangedEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Managers\UpgradeManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="UpgradeManager.BoughtEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\Scripts\Managers\UpgradeManager.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
     <TypeIdentifier>
       <HashCode>AAAAAAgAABIAAAAABAAAIAAAAEAAFEAEAAAAAMAAAAE=</HashCode>
       <FileName>Assets\Scripts\Managers\UpgradeManager.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_gameState" />
-      <Field Name="_helperManager" />
-      <Field Name="_purchased" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="MapMarker">
-    <Position X="18.5" Y="35.75" Width="3.25" />
+    <Position X="7.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAgACEAAABIAAAJBAAAQAQAAYAIABAIQQIAAEAECAA=</HashCode>
       <FileName>Assets\Scripts\Screens\MapMarker.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_screens" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="ScreenSwitcher">
-    <Position X="13.25" Y="35.25" Width="3.5" />
+    <Position X="5.75" Y="2.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>GAQAAACAACSgABAIIACQAAAABAAEABCIQAAABASADAA=</HashCode>
       <FileName>Assets\Scripts\Screens\ScreenSwitcher.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="ShapeClick" Collapsed="true">
-    <Position X="29" Y="3.75" Width="1.5" />
+  <Class Name="ShapeClick">
+    <Position X="7.5" Y="6.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAEA=</HashCode>
       <FileName>Assets\Scripts\Screens\ShapeClick.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="HelperDefinition">
-    <Position X="6.25" Y="40.25" Width="2.75" />
+    <Position X="31" Y="5.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAEAABIAAgAAAEIAAAAAQAQQIAAACAAAoAAAEIAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Helpers\HelperDefinition.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="HelperIcon" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="29" Y="2.75" Width="1.5" />
+  <Class Name="HelperIcon">
+    <Position X="0.5" Y="6.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQBgQQQAAABAAAAAAAAAQAAAYAgAAAIAAAgAQAAACA=</HashCode>
+      <HashCode>AAIAgAAAAQAgAEAAAAAAAQAAAAAAAAAAAAAgAAAAAAE=</HashCode>
       <FileName>Assets\Scripts\Shop\Helpers\HelperIcon.cs</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="HelperListUI">
-    <Position X="3.25" Y="24.75" Width="2" />
+    <Position X="33.25" Y="2.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAgACAAAAAAAAAAASAAAgAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Helpers\HelperListUI.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_manager" />
-    </ShowAsAssociation>
   </Class>
-  <Class Name="HelperRow" Collapsed="true">
-    <Position X="30.75" Y="2.75" Width="1.5" />
+  <Class Name="HelperRow">
+    <Position X="31.25" Y="1" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQBgAEQAABBQAAAAAAABQAAAIAAAAAADAAgAABAAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Helpers\HelperRow.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="HelperState">
-    <Position X="1.5" Y="40" Width="3.25" />
+    <Position X="32.75" Y="5.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AgAAgAAABAAACQAAAQAAQAgAQAIBEAAAAAAAIAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Helpers\HelperState.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_definition" />
-    </ShowAsAssociation>
+  </Class>
+  <Class Name="ShopIcon">
+    <Position X="1.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAYBAQQQCQAhAEAAAAAAAAAAAYAgAAAIgAAAAQAAACE=</HashCode>
+      <FileName>Assets\Scripts\Shop\ShopIcon.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
   </Class>
   <Class Name="ShopIconBar">
-    <Position X="7" Y="29.75" Width="2.5" />
+    <Position X="67.25" Y="10.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAACAAAAAAAAAAACAAAAAAJAAAAACAEAAAAGA=</HashCode>
       <FileName>Assets\Scripts\Shop\ShopIconBar.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_helpers" />
-      <Field Name="_tooltip" />
-    </ShowAsAssociation>
   </Class>
   <Class Name="ShopTooltip">
-    <Position X="5.25" Y="33.5" Width="4.75" />
+    <Position X="67.25" Y="6.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAgAAAEAAAAAAAQAEgAAAABAAAAEAAEAIgAQAAAAAEA=</HashCode>
       <FileName>Assets\Scripts\Shop\ShopTooltip.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="UpgradeDefinition" Collapsed="true">
-    <Position X="13.25" Y="33.5" Width="1.75" />
+  <Class Name="UpgradeDefinition">
+    <Position X="38" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAEAAAACggAQAEEAAAABRgAAAAIACkAgIAAAEAAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Upgrades\UpgradeDefinition.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="UpgradeIcon" BaseTypeListCollapsed="true">
-    <Position X="10.75" Y="27.75" Width="7" />
+  <Class Name="UpgradeIcon">
+    <Position X="3" Y="6.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQBgAQQAABBAAAAAAAAAAAAAYAgBAAIAAAAEQAAACA=</HashCode>
+      <HashCode>AAIBgAAAAQBgAEAAAAAAAAAAAAAABAAAAAAAEAAAAAE=</HashCode>
       <FileName>Assets\Scripts\Shop\Upgrades\UpgradeIcon.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_helpers" />
-      <Field Name="_upgrade" />
-      <Field Name="_upgrades" />
-    </ShowAsAssociation>
-    <Lollipop Position="0.2" />
   </Class>
   <Class Name="UpgradeListUI">
-    <Position X="3" Y="27.75" Width="2.25" />
+    <Position X="39.75" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAgACAAAAAAAAAAACAAAgAABAAAAAAAEAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Upgrades\UpgradeListUI.cs</FileName>
     </TypeIdentifier>
-    <ShowAsAssociation>
-      <Field Name="_helpers" />
-    </ShowAsAssociation>
   </Class>
-  <Class Name="UpgradeRow" Collapsed="true">
-    <Position X="32.5" Y="3.75" Width="1.5" />
+  <Class Name="UpgradeRow">
+    <Position X="41.5" Y="2" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQBgAEQAABBQAAAAAAAAAAAAIAABAAABgAAEABAAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Upgrades\UpgradeRow.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="System.Collections.Generic.HashSet&lt;T&gt;">
-    <Position X="21.5" Y="20.5" Width="4.75" />
+  <Class Name="Readme" Collapsed="true">
+    <Position X="0.5" Y="11.5" Width="1.5" />
     <NestedTypes>
-      <Class Name="System.Collections.Generic.HashSet&lt;T&gt;.Enumerator" Collapsed="true">
-        <TypeIdentifier />
-        <Lollipop Position="0.2" />
+      <Class Name="Readme.Section" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>Assets\TutorialInfo\Scripts\Readme.cs</NewMemberFileName>
+        </TypeIdentifier>
       </Class>
     </NestedTypes>
-    <TypeIdentifier />
-    <Lollipop Position="0.2" />
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAQAAAAAAAAAAAAAAAAAAAQAAAAQAAAAAAAAA=</HashCode>
+      <FileName>Assets\TutorialInfo\Scripts\Readme.cs</FileName>
+    </TypeIdentifier>
   </Class>
-  <Enum Name="CatState" Collapsed="true">
-    <Position X="29" Y="6" Width="1.5" />
+  <Enum Name="CatState">
+    <Position X="54.75" Y="1.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAABEgAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Cats\CatState.cs</FileName>
     </TypeIdentifier>
   </Enum>
-  <Enum Name="GameScreen" Collapsed="true">
-    <Position X="30.75" Y="6" Width="1.5" />
+  <Enum Name="GameScreen">
+    <Position X="5.75" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAEAAAAAIAAAAAAAAAAAAgAAAAAAAAAAEAAAA=</HashCode>
       <FileName>Assets\Scripts\Screens\GameScreen.cs</FileName>
     </TypeIdentifier>
   </Enum>
-  <Enum Name="UpgradeEffect" Collapsed="true">
-    <Position X="32.5" Y="6" Width="1.5" />
+  <Enum Name="UpgradeEffect">
+    <Position X="41.5" Y="0.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAwAAAAAAAAAEAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Assets\Scripts\Shop\Upgrades\UpgradeEffect.cs</FileName>
