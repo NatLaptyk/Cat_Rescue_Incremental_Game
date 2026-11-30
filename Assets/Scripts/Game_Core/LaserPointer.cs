@@ -46,7 +46,8 @@ public class LaserPointer : MonoBehaviour
     // The shape of a Pounced listener: one parameter, the number of cats that leapt.
     public delegate void PouncedEvent(int pouncingCats);
 
-    // Raised after a click that made at least one cat pounce, with the number of cats. Zoomies (Lesson 21) listens here.
+    // Raised after a click that made at least one cat pounce, with the number of cats.
+    // Zoomies will listen here.
     public event PouncedEvent Pounced;
 
     // The shape of a Clicked listener: two parameters, and here they have names.

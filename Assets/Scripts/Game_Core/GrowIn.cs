@@ -2,7 +2,8 @@ using UnityEngine;
 
 /// <summary>
 /// Makes an object grow from nothing to its full size when it appears, so it does not just blink into view.
-/// Put it on the root of a prefab. It switches itself off when the growing is done.
+/// Put it on the root of a prefab. It starts again every time the object is switched on,
+/// so it also works for a cat that comes back out of the pool.
 /// </summary>
 public class GrowIn : MonoBehaviour
 {
@@ -18,16 +19,21 @@ public class GrowIn : MonoBehaviour
     // Seconds since the object appeared.
     private float _time;
 
+    // True once the object has reached its full size.
+    private bool _isGrown;
+
     #endregion
 
     #region Unity Lifecycle
 
     /// <summary>
-    /// Unity calls OnEnable when the object appears. Starts at size zero.
+    /// Unity calls OnEnable every time the object is switched on: when it is created,
+    /// and again each time it comes back out of a pool. Starts at size zero.
     /// </summary>
     private void OnEnable()
     {
         _time = 0f;
+        _isGrown = false;
         transform.localScale = Vector3.zero;
     }
 
@@ -44,10 +50,16 @@ public class GrowIn : MonoBehaviour
     #region Private Methods
 
     /// <summary>
-    /// Scales the object up a little more each frame, then switches this component off.
+    /// Scales the object up a little more each frame until it is full size.
     /// </summary>
     private void Grow()
     {
+        // Guard: already full size. Nothing to do until the object is switched off and on again.
+        if (_isGrown)
+        {
+            return;
+        }
+
         _time += Time.deltaTime;
 
         // How much of the growing is done: 0 at the start, 1 at the end.
@@ -63,8 +75,9 @@ public class GrowIn : MonoBehaviour
             return;
         }
 
-        // The job is done. A component with "enabled" off no longer gets Update calls.
-        enabled = false;
+        // The job is done. We do not write "enabled = false" here any more: a component that switches itself off
+        // stays off when its object is switched back on, so OnEnable would never run again for a reused cat.
+        _isGrown = true;
     }
 
     #endregion

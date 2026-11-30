@@ -3,7 +3,9 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// A short text in the world, like "+3 Love", that drifts up, fades out and removes itself.
+/// A short text in the world, like "+3 Love", that drifts up and fades out.
+/// When its time is up it is not destroyed: it says so with the Finished event,
+/// and the ClickFeedback that made it switches it off and keeps it for a later click.
 /// </summary>
 public class FloatingText : MonoBehaviour
 {
@@ -27,10 +29,20 @@ public class FloatingText : MonoBehaviour
 
     #endregion
 
+    #region Events
+
+    // The shape of a Finished listener: one parameter, the text whose time is up.
+    public delegate void FinishedEvent(FloatingText text);
+
+    // Raised when the text's time is up. ClickFeedback listens and takes the text back.
+    public event FinishedEvent Finished;
+
+    #endregion
+
     #region Unity Lifecycle
 
     /// <summary>
-    /// Unity calls Update once per frame. Moves the text up, fades it, and removes it when its time is up.
+    /// Moves the text up, fades it, and reports when its time is up.
     /// </summary>
     private void Update()
     {
@@ -39,7 +51,8 @@ public class FloatingText : MonoBehaviour
         // Guard: time is up.
         if (_age >= _lifetime)
         {
-            Destroy(gameObject);
+            // "this" is the text that is running this code. "?." means "only if someone is listening".
+            Finished?.Invoke(this);
             return;
         }
 
@@ -55,12 +68,16 @@ public class FloatingText : MonoBehaviour
     #region Public Methods
 
     /// <summary>
-    /// Sets what the text says. Called right after the text is created.
+    /// Sets what the text says and starts its life. ClickFeedback calls this right after it takes the text from the pool.
     /// </summary>
     /// <param name="message">The words to show, for example "+3 Love".</param>
     public void Show(string message)
     {
         _text.text = message;
+
+        // A text from the pool has lived before: it is old and see-through. Make it new again.
+        _age = 0f;
+        _text.alpha = 1f;
     }
 
     #endregion

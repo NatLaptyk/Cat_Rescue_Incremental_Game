@@ -93,7 +93,7 @@ public class MapMarker : MonoBehaviour
     #region Public Methods
 
     /// <summary>
-    /// Opens or locks this neighbourhood. The neighbourhoods lesson calls this after Adoption Day and after loading.
+    /// Opens or locks this neighbourhood. To be called after Adoption Day and after loading.
     /// </summary>
     /// <param name="unlocked">True if the player has opened it.</param>
     public void SetUnlocked(bool unlocked)
@@ -150,8 +150,8 @@ public class MapMarker : MonoBehaviour
             return;
         }
 
-        // Open but not the current one: travelling between neighbourhoods comes in the neighbourhoods lesson.
-        ShowInfo($"Travelling to {_displayName} comes in a later lesson.");
+        // Open but not the current one: travelling between neighbourhoods is not built yet.
+        ShowInfo($"Travelling to {_displayName} is not available yet.");
     }
 
     /// <summary>

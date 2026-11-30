@@ -17,6 +17,9 @@ public class GoldenCatSpawner : MonoBehaviour
     // The rectangle the golden cat runs around in.
     [SerializeField] private PlayArea _playArea;
 
+    // The HeartBurst object in the scene. The golden cat is given it, to throw its hearts when it is caught.
+    [SerializeField] private HeartBurst _heartBurst;
+
     // How long to wait for the next golden cat. X is the shortest wait, Y the longest, in seconds.
     [SerializeField] private Vector2 _waitSeconds = new Vector2(90f, 240f);
 
@@ -121,7 +124,7 @@ public class GoldenCatSpawner : MonoBehaviour
 
         // Instantiate(prefab, position, rotation, parent): the cat becomes a child of this object.
         _current = Instantiate(_goldenCatPrefab, position, Quaternion.identity, transform);
-        _current.Initialize(_coat, _playArea);
+        _current.Initialize(_coat, _playArea, _heartBurst);
     }
 
     #endregion

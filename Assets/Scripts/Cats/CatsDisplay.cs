@@ -53,7 +53,7 @@ public class CatsDisplay : MonoBehaviour
         _catsText.text = $"Cats: {NumberFormatter.Format(_gameState.Cats)}";
         _loveText.text = $"Love: {NumberFormatter.Format(_gameState.Love)}";
 
-        // Guard: the HelperManager only exists from Lesson 2 on; without it, skip the rate line.
+        // Guard: no HelperManager assigned, skip the rate line.
         if (_helpers == null)
         {
             return;

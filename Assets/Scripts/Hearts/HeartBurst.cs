@@ -1,15 +1,16 @@
 using UnityEngine;
 
 /// <summary>
-/// A burst of hearts. As soon as it appears it throws out a handful of hearts in random directions,
-/// each with a random heart picture, then removes itself. The hearts live on by themselves.
+/// Throws bursts of hearts. One HeartBurst sits in the scene for the whole game. Play throws a handful of hearts
+/// from a point in random directions, each with a random heart picture.
+/// The hearts are borrowed from the HeartPool and go back there by themselves.
 /// </summary>
 public class HeartBurst : MonoBehaviour
 {
     #region Serialized Fields
 
-    // The Heart prefab to copy for every heart.
-    [SerializeField] private Heart _heartPrefab;
+    // The pool the hearts are borrowed from. Drag the HeartPool object from the Hierarchy here.
+    [SerializeField] private HeartPool _heartPool;
 
     // The heart pictures. One is picked at random for each heart.
     [SerializeField] private Sprite[] _heartSprites;
@@ -34,30 +35,16 @@ public class HeartBurst : MonoBehaviour
 
     #endregion
 
-    #region Unity Lifecycle
+    #region Public Methods
 
     /// <summary>
-    /// Unity calls Start once, on the first frame the burst exists. Throws the hearts, then removes the burst.
+    /// Throws one burst of hearts. A stray calls this when it is rescued, the golden cat when it is caught.
     /// </summary>
-    private void Start()
+    /// <param name="position">The point the hearts fly out from, in world units.</param>
+    public void Play(Vector3 position)
     {
-        SpawnHearts();
-
-        // The burst's job is done. The hearts are not its children, so they are not destroyed with it.
-        Destroy(gameObject);
-    }
-
-    #endregion
-
-    #region Private Methods
-
-    /// <summary>
-    /// Creates every heart of the burst.
-    /// </summary>
-    private void SpawnHearts()
-    {
-        // Guard: nothing to copy, or no pictures to show.
-        if (_heartPrefab == null || _heartSprites.Length == 0)
+        // Guard: no pool to borrow from, or no pictures to show.
+        if (_heartPool == null || _heartSprites.Length == 0)
         {
             return;
         }
@@ -65,16 +52,21 @@ public class HeartBurst : MonoBehaviour
         // A "for" loop repeats its body a set number of times: i counts 0, 1, 2... up to _heartCount - 1.
         for (int i = 0; i < _heartCount; i++)
         {
-            SpawnOneHeart();
+            ThrowOneHeart(position);
         }
     }
 
+    #endregion
+
+    #region Private Methods
+
     /// <summary>
-    /// Creates one heart with a random picture, direction, speed and lifetime.
+    /// Borrows one heart from the pool and launches it with a random picture, direction, speed and lifetime.
     /// </summary>
-    private void SpawnOneHeart()
+    /// <param name="position">Where the heart starts.</param>
+    private void ThrowOneHeart(Vector3 position)
     {
-        Heart heart = Instantiate(_heartPrefab, transform.position, Quaternion.identity);
+        Heart heart = _heartPool.Get(position);
 
         // Random.Range with whole numbers excludes the max, so this is always a valid index.
         Sprite sprite = _heartSprites[Random.Range(0, _heartSprites.Length)];
@@ -97,4 +89,5 @@ public class HeartBurst : MonoBehaviour
 
     #endregion
 }
+
 

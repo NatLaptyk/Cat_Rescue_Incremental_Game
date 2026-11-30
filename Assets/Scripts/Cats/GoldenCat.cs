@@ -14,9 +14,6 @@ public class GoldenCat : MonoBehaviour
     // The child object that draws and animates the cat. Dragged in on the prefab.
     [SerializeField] private CatBody _body;
 
-    // The small burst of hearts left where the cat was caught.
-    [SerializeField] private HeartBurst _heartBurstPrefab;
-
     // Layers the cat may not run across (the buildings).
     [SerializeField] private LayerMask _blockedLayers;
 
@@ -49,6 +46,9 @@ public class GoldenCat : MonoBehaviour
 
     // Given by Initialize: the rectangle to run around in.
     private PlayArea _playArea;
+
+    // Given by Initialize: the object in the scene that throws the hearts when this cat is caught.
+    private HeartBurst _heartBurst;
 
     // Where the cat is running to.
     private Vector3 _target;
@@ -90,11 +90,14 @@ public class GoldenCat : MonoBehaviour
     /// </summary>
     /// <param name="coat">The gold coat: which pictures to draw.</param>
     /// <param name="playArea">The rectangle to run around in.</param>
-    public void Initialize(CatCoat coat, PlayArea playArea)
+    /// <param name="heartBurst">Throws the hearts when this cat is caught.</param>
+
+    public void Initialize(CatCoat coat, PlayArea playArea, HeartBurst heartBurst)
     {
         _coat = coat;
         _playArea = playArea;
         _stayTimer = _staySeconds;
+        _heartBurst = heartBurst;
 
         PickNextRun();
     }
@@ -104,11 +107,10 @@ public class GoldenCat : MonoBehaviour
     /// </summary>
     public void Catch()
     {
-        // The burst is optional. Without a prefab the cat simply disappears.
-        if (_heartBurstPrefab != null)
+        // The burst is optional. Without it the cat simply disappears.
+        if (_heartBurst != null)
         {
-            // Quaternion.identity means "no rotation".
-            Instantiate(_heartBurstPrefab, Centre, Quaternion.identity);
+            _heartBurst.Play(Centre);
         }
 
         // Destroy removes the cat at the end of the frame.
