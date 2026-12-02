@@ -6278,14 +6278,7 @@ MonoBehaviour:
   _clickVolume: 0.611
   _clickPitch: {x: 0.95, y: 1.05}
   _meowSource: {fileID: 1174321864}
-  _meowClips:
-  - {fileID: 8300000, guid: 405b3df3c9eb9ce49a0e162adfc48a00, type: 3}
-  - {fileID: 8300000, guid: 9b145ce0b506d1f42961f3a007ecf057, type: 3}
-  - {fileID: 8300000, guid: a3817a6fbdf711d49aa086db5d27bf35, type: 3}
-  - {fileID: 8300000, guid: ca6bb5d0a1e7b824ca1cdc5087ab2c34, type: 3}
-  _meowVolume: 0.5
-  _meowPitch: {x: 0.9, y: 1.15}
-  _meowGap: 0.15
+  _meowGap: 0.3
   _bubbleSource: {fileID: 1061348796}
   _bubbleClip: {fileID: 8300000, guid: f9d11a77bd4676840bf65a8f2b0785d9, type: 3}
   _bubbleVolume: 0.293
@@ -6307,9 +6300,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -3816796441055663607, guid: 5109aeb465103724e992188a12e10ff5, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 6418180475301049370, guid: 6fcac612249b3aa43bfca6ca6f7f313f, type: 2}
+  m_Resource: {fileID: 8300000, guid: d20756a5c61f51141a059810203c40ee, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.405
+  m_Volume: 0.32
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -6935,7 +6928,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 3923052851855486885, guid: 5109aeb465103724e992188a12e10ff5, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 6418180475301049370, guid: 6fcac612249b3aa43bfca6ca6f7f313f, type: 2}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

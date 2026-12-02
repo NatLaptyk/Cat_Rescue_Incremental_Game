@@ -1,5 +1,27 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!244 &-4173575573690126851
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: c5ce10aa28fb8b74ea7fc7f57f47f65c
+  m_EffectName: Pitch Shifter
+  m_MixLevel: 86a0febf860110c48ac8c43ab657be57
+  m_Parameters:
+  - m_ParameterName: Pitch
+    m_GUID: 18c7a4069f34639418614fd6fa458520
+  - m_ParameterName: FFT size
+    m_GUID: 09a9b42945a742243a890522ba1b1cc4
+  - m_ParameterName: Overlap
+    m_GUID: 6a180771e264169428a737b037cc1804
+  - m_ParameterName: Max channels
+    m_GUID: e0b6be43c7293604296de030461d5ac7
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &-3816796441055663607
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -121,7 +143,10 @@ AudioMixerSnapshotController:
   m_Name: Snapshot
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: c5536fe21b26ed54aa4a631272e2254d
-  m_FloatValues: {}
+  m_FloatValues:
+    18c7a4069f34639418614fd6fa458520: 1.08
+    22d74bd9f9dd9794780f890b162c42cc: 0
+    32dd1b5e07d551642b732ee03b8a36a8: 1
   m_TransitionOverrides: {}
 --- !u!243 &3923052851855486885
 AudioMixerGroupController:
@@ -138,6 +163,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -3498249598470330345}
+  - {fileID: -4173575573690126851}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0

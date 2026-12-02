@@ -43,13 +43,13 @@ public class GameSounds : MonoBehaviour
     [SerializeField] private AudioSource _meowSource;
 
     // One or more meow recordings. A random one is picked every time.
-    [SerializeField] private AudioClip[] _meowClips;
+    //[SerializeField] private AudioClip[] _meowClips;
 
     // How loud a meow is, from 0 (silent) to 1 (full).
-    [SerializeField, Range(0f, 1f)] private float _meowVolume = 0.6f;
+   // [SerializeField, Range(0f, 1f)] private float _meowVolume = 0.6f;
 
     // The random pitch of a meow, between x and y. One recording sounds like many cats.
-    [SerializeField] private Vector2 _meowPitch = new Vector2(0.9f, 1.15f);
+   // [SerializeField] private Vector2 _meowPitch = new Vector2(0.9f, 1.15f);
 
     // The shortest time between two meows, in seconds, so fast clicking does not turn into one long noise.
     [SerializeField] private float _meowGap = 0.15f;
@@ -180,27 +180,19 @@ public class GameSounds : MonoBehaviour
     }
 
     /// <summary>
-    /// Plays one random meow, unless the last meow started a moment ago.
+    /// Plays one meow, unless the last meow started a moment ago.
     /// </summary>
     private void PlayMeow()
     {
-        // Guard: no meow recordings in the list.
-        if (_meowClips == null || _meowClips.Length == 0)
-        {
-            return;
-        }
-
         // Guard: the last meow started less than _meowGap seconds ago.
         if (Time.time < _nextMeowTime)
         {
             return;
         }
 
-        // Random.Range with whole numbers never returns the second number, so this is always a valid position in the list.
-        AudioClip clip = _meowClips[Random.Range(0, _meowClips.Length)];
-
-        PlayOnce(_meowSource, clip, _meowVolume, _meowPitch);
-
+        // The Audio Random Container on the meow speaker picks the recording, the volume and the pitch.
+        // Play asks it for its next one.
+        _meowSource.Play();
         _nextMeowTime = Time.time + _meowGap;
     }
 
