@@ -368,7 +368,7 @@ MonoBehaviour:
   _quitButton: {fileID: 2088217739}
   _settingsCloseButton: {fileID: 728108916}
   _settingsPanel: {fileID: 561435428}
-  _gameSceneName: MainScene
+  _gameSceneName: scn_MainScene
 --- !u!1 &406742791
 GameObject:
   m_ObjectHideFlags: 0

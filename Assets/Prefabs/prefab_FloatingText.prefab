@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1549542459968424091}
   - component: {fileID: 3252436139048479772}
   m_Layer: 7
-  m_Name: FloatingText
+  m_Name: prefab_FloatingText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

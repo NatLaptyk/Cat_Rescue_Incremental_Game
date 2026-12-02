@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2728673457632968206}
   - component: {fileID: 3597258693799281613}
   m_Layer: 7
-  m_Name: Heart
+  m_Name: prefab_Heart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

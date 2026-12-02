@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 5601215177541789676}
   - component: {fileID: 4800608370921121156}
   - component: {fileID: 9201738493906203829}
-  - component: {fileID: 9082339674187645072}
+  - component: {fileID: 3233872673053281741}
   m_Layer: 0
-  m_Name: UI_Helper_Icon_Button
+  m_Name: prefab_UI_UpgradeIconButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -102,7 +102,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.39215687}
+    m_DisabledColor: {r: 0.05660379, g: 0.05099681, b: 0.05099681, a: 0.6862745}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -121,7 +121,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &9082339674187645072
+--- !u!114 &3233872673053281741
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -130,8 +130,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 6878523899924513767}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffc797c743829b34e9eaf4b698c9a399, type: 3}
+  m_Script: {fileID: 11500000, guid: 73de0d368650005498ebf99d527942e9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HelperIcon
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeIcon
   _iconImage: {fileID: 4800608370921121156}
   _button: {fileID: 9201738493906203829}
