@@ -8340,7 +8340,7 @@ MonoBehaviour:
   _playArea: {fileID: 1636469754}
   _heartBurst: {fileID: 16713937}
   _container: {fileID: 555422756}
-  _maxCats: 30
+  _maxCats: 60
   _spawnIntervalMin: 0.2
   _spawnIntervalMax: 2
   _edgeShare: 0.25
