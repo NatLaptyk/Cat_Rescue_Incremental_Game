@@ -167,7 +167,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cat
   _body: {fileID: 8550801008310155072}
-  _heartBurstPrefab: {fileID: 5226439868090501332, guid: aeda82487d8ad6b4bae09382d1f2dc14, type: 3}
   _blockedLayers:
     serializedVersion: 2
     m_Bits: 256
@@ -185,6 +184,8 @@ MonoBehaviour:
   _stopDistance: 0.45
   _leapSeconds: 0.3
   _pounceHold: 0.3
+  _personalSpace: 0.7
+  _stepAsideSpeed: 2
   _walkFramesPerSecond: 6
   _restFramesPerSecond: 4
   _speedRange: {x: 0.8, y: 1.25}

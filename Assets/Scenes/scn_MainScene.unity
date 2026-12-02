@@ -7191,7 +7191,7 @@ MonoBehaviour:
   _playArea: {fileID: 1636469754}
   _dot: {fileID: 492391947}
   _catContainer: {fileID: 555422756}
-  _pounceRadius: 0.6
+  _pounceRadius: 1
   _pounceMultipliers:
   - 1
   - 3

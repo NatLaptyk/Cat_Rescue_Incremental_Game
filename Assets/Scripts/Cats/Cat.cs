@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -65,6 +66,13 @@ public class Cat : MonoBehaviour
     // How long the landing pose is held on the dot before the hearts, in seconds.
     [SerializeField] private float _pounceHold = 0.3f;
 
+    [Header("Keeping apart at the dot")]
+    // Stalking cats that are closer together than this step away from each other, in world units.
+    [SerializeField] private float _personalSpace = 0.4f;
+
+    // How fast a cat steps away from a cat that stands right on top of it, in world units per second.
+    [SerializeField] private float _stepAsideSpeed = 2f;
+
     [Header("Animation")]
     // Pictures per second for the walk. A run plays twice as fast.
     [SerializeField] private float _walkFramesPerSecond = 6f;
@@ -89,6 +97,13 @@ public class Cat : MonoBehaviour
     // How far above the ground the middle of a cat is, in world units. The hearts start there.
     private const float BodyHeight = 0.15f;
 
+    // A cat ahead blocks the way from a little further off than the personal space: 1.2 times it.
+    // A cat that was just nudged back then stays blocked, and does not creep straight back in.
+    private const float BlockedReach = 1.2f;
+
+    // How directly ahead a cat must be to block the way. 1 is dead ahead, 0 is to the side; 0.7 is about 45 degrees off.
+    private const float AheadLimit = 0.7f;
+
     // Given by Initialize: the dot to watch.
     private LaserPointer _laser;
 
@@ -100,6 +115,10 @@ public class Cat : MonoBehaviour
 
     // Given by Initialize: the object in the scene that throws the hearts when this cat is rescued.
     private HeartBurst _heartBurst;
+
+    // Given by Initialize: every cat on the map right now, this one included. The spawner keeps the list up to date.
+    // IReadOnlyList is a list this script may read but not change: adding and removing cats stays the spawner's job.
+    private IReadOnlyList<Cat> _cats;
 
     // What the cat is doing right now.
     private CatState _state = CatState.Wander;
@@ -144,6 +163,9 @@ public class Cat : MonoBehaviour
     // A cat can only leap while wandering or stalking, never twice.
     public bool CanPounce => _state == CatState.Wander || _state == CatState.Stalk;
 
+    // True while the cat is after the dot. Stalking cats only keep away from other stalking cats.
+    public bool IsStalking => _state == CatState.Stalk;
+
     #endregion
 
     #region Events
@@ -185,12 +207,14 @@ public class Cat : MonoBehaviour
     /// <param name="coat">Which colour and pictures to draw.</param>
     /// <param name="playArea">The rectangle to wander in.</param>
     /// <param name="heartBurst">Throws the hearts when this cat is rescued.</param>
-    public void Initialize(LaserPointer laser, CatCoat coat, PlayArea playArea, HeartBurst heartBurst)
+    /// <param name="cats">Every cat on the map right now. The cat reads it to keep away from the others.</param>
+    public void Initialize(LaserPointer laser, CatCoat coat, PlayArea playArea, HeartBurst heartBurst, IReadOnlyList<Cat> cats)
     {
         _laser = laser;
         _coat = coat;
         _playArea = playArea;
         _heartBurst = heartBurst;
+        _cats = cats;
 
         // Random.Range with floats gives any number between the two, so no two cats are quite alike.
         _speedFactor = Random.Range(_speedRange.x, _speedRange.y);
@@ -353,6 +377,9 @@ public class Cat : MonoBehaviour
             return;
         }
 
+        // Make room first: step away from any stalking cat that stands too close. Creeping or waiting, it is the same step.
+        StepAwayFromNeighbours();
+
         float distance = Vector3.Distance(transform.position, _laser.Position);
 
         // Close enough: start waiting. Only stop waiting once the dot has moved a quarter further away,
@@ -366,7 +393,9 @@ public class Cat : MonoBehaviour
             _isWaitingAtDot = false;
         }
 
-        if (_isWaitingAtDot)
+        // A cat with another cat in its way waits where it is, exactly like a cat that has reached the dot.
+        // Without this, the cats at the back would keep creeping forward and squash the ones at the front.
+        if (_isWaitingAtDot || IsBlocked())
         {
             // Watch the dot with the tail swishing twice as fast as usual: ready to pounce.
             _body.FaceLeft(_laser.Position.x < transform.position.x);
@@ -626,7 +655,124 @@ public class Cat : MonoBehaviour
         // MoveTowards steps at most speed x deltaTime toward the target and never overshoots it.
         transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
     }
+    /// <summary>
+    /// Moves the cat one frame's worth away from the stalking cats that stand inside its personal space.
+    /// </summary>
+    private void StepAwayFromNeighbours()
+    {
+        Vector3 push = PushFromNeighbours();
 
+        // Guard: nobody is too close, so there is nothing to step away from.
+        if (push == Vector3.zero)
+        {
+            return;
+        }
+
+        // ClampMagnitude shortens an arrow that is longer than 1 and leaves a shorter one alone.
+        // A cat squeezed by five neighbours then steps aside no faster than a cat squeezed by one.
+        push = Vector3.ClampMagnitude(push, 1f);
+
+        // Speed x time = distance, the same sum as in MoveTowards. The push gives the direction.
+        Vector3 destination = transform.position + push * _stepAsideSpeed * Time.deltaTime;
+
+        // Guard: never step off the map or onto a building to make room.
+        if (!_playArea.Contains(destination) || !CanReach(destination))
+        {
+            return;
+        }
+
+        transform.position = destination;
+    }
+
+    /// <summary>
+    /// Adds up one "step away" arrow for every stalking cat that stands inside this cat's personal space.
+    /// </summary>
+    /// <returns>The direction to step in. Longer when the neighbours are closer; zero when nobody is too close.</returns>
+    private Vector3 PushFromNeighbours()
+    {
+        // Start with no push at all, then add one arrow per neighbour.
+        Vector3 push = Vector3.zero;
+
+        for (int index = 0; index < _cats.Count; index++)
+        {
+            Cat other = _cats[index];
+
+            // Guard: a cat does not push itself, and a cat that is not after the dot is left alone.
+            if (other == this || !other.IsStalking)
+            {
+                continue;
+            }
+
+            // One position minus another gives the arrow from the second to the first.
+            // This one starts at the other cat and ends at this cat, so it points away from the other cat.
+            Vector3 away = transform.position - other.transform.position;
+
+            // magnitude is the length of an arrow. Here that is how far apart the two cats are.
+            float distance = away.magnitude;
+
+            // Guard: far enough apart, so no push from this neighbour.
+            if (distance >= _personalSpace)
+            {
+                continue;
+            }
+
+            // Two cats on exactly the same spot have no "away" direction, so take a random one.
+            if (distance < 0.001f)
+            {
+                Vector2 anyWay = Random.insideUnitCircle;
+                away = new Vector3(anyWay.x, anyWay.y, 0f);
+            }
+
+            // 1 when the two cats are on top of each other, 0 at the edge of the personal space: the closer, the harder the push.
+            float strength = 1f - distance / _personalSpace;
+
+            // normalized is the same arrow with a length of 1: only its direction is left.
+            // Times the strength, it becomes this neighbour's share of the push.
+            push += away.normalized * strength;
+        }
+
+        return push;
+    }
+
+    /// <summary>
+    /// Whether another stalking cat stands between this cat and the dot, close enough to be in the way.
+    /// </summary>
+    /// <returns>True if the cat should wait where it is.</returns>
+    private bool IsBlocked()
+    {
+        // The arrow from this cat to the dot, cut down to a length of 1: the way this cat wants to go.
+        Vector3 toDot = (_laser.Position - transform.position).normalized;
+
+        for (int index = 0; index < _cats.Count; index++)
+        {
+            Cat other = _cats[index];
+
+            // Guard: a cat is not in its own way, and a cat that is not after the dot is left alone.
+            if (other == this || !other.IsStalking)
+            {
+                continue;
+            }
+
+            // The arrow from this cat to the other one.
+            Vector3 toOther = other.transform.position - transform.position;
+
+            // Guard: too far away to be in the way.
+            if (toOther.magnitude > _personalSpace * BlockedReach)
+            {
+                continue;
+            }
+
+            // The dot product of two arrows of length 1 says how alike their directions are:
+            // 1 for the same direction, 0 for a right angle, -1 for opposite directions.
+            // Above the limit, the other cat stands between this cat and the dot.
+            if (Vector3.Dot(toDot, toOther.normalized) > AheadLimit)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
     /// <summary>
     /// Whether the cat is practically at a point.
     /// </summary>

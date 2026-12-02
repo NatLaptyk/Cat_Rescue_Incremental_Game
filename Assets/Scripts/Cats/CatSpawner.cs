@@ -60,6 +60,9 @@ public class CatSpawner : MonoBehaviour
     // Unity's ready-made pool. ObjectPool<Cat> reads "a pool of Cats".
     private ObjectPool<Cat> _pool;
 
+    // Every cat that is on the map right now.
+    // Each cat is handed this list, so it can see who stands near it.
+    private List<Cat> _activeCats = new List<Cat>();
     #endregion
 
     #region Events
@@ -171,7 +174,7 @@ public class CatSpawner : MonoBehaviour
         CatCoat coat = _coats[Random.Range(0, _coats.Count)];
 
         // Initialize gives the cat a fresh start, whether it is brand new or has been on screen ten times before.
-        cat.Initialize(_laser, coat, _playArea, _heartBurst);
+        cat.Initialize(_laser, coat, _playArea, _heartBurst, _activeCats);
 
         // A cat that walks in starts with a run across the map. A cat that is already on the map starts with a rest.
         if (onTheMap)
@@ -224,6 +227,9 @@ public class CatSpawner : MonoBehaviour
     private void OnTakenFromPool(Cat cat)
     {
         cat.gameObject.SetActive(true);
+
+        // On the map from now on, so the other cats can see it.
+        _activeCats.Add(cat);
     }
 
     /// <summary>
@@ -234,6 +240,9 @@ public class CatSpawner : MonoBehaviour
     private void OnReturnedToPool(Cat cat)
     {
         cat.gameObject.SetActive(false);
+
+        // Off the map, so the other cats stop keeping away from it.
+        _activeCats.Remove(cat);
     }
 
     /// <summary>
