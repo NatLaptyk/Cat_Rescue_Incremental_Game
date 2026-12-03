@@ -1208,6 +1208,38 @@ PrefabInstance:
       propertyPath: m_Name
       value: BottomBar
       objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_Pivot.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -165
+      objectReference: {fileID: 0}
+    - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -28
+      objectReference: {fileID: 0}
     - target: {fileID: 4581936574872569079, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1338,6 +1370,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7247189893310988299, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
   m_PrefabInstance: {fileID: 712123356718949213}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &712123356718949215 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5670207277598465798, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
+  m_PrefabInstance: {fileID: 712123356718949213}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &866214378282401817
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2654,6 +2697,10 @@ PrefabInstance:
       propertyPath: _pauseButton
       value: 
       objectReference: {fileID: 2142453199}
+    - target: {fileID: 3817921467853825480, guid: e1098990dbd72704c9365bcd0b28d0e1, type: 3}
+      propertyPath: _hudSettingsButton
+      value: 
+      objectReference: {fileID: 712123356718949215}
     - target: {fileID: 6150841740693659353, guid: e1098990dbd72704c9365bcd0b28d0e1, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3000,27 +3047,43 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 982083581044013726, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontSize
-      value: 36
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 982083581044013726, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontStyle
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 982083581044013726, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontSizeBase
-      value: 36
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 1467490855965073924, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontSize
-      value: 36
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 1467490855965073924, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontStyle
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1467490855965073924, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.46226418
+      objectReference: {fileID: 0}
+    - target: {fileID: 1467490855965073924, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.08940014
+      objectReference: {fileID: 0}
+    - target: {fileID: 1467490855965073924, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.27787858
       objectReference: {fileID: 0}
     - target: {fileID: 1467490855965073924, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontSizeBase
-      value: 36
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1467490855965073924, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4285929287
       objectReference: {fileID: 0}
     - target: {fileID: 2159503321692105671, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_Pivot.x
@@ -3048,11 +3111,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2159503321692105671, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1627
+      value: 1173
       objectReference: {fileID: 0}
     - target: {fileID: 2159503321692105671, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 200
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: 2159503321692105671, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3084,7 +3147,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2159503321692105671, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 28
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 2159503321692105671, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -3106,6 +3169,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 3568634252659670431, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: fb55f80bcbf35f147a5a82ceab023782, type: 3}
     - target: {fileID: 4165915279273561133, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_Pivot.y
       value: 1
@@ -3128,11 +3195,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4165915279273561133, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -341
+      value: -268
       objectReference: {fileID: 0}
     - target: {fileID: 4165915279273561133, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -42
+      value: -38
       objectReference: {fileID: 0}
     - target: {fileID: 5498015202037919791, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchorMax.x
@@ -3152,39 +3219,39 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5498015202037919791, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 382
+      value: 337
       objectReference: {fileID: 0}
     - target: {fileID: 5498015202037919791, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -37
+      value: -38
       objectReference: {fileID: 0}
     - target: {fileID: 6094764246756066577, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontSize
-      value: 36
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 6094764246756066577, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontStyle
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6094764246756066577, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontColor.b
-      value: 0
+      value: 0.07636168
       objectReference: {fileID: 0}
     - target: {fileID: 6094764246756066577, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontColor.g
-      value: 0.5222079
+      value: 0.09873837
       objectReference: {fileID: 0}
     - target: {fileID: 6094764246756066577, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontColor.r
-      value: 0.8584906
+      value: 0.11320752
       objectReference: {fileID: 0}
     - target: {fileID: 6094764246756066577, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontSizeBase
-      value: 36
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 6094764246756066577, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4278224347
+      value: 4279441693
       objectReference: {fileID: 0}
     - target: {fileID: 9168164302750727414, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_Pivot.x
@@ -3212,11 +3279,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9168164302750727414, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 9168164302750727414, guid: f2f284e5b68d0ee469e16c70cbd301c7, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -38
+      value: -40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
