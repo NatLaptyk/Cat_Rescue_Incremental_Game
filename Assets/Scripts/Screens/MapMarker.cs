@@ -25,7 +25,7 @@ public class MapMarker : MonoBehaviour
 
     // What the player must do to open it. [TextArea] gives a bigger box in the Inspector.
     [TextArea]
-    [SerializeField] private string _lockedHint = "Rescue 10M cats in one run, then take Adoption Day.";
+    [SerializeField] private string _lockedHint = "Rescue 10M cats.";
 
     [Header("Parts of the marker")]
     // The clickable part of the marker.

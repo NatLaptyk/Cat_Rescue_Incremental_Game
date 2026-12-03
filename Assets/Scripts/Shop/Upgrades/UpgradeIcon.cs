@@ -76,8 +76,9 @@ public class UpgradeIcon : ShopIcon
     // The upgrade's name, from its data asset.
     protected override string Title => _upgrade.DisplayName;
 
-    // What the upgrade does, from its data asset.
-    protected override string Description => _upgrade.Description;
+    // What the upgrade does: the line from its data asset, then a "Gives:" line built from its real numbers.
+    // "\n" starts a new line inside the text.
+    protected override string Description => _upgrade.Description + "\n" + BuildGivesLine();
 
     // An upgrade is bought once, so its price never changes.
     protected override double Price => _upgrade.Cost;
@@ -110,6 +111,38 @@ public class UpgradeIcon : ShopIcon
     private void Refresh()
     {
         gameObject.SetActive(_upgrades.IsAvailable(_upgrade));
+    }
+    /// <summary>
+    /// Writes what the upgrade gives, using the numbers in its data asset, so the tooltip can never disagree with them.
+    /// </summary>
+    /// <returns>A line such as "Gives: Volunteer x2".</returns>
+    private string BuildGivesLine()
+    {
+        // ToString("0.##") writes the number with at most two decimals and drops the zeros: 2 becomes "2", 1.5 becomes "1.5".
+        string amount = "x" + _upgrade.Multiplier.ToString("0.##");
+
+        // A switch picks one branch depending on which choice the Effect dropdown holds.
+        switch (_upgrade.Effect)
+        {
+            case UpgradeEffect.ClickMultiplier:
+                return "Gives: cats per click " + amount;
+
+            case UpgradeEffect.HelperMultiplier:
+                // Guard: a designer forgot to pick the helper in the asset. Say so instead of crashing.
+                if (_upgrade.TargetHelper == null)
+                {
+                    return "Gives: (no helper picked) " + amount;
+                }
+
+                return "Gives: " + _upgrade.TargetHelper.DisplayName + " " + amount;
+
+            case UpgradeEffect.GlobalMultiplier:
+                return "Gives: everything " + amount;
+
+            // "default" catches any choice added to the enum later that this switch does not know about yet.
+            default:
+                return "Gives: " + amount;
+        }
     }
 
     #endregion
