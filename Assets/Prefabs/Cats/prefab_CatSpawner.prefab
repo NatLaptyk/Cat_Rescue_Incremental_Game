@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4240228745698013812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8258247494123796861}
+  - component: {fileID: 8804128565454567467}
+  - component: {fileID: 2304575740661855294}
+  m_Layer: 0
+  m_Name: prefab_CatSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8258247494123796861
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4240228745698013812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8804128565454567467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4240228745698013812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02c79af3a3c71b442af309f2c762d202, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatSpawner
+  _catPrefab: {fileID: 5616170410342196483, guid: 3f848f7f80a23ed4999e7d16b8d374b5, type: 3}
+  _coats:
+  - {fileID: 11400000, guid: 8f1211facc7895a47b5c622d9383acd4, type: 2}
+  - {fileID: 11400000, guid: 0c66316306f010941adf78e4dd766b3d, type: 2}
+  - {fileID: 11400000, guid: ccb94c5c3aee0694fb160aa2d29251e5, type: 2}
+  - {fileID: 11400000, guid: f5e8294da191eee4d83f39c6d2ddae79, type: 2}
+  - {fileID: 11400000, guid: 69f6de26a9bd9e44183ed0abdba87e48, type: 2}
+  - {fileID: 11400000, guid: 68f968ac176bd2a44bf17b8b7f1c4193, type: 2}
+  _laser: {fileID: 0}
+  _playArea: {fileID: 0}
+  _heartBurst: {fileID: 0}
+  _container: {fileID: 0}
+  _maxCats: 60
+  _spawnIntervalMin: 0.2
+  _spawnIntervalMax: 2
+  _edgeShare: 0.25
+  _blockedLayers:
+    serializedVersion: 2
+    m_Bits: 256
+--- !u!114 &2304575740661855294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4240228745698013812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ac2811f5c2a2834aa8ba45afecd131e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoldenCatSpawner
+  _goldenCatPrefab: {fileID: -8270591331313511245, guid: 14e2ec35c355a4547a6872dac6813401, type: 3}
+  _coat: {fileID: 11400000, guid: 3ddac7541ab30604a8e3bcdfb8194031, type: 2}
+  _playArea: {fileID: 0}
+  _heartBurst: {fileID: 0}
+  _waitSeconds: {x: 90, y: 240}
