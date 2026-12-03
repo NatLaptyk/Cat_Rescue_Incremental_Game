@@ -15,9 +15,9 @@ MonoBehaviour:
   _displayName: Foster Network
   _description: Foster Families rescue twice as many cats.
   _cost: 11000
-  _effect: 0
+  _effect: 1
   _multiplier: 2
   _targetHelper: {fileID: 11400000, guid: df9555b3f21b30c4a8a6206f00d95ff2, type: 2}
   _requiredHelper: {fileID: 11400000, guid: df9555b3f21b30c4a8a6206f00d95ff2, type: 2}
   _requiredOwned: 1
-  _icon: {fileID: -669049846, guid: 8af77d87c761a4e739047b7d9b3f6a49, type: 3}
+  _icon: {fileID: 96262709, guid: 1135a566aada54af3aeebe8e892e1863, type: 3}
