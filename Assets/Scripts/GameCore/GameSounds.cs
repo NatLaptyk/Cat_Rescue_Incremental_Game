@@ -109,27 +109,20 @@ public class GameSounds : MonoBehaviour
     /// <summary>
     /// Starts listening to the laser, the cats and both shops.
     /// </summary>
+    /// <summary>
+    /// Unity calls OnEnable when the object is switched on. It only delegates.
+    /// </summary>
     private void OnEnable()
     {
-        _laser.Clicked += OnClicked;
-        _laser.Pounced += OnPounced;
-        _catSpawner.CatRescued += OnHeartBurst;
-        _goldenCatCatcher.Caught += OnHeartBurst;
-        _helperManager.Bought += OnBought;
-        _upgradeManager.Bought += OnBought;
+        StartListening();
     }
 
     /// <summary>
-    /// Stops listening, so a disabled GameSounds is never called.
+    /// Unity calls OnDisable when the object is switched off. It only delegates.
     /// </summary>
     private void OnDisable()
     {
-        _laser.Clicked -= OnClicked;
-        _laser.Pounced -= OnPounced;
-        _catSpawner.CatRescued -= OnHeartBurst;
-        _goldenCatCatcher.Caught -= OnHeartBurst;
-        _helperManager.Bought -= OnBought;
-        _upgradeManager.Bought -= OnBought;
+        StopListening();
     }
 
     /// <summary>
@@ -311,6 +304,71 @@ public class GameSounds : MonoBehaviour
 
         _purrSource.Stop();
         _isPurring = false;
+    }
+    /// <summary>
+    /// Starts listening to the laser, the cats and both shops. A slot that is empty in the Inspector is skipped,
+    /// so a test scene with only a laser, or only a shop, plays the sounds it can and stays silent for the rest.
+    /// </summary>
+    private void StartListening()
+    {
+        // Each "if" guards one slot. "!= null" is true when something has been dragged into the slot.
+        if (_laser != null)
+        {
+            _laser.Clicked += OnClicked;
+            _laser.Pounced += OnPounced;
+        }
+
+        if (_catSpawner != null)
+        {
+            _catSpawner.CatRescued += OnHeartBurst;
+        }
+
+        if (_goldenCatCatcher != null)
+        {
+            _goldenCatCatcher.Caught += OnHeartBurst;
+        }
+
+        if (_helperManager != null)
+        {
+            _helperManager.Bought += OnBought;
+        }
+
+        if (_upgradeManager != null)
+        {
+            _upgradeManager.Bought += OnBought;
+        }
+    }
+
+    /// <summary>
+    /// Stops listening, so a disabled GameSounds is never called. The same guards, with "-=" in place of "+=".
+    /// </summary>
+    private void StopListening()
+    {
+        if (_laser != null)
+        {
+            _laser.Clicked -= OnClicked;
+            _laser.Pounced -= OnPounced;
+        }
+
+        if (_catSpawner != null)
+        {
+            _catSpawner.CatRescued -= OnHeartBurst;
+        }
+
+        if (_goldenCatCatcher != null)
+        {
+            _goldenCatCatcher.Caught -= OnHeartBurst;
+        }
+
+        if (_helperManager != null)
+        {
+            _helperManager.Bought -= OnBought;
+        }
+
+        if (_upgradeManager != null)
+        {
+            _upgradeManager.Bought -= OnBought;
+        }
     }
 
     #endregion

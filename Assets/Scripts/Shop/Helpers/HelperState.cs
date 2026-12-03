@@ -38,7 +38,7 @@ public class HelperState
 
     #endregion
 
-    #region Public Properties
+    #region Properties
 
     // The asset this state belongs to.
     public HelperDefinition Definition => _definition;
@@ -70,8 +70,13 @@ public class HelperState
     // Everything that multiplies this helper, in one number, for the UI.
     public double TotalMultiplier => MilestoneMultiplier * _upgradeMultiplier;
 
-    // What this helper produces in total: copies owned x rate per copy x every bonus.
-    public double CatsPerSecond => _owned * _definition.BaseRate * TotalMultiplier;
+    // What ONE copy produces: the rate per copy x every bonus.
+    // The number of copies owned is not in this sum,
+    // so the shop can show it before the first purchase.
+    public double CatsPerSecondEach => _definition.BaseRate * TotalMultiplier;
+
+    // What this helper produces in total: copies owned x what one copy produces.
+    public double CatsPerSecond => _owned * CatsPerSecondEach;
 
     #endregion
 
