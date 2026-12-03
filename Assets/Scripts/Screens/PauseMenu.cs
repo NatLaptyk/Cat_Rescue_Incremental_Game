@@ -41,6 +41,10 @@ public class PauseMenu : MonoBehaviour
 
     // The button on the volume screen that goes back to the pause menu.
     [SerializeField] private Button _settingsCloseButton;
+    
+    [Header("HUD")]
+    // The gear button on the HUD. Opens the volume screen straight away, without showing the pause menu first. Optional.
+    [SerializeField] private Button _hudSettingsButton;
 
     [Header("Other screens")]
     // Closed when the game is paused, so a screen and the pause menu are never open together. Optional.
@@ -59,6 +63,10 @@ public class PauseMenu : MonoBehaviour
 
     // Whether a ScreenSwitcher screen was open at the end of the last frame. See Update.
     private bool _wasScreenOpenLastFrame;
+
+    // True while the volume screen is open because the HUD's gear button opened it.
+    // Closing it then goes back to the game instead of back to the pause menu.
+    private bool _settingsOpenedFromHud;
 
     #endregion
 
@@ -83,6 +91,7 @@ public class PauseMenu : MonoBehaviour
         AddListener(_settingsCloseButton, CloseSettings);
         AddListener(_quitToMenuButton, QuitToMainMenu);
         AddListener(_quitToDesktopButton, QuitToDesktop);
+        AddListener(_hudSettingsButton, OpenSettingsFromHud);
     }
 
     /// <summary>
@@ -97,6 +106,7 @@ public class PauseMenu : MonoBehaviour
         RemoveListener(_settingsCloseButton, CloseSettings);
         RemoveListener(_quitToMenuButton, QuitToMainMenu);
         RemoveListener(_quitToDesktopButton, QuitToDesktop);
+        RemoveListener(_hudSettingsButton, OpenSettingsFromHud);
     }
 
     /// <summary>
@@ -201,6 +211,9 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
+        // Whatever opened the volume screen, it is closed now.
+        _settingsOpenedFromHud = false;
+
         SetVisible(_settingsPanel, false);
         SetVisible(_pausePanel, false);
         Time.timeScale = _timeScaleBeforePause;
@@ -221,11 +234,40 @@ public class PauseMenu : MonoBehaviour
     /// <summary>
     /// Hides the volume screen, back to the pause menu.
     /// </summary>
-    private void CloseSettings()
+    /// <summary>
+    /// Called by the gear button on the HUD. Pauses the game and shows the volume screen straight away.
+    /// The pause panel is open underneath, hidden by the volume screen, so the game counts as paused.
+    /// </summary>
+    private void OpenSettingsFromHud()
     {
-        SetVisible(_settingsPanel, false);
+        // Guard: the pause menu is already open. From there, its own Settings button is the way in.
+        if (IsPaused)
+        {
+            return;
+        }
+
+        // Pause stops game time, closes any open screen and shows the pause panel.
+        Pause();
+
+        _settingsOpenedFromHud = true;
+        SetVisible(_settingsPanel, true);
     }
 
+    /// <summary>
+    /// Hides the volume screen. Opened from the pause menu, it goes back to the pause menu.
+    /// Opened from the HUD's gear button, it goes back to the game.
+    /// </summary>
+    private void CloseSettings()
+    {
+        if (_settingsOpenedFromHud)
+        {
+            // Resume hides both panels and starts game time again.
+            Resume();
+            return;
+        }
+
+        SetVisible(_settingsPanel, false);
+    }
     /// <summary>
     /// Loads the main menu. Time is put back to normal first: Time.timeScale survives a scene load,
     /// and a main menu loaded at 0 would stay frozen.
