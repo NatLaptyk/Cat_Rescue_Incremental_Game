@@ -45,19 +45,13 @@ public class YSorter : MonoBehaviour
     {
         ApplyOrder();
     }
-
     /// <summary>
-    /// LateUpdate runs every frame after all Update methods, so a cat has already moved this frame.
+    /// LateUpdate runs every frame after all Update methods, so a cat has already moved this frame
+    /// and GrowIn has already set this frame's size. It only delegates.
     /// </summary>
     private void LateUpdate()
     {
-        // Guard: a building never moves, so its order never changes.
-        if (_isStatic)
-        {
-            return;
-        }
-
-        ApplyOrder();
+        SortIfNeeded();
     }
 
     #endregion
@@ -75,6 +69,31 @@ public class YSorter : MonoBehaviour
         // Lower on the screen (smaller y) must be drawn later (bigger order), so the sign is flipped.
         // Example: feet at y = 2 gives -200, feet at y = -1 gives 100. 100 is bigger, so it is in front.
         _spriteRenderer.sortingOrder = -Mathf.RoundToInt(feetY * StepsPerUnit);
+    }
+    /// <summary>
+    /// Works the order out again when it can have changed: every frame for a moving object,
+    /// and only after a change of position or size for a static one.
+    /// </summary>
+    private void SortIfNeeded()
+    {
+        // A cat moves all the time, so it is sorted every frame.
+        if (!_isStatic)
+        {
+            ApplyOrder();
+            return;
+        }
+
+        // Guard: a static object that has not moved or changed size since the last look keeps its order.
+        // hasChanged is a flag on every Transform. Unity sets it to true when the position, rotation or scale is written.
+        if (!transform.hasChanged)
+        {
+            return;
+        }
+
+        ApplyOrder();
+
+        // Unity never sets the flag back by itself. False means "seen", so the next change shows up again.
+        transform.hasChanged = false;
     }
 
     #endregion

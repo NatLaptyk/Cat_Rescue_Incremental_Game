@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Upgrade_CityGrant
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeDefinition
   _displayName: City Grant
-  _description: Clicks rescue twice as many cats.
+  _description: Everything rescues 50% more cats.
   _cost: 50000
   _effect: 2
   _multiplier: 1.5
