@@ -45,8 +45,11 @@ public class HelperIcon : ShopIcon
     // The helper's name, from its data asset.
     protected override string Title => _helper.Definition.DisplayName;
 
-    // What the helper does, from its data asset.
-    protected override string Description => _helper.Definition.Description;
+    // What the helper does: the line from its data asset, then how many cats per second one more copy adds.
+    // CatsPerSecondEach already includes milestones and bought upgrades, so the number is the real one.
+    // The 2 asks NumberFormatter for up to two decimals, so 0.1 does not get rounded down to 0.
+    protected override string Description =>
+        _helper.Definition.Description + "\n" + "Gives: +" + NumberFormatter.Format(_helper.CatsPerSecondEach, 2) + " cats/sec";
 
     // The price of the next copy. It goes up with every copy owned.
     protected override double Price => _helper.NextCost;
