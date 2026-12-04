@@ -3327,11 +3327,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -165
+      value: -1423
       objectReference: {fileID: 0}
     - target: {fileID: 3089826392670070510, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -28
+      value: -979
       objectReference: {fileID: 0}
     - target: {fileID: 4581936574872569079, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
       propertyPath: m_Sprite
@@ -3447,11 +3447,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9015664553970160615, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -28
+      value: -312
       objectReference: {fileID: 0}
     - target: {fileID: 9015664553970160615, guid: 59ccca4718bfc924c93fa26bb08c2a87, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -23
+      value: -975
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
