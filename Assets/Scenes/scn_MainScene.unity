@@ -3608,9 +3608,49 @@ PrefabInstance:
       propertyPath: _collection
       value: 
       objectReference: {fileID: 835677171}
+    - target: {fileID: 2419393912673173822, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 95316ba6cf3c41e45bea6b72d003a13d, type: 3}
+    - target: {fileID: 2419393912673173822, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_UseSpriteMesh
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2419393912673173822, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2917582680541427630, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
       propertyPath: m_Name
       value: Screens
+      objectReference: {fileID: 0}
+    - target: {fileID: 3724077697307204309, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -30
+      objectReference: {fileID: 0}
+    - target: {fileID: 3827068143449406884, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 95
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683922889599977059, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 3000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683922889599977059, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1548
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683922889599977059, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.83031
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683922889599977059, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.83031
+      objectReference: {fileID: 0}
+    - target: {fileID: 5683922889599977059, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.83031
       objectReference: {fileID: 0}
     - target: {fileID: 7162106750050651233, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
       propertyPath: _mapButton
@@ -3624,6 +3664,10 @@ PrefabInstance:
       propertyPath: _catCardsButton
       value: 
       objectReference: {fileID: 203466917}
+    - target: {fileID: 7215709160699835674, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8415964863472632138, guid: 8d321d7ccceb70e4d950893e59c4e6fa, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
